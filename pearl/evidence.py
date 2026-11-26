@@ -52,7 +52,8 @@ class PearlEvidenceStore:
         rec = dict(gene=gene, run_id=r["run_id"], source=r.get("source", "workspace"), direction=r["hypothesis"].get("direction"),
                    arms=arms, best_chain=pos.get("best_chain"), chains=pos.get("chains", []), created=r.get("created"),
                    margin=(arms["POS"] - max(v for k, v in arms.items() if k != "POS")) if len(arms) > 1 else float("nan"))
-        self.claims[gene] = rec                                       # latest run of a gene wins
+        old = self.claims.get(gene)                                   # prefer a run with controls; among those, the latest
+        if old is None or len(rec["arms"]) > 1 or len(old["arms"]) == 1: self.claims[gene] = rec
         self.sources.append(r["run_id"])
 
     def _find(self, name):
