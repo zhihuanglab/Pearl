@@ -1,0 +1,600 @@
+{
+ "run_id": "screen1_ADG_Ctnna2_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Ctnna2",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Ctnna2 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Ctnna2_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Ctnna2",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctnna2 is neuron-associated and is downregulated within neurons in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.13310833058939744,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctnna2 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": -0.017919381142825846,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Ctnna2 expression is higher in neurons than in the pooled non-neuronal population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctnna2 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.33,
+         "stat": 0.5034180558837105,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of neurons by Ctnna2 rather than relying solely on average expression enrichment."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctnna2 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.013763449277698354,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Ctnna2 enrichment persists against nearby non-neuronal cells, arguing against neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctnna2 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.04,
+         "stat": 0.04466193023294082,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Ctnna2 tracks the neuronal identity program within neurons rather than merely occurring in neuronal cells."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.4818652849740932,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ctnna2 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.5,
+         "stat": -0.002245026432566341,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Ctnna2 within neurons near plaques."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether altered neuron representation is an alternative or accompanying explanation for regional expression differences."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Ctnna2>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.31,
+         "stat": -0.008066358289075454,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the predicted downregulation includes fewer neurons with detectable Ctnna2 rather than only a change in expression magnitude."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4818652849740932,
+     "CES": 0.31707436045383874,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctnna2-associated adhesion and process organization in OPCs is reduced near plaques, producing lower within-OPC Ctnna2 expression in plaque_adjacent than plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.018347964332619062,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctnna2 in OPC vs ['Astro', 'MOL'] (spin null, gene map rotated)",
+         "p": 0.14,
+         "stat": 0.008180895102588959,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": [
+           "Astro",
+           "MOL"
+          ]
+         },
+         "why": "Tests whether Ctnna2 is enriched in OPCs relative to mature oligodendrocytes and another major glial population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctnna2 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.021007515573728267,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether OPC Ctnna2 exceeds its immediate non-OPC surroundings, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctnna2 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.395,
+         "stat": 0.0025567725066637814,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Tests whether within-OPC Ctnna2 tracks the OPC identity program rather than behaving solely as an unrelated state signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctnna2 separates OPC from Neuron (spin null, gene map rotated)",
+         "p": 0.12,
+         "stat": 0.5097274200548916,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Neuron"
+         },
+         "why": "Test whether Ctnna2 consistently distinguishes OPCs from a plausible neuronal source of neighbourhood signal rather than relying on a mean expression contrast."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8603428211983016,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ctnna2 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.91,
+         "stat": 0.0520705550042517,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted lower within-OPC Ctnna2 expression near plaques."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.84,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Distinguishes an OPC distribution change from the proposed gene-expression state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Ctnna2>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.835,
+         "stat": 0.05633007320979183,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent OPCs have a lower fraction with detectable Ctnna2, complementing the expression-level comparison."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8603428211983016,
+     "CES": 0.06532846074764936,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctnna2 is associated with a process-maintenance program in MOL that is reduced in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.12517875737591116,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctnna2 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.08,
+         "stat": 0.016889689153481602,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Test whether Ctnna2 is elevated in MOL relative to the full non-MOL population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctnna2 in MOL vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 0.07,
+         "stat": 0.02075052761804962,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Challenge neuronal spillover by comparing MOL expression with spatially adjacent neuronal expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctnna2 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.245,
+         "stat": 0.0321225002194663,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 30,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Determine whether Ctnna2 tracks the MOL identity program within MOL cells, supporting an intrinsic gene-to-cell association."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctnna2 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": 0.4876317643436336,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Assess whether Ctnna2 preferentially identifies mature oligodendrocytes over their precursor population."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.12386153587632331,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ctnna2 in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.135,
+         "stat": -0.0315883097646104,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Ctnna2 expression within MOL is lower near plaques than in the specified distant reference."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.7,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests altered MOL representation as a distinct, gene-independent explanation for the niche association."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of MOL with Ctnna2>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.065,
+         "stat": -0.0530509079919778,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the fraction of Ctnna2-expressing MOL decreases near plaques, distinguishing reduced expression prevalence from a mean shift confined to expressing cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.12517875737591116,
+     "CES": 0.9024693639144004,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent astrocytes have reduced Ctnna2 expression relative to plaque-distant astrocytes, consistent with altered adhesion-associated cellular state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2007638072855464,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctnna2 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.18,
+         "stat": 0.011931847390318745,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Ctnna2 is enriched in Astro relative to the full non-Astro population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctnna2 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.67,
+         "stat": -0.022522920892141567,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Ctnna2 tracks the Astro identity program within Astro cells rather than behaving as an unrelated signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctnna2 in Astro vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 0.085,
+         "stat": 0.01962558520354906,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Test Astro enrichment against spatially adjacent Neuron cells to challenge neuronal neighborhood bleed as an alternative explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctnna2 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.9,
+         "stat": 0.4963586584590386,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Measure per-unit Astro discrimination against all other cell types to distinguish consistent cell-level enrichment from a small average expression difference."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2007638072855464,
+     "CES": 0.6973145769498063,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated microglial state changes are accompanied by lower Ctnna2 expression in Micro cells in plaque_adjacent than in plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6735009000145026,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctnna2 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.405,
+         "stat": 0.005427634275664769,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Ctnna2 is elevated in Micro relative to the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctnna2 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.765,
+         "stat": -0.0033702426782334385,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro expression exceeds that of nearby non-Micro cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctnna2 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.06983146813851358,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Ctnna2 tracks the Micro identity program within Micro cells rather than merely occurring in their neighbourhood."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctnna2 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": 0.4961485671291424,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether higher Ctnna2 expression consistently distinguishes Micro from other cells across units rather than relying on mean expression differences."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6735009000145026,
+     "CES": 0.17166181958305804,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.9024693639144004,
+   "p_best": 0.12517875737591116,
+   "CES_iter1": 0.31707436045383874,
+   "n_chains": 5,
+   "best_chain": "MOL->plaque_adjacent",
+   "best_iteration": 3,
+   "lessons": [
+    "Cell-level local contrasts with explicit references were useful discriminators; retain both all-other and targeted comparisons rather than relying on marker AUROC or coexpression alone.",
+    "With only 2 units and 2 sections, plaque-adjacent versus distant tests offered limited discrimination; strong gene-to-cell evidence did not ensure a strong full chain.",
+    "Only Neuron, OPC and MOL had niche tests; Astro and Micro chains assessed cell association only and should not be ranked as complete plaque-adjacency chains."
+   ],
+   "cost_usd": 0.1456,
+   "secs": 309.8
+  }
+ },
+ "CES": 0.9024693639144004,
+ "best_chain": "MOL->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

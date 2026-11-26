@@ -1,0 +1,432 @@
+{
+ "run_id": "screen1_ADG_Itgb3_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Itgb3",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Itgb3 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Itgb3_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Itgb3",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Itgb3 is elevated in plaque-adjacent Micro cells as part of an integrin-mediated adhesion and plaque-engagement state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgb3 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.022223229086712103,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Itgb3 is elevated in Micro compared with the overall non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgb3 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.02252830817192429,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro expression exceeds that of nearby non-Micro cells rather than reflecting a shared local signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Itgb3 separates Micro from ['Endo', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5109695307489246,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": [
+           "Endo",
+           "Pericyte"
+          ]
+         },
+         "why": "Challenge Micro attribution against vascular cell types that provide a plausible alternative source of integrin expression."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.008977556109725686,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Itgb3 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.02508645242050682,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Itgb3 is elevated within plaque-adjacent Micro relative to the same cell type in a plaque-distant reference niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures Micro enrichment to distinguish a gene-state change from a compositional change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Itgb3 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.18,
+         "stat": 0.04245282228886419,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Itgb3 expression within Micro declines with distance from the plaque-adjacent niche, as predicted by spatially localized plaque engagement."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Itgb3>0, plaque_adjacent vs plaque_intermediate (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.032199861207494795,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_intermediate",
+          "threshold": 0
+         },
+         "why": "Compare the fraction of Micro cells with detectable Itgb3 across adjacent and intermediate niches to test plaque-localized state prevalence independently of Micro abundance."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.008977556109725686,
+     "CES": 2.046841871852895,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Itgb3 is elevated in plaque-adjacent endothelial cells as part of an \u03b1v\u03b23-associated vascular activation and remodeling state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3207956455615144,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgb3 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.305,
+         "stat": 0.0015833133277893367,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Itgb3 is elevated in Endo relative to the full non-endothelial population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgb3 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.3,
+         "stat": 0.0015115943665035343,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether endothelial Itgb3 enrichment persists against nearby non-endothelial cells rather than reflecting a shared local signal or neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Itgb3 separates Endo from Pericyte (spin null, gene map rotated)",
+         "p": 0.365,
+         "stat": 0.501113312024058,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Test whether Itgb3 preferentially identifies Endo over a spatially associated vascular cell type that could otherwise explain its attribution."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3207956455615144,
+     "CES": 0.49377153540483437,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Itgb3 is elevated in plaque-adjacent astrocytes as part of an integrin-mediated reactive adhesion response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.971830985915493,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgb3 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.008718290439406423,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Itgb3 is elevated in astrocytes relative to the full non-astrocyte population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgb3 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.009013187390396657,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether astrocytic Itgb3 exceeds nearby non-astrocyte expression, challenging neighborhood bleed as an explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Itgb3 separates Astro from ['MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": 0.4970861776735457,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess whether Itgb3 distinguishes astrocytes from other macroglia rather than merely separating glial from non-glial cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.971830985915493,
+     "CES": 0.01240925798181993,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Itgb3 marks a matrix-remodeling pericyte state that is elevated in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6126907267349314,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgb3 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": -0.005215353307958987,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Itgb3 is enriched in Pericyte relative to the overall non-Pericyte population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Itgb3 separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.64,
+         "stat": 0.4988866879759421,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Test whether Itgb3 distinguishes Pericyte from Endo rather than marking a shared vascular state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgb3 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": -0.00548904886874632,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Assess whether Pericyte Itgb3 enrichment persists against nearby non-Pericyte cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Itgb3 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.345,
+         "stat": 0.0031703557310507006,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Itgb3 tracks the Pericyte identity program within Pericyte cells, rather than merely reflecting shared vascular or neighborhood expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6126907267349314,
+     "CES": 0.2127586928006163,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Itgb3 marks an integrin-associated OPC state that is enriched in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6525516408019334,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgb3 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": -0.005186874433512692,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Itgb3 is elevated in OPC relative to the full non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgb3 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.925,
+         "stat": -0.0037210175492594973,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC retain elevated Itgb3 relative to nearby non-OPC cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Itgb3 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.405,
+         "stat": 0.5002105530453214,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess per-unit discrimination of OPC from MOL to distinguish OPC association from a shared oligodendroglial signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6525516408019334,
+     "CES": 0.18538511398525973,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.046841871852895,
+   "p_best": 0.008977556109725686,
+   "CES_iter1": 2.046841871852895,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, pair specificity/local contrast with explicit cell-type references; prioritize niche follow-up on chains with informative gene-to-cell evidence.",
+    "Region-based state and gene-high-fraction contrasts can be more informative than a distance gradient; adjacent\u2013distant and adjacent\u2013intermediate comparisons test different boundaries.",
+    "Treat abundance_in_region as cell-context evidence, not gene-specific support; with only 2 units and 2 sections, check consistency across replicates."
+   ],
+   "cost_usd": 0.104126,
+   "secs": 223.1
+  }
+ },
+ "CES": 2.046841871852895,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

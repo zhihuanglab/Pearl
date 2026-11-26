@@ -1,0 +1,577 @@
+{
+ "run_id": "screen1_ADG_Ndst4_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Ndst4",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Ndst4 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Ndst4_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Ndst4",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ndst4 is preferentially associated with Neuron and is elevated within neurons in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.12469040908702707,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ndst4 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.365,
+         "stat": 0.00014316034870245214,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Directly tests whether Ndst4 expression is elevated in Neuron relative to all non-neuronal cells."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ndst4 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.04,
+         "stat": 0.5063429239321837,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Ndst4 consistently discriminates Neuron from other cells within units rather than relying only on mean expression differences."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ndst4 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.365,
+         "stat": 0.0007257351529664052,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether neuronal Ndst4 enrichment persists relative to nearby non-neuronal cells, addressing shared spatial exposure and neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ndst4 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.625,
+         "stat": -0.014345036629912671,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Ndst4 covaries with a neuronal identity program within neurons, providing an intrinsic-identity cross-check distinct from between-cell-type comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.44,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ndst4 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.25,
+         "stat": 0.006790166737067518,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Ndst4 is elevated within neurons near plaques relative to neurons in the biologically matched distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether neuronal representation changes across the same niches, distinguishing abundance from within-neuron expression."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Ndst4 in Neuron vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.55,
+         "stat": 0.0022622642791134454,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether neuronal Ndst4 declines with distance from the plaque-adjacent region, as predicted by spatially localized elevation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.44,
+     "CES": 0.35654732351381263,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ndst4 is associated with OPCs and is elevated within plaque-adjacent OPCs relative to plaque-distant OPCs, consistent with altered heparan-sulfate-dependent signaling near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.10079459856696674,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ndst4 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.165,
+         "stat": 0.00354314243796975,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Ndst4 is enriched in OPCs against the full set of alternative cell identities."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ndst4 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": 0.005516417405666453,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC enrichment persists relative to nearby non-OPC cells rather than reflecting shared local signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ndst4 separates OPC from all_other (spin null, gene map rotated)",
+         "p": 0.25,
+         "stat": 0.5025215904145751,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit OPC discrimination by Ndst4 without relying solely on a mean-expression difference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ndst4 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.053667528976973945,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Ndst4 covaries with the OPC identity program rather than relying solely on spatial contrast."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8304074862067723,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ndst4 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.765,
+         "stat": -0.014676666288265302,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Ndst4 expression is elevated within plaque-adjacent OPCs relative to the specified distant comparator."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Ndst4>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.87,
+         "stat": -0.026967513154884472,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the share of OPCs with detectable Ndst4 expression increases near plaques, complementing the expression-level contrast."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.865,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether OPC enrichment accompanies or substitutes for the proposed gene-expression state change."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8304074862067723,
+     "CES": 0.0807087442696582,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ndst4 is upregulated within plaque-adjacent astrocytes relative to plaque-distant astrocytes, consistent with altered heparan-sulfate modification during local matrix remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.18572864321608043,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ndst4 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.22,
+         "stat": 0.003995941138954386,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Ndst4 expression is elevated in Astro relative to the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ndst4 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.105,
+         "stat": 0.005280821978079333,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Astro with nearby non-Astro cells to challenge spatially shared expression or neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ndst4 separates Astro from ['MOL', 'Micro', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.48,
+         "stat": 0.5006810285395915,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "MOL",
+           "Micro",
+           "OPC"
+          ]
+         },
+         "why": "Determine whether Ndst4 distinguishes Astro from other glial populations rather than merely separating glia from neurons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014692469821804945,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ndst4 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.71,
+         "stat": -0.007552612654944224,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted increase in Ndst4 within astrocytes against the biologically matched plaque-distant comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests astrocyte enrichment separately so abundance is not mistaken for gene-specific state evidence."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Ndst4 in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.36,
+         "stat": 0.013488807566950861,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests the complementary prediction that astrocytic Ndst4 expression declines with distance from the plaque-adjacent niche without imposing an arbitrary distance cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.18572864321608043,
+     "CES": 0.7311211138616375,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ndst4 is associated with mature oligodendrocytes whose heparan-sulfate remodeling state is elevated in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7617134058098186,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ndst4 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.00781936300315262,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Ndst4 expression is elevated in MOL relative to the remaining cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ndst4 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.755,
+         "stat": -0.003245578327630454,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Assess whether MOL retain elevated Ndst4 relative to adjacent non-MOL cells, arguing against neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ndst4 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": 0.48763479388385406,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Test whether Ndst4 distinguishes mature oligodendrocytes from their lineage-matched progenitors."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ndst4 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.535,
+         "stat": 0.005153376618710894,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Ndst4 covaries with the MOL identity program within MOL cells, distinguishing identity coupling from a potentially independent state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7617134058098186,
+     "CES": 0.11820840095381699,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ndst4 is enriched in microglia and increases within plaque-adjacent microglia, potentially altering local heparan-sulfate sulfation.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6027733425620777,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ndst4 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.805,
+         "stat": -0.0037789790405324958,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Ndst4 is enriched in microglia relative to the full non-microglial population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ndst4 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.425,
+         "stat": 0.0005752818349106197,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether microglial Ndst4 exceeds expression in nearby non-microglial cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ndst4 separates Micro from Astro (spin null, gene map rotated)",
+         "p": 0.49,
+         "stat": 0.49957206346906563,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro"
+         },
+         "why": "Assess whether Ndst4 distinguishes microglia from astrocytes rather than marking a shared plaque-associated glial response."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ndst4 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.09575686806677391,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Ndst4 tracks the Micro identity program within Micro cells, distinguishing intrinsic identity association from an unrelated state or neighbourhood signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6027733425620777,
+     "CES": 0.21984596245260463,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.7311211138616375,
+   "p_best": 0.18572864321608043,
+   "CES_iter1": 0.35654732351381263,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 3,
+   "lessons": [
+    "At cell resolution, marker AUROC and local contrast supplied complementary signals; specificity and program coexpression were less informative in this run.",
+    "Astro\u2013plaque abundance was informative about niche composition, not gene localization; retain gene-dependent state or distance tests for that link.",
+    "With only 2 units and 2 sections, treat isolated favorable comparisons as exploratory and prioritize chains supported at both links."
+   ],
+   "cost_usd": 0.140144,
+   "secs": 288.0
+  }
+ },
+ "CES": 0.7311211138616375,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

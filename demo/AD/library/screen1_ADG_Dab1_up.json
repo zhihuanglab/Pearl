@@ -1,0 +1,576 @@
+{
+ "run_id": "screen1_ADG_Dab1_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Dab1",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Dab1 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Dab1_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Dab1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Dab1 is preferentially associated with Neuron, and these neurons show increased Dab1 expression in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.006557377049180328,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Dab1 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.03386134802968074,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Directly tests whether Dab1 expression is higher in Neuron than in the other observed cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Dab1 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.025948982602930666,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether neuronal Dab1 enrichment persists relative to nearby non-neuronal cells, helping distinguish cell association from shared local signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Dab1 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5412444890735196,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assesses per-unit neuronal discrimination by Dab1 without relying solely on differences in mean expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Dab1 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.1,
+         "stat": 0.022603569514284817,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Dab1 covaries with the neuronal identity program within Neuron, complementing the between-cell-type and local comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.4599000788850907,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Dab1 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.275,
+         "stat": 0.04317705220952303,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Dab1 is elevated within neurons near plaques relative to neurons in the matched distant niche."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Dab1 in Neuron vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.53,
+         "stat": 0.007286468577398727,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether neuronal Dab1 declines with distance from the plaque-adjacent niche, as predicted by spatially localized upregulation."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether neuronal representation changes between niches independently of Dab1 expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4599000788850907,
+     "CES": 0.3373365159329059,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent OPCs have elevated Dab1 associated with a locally altered migration or differentiation state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.019673342386921207,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Dab1 in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.06201377335031616,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether elevated Dab1 distinguishes OPCs from mature cells of the same lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Dab1 in OPC vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.03814144164713458,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Challenge neuronal neighbourhood bleed by testing whether OPC Dab1 exceeds expression in spatially adjacent neurons."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Dab1 separates OPC from all_other (spin null, gene map rotated)",
+         "p": 0.76,
+         "stat": 0.49687364662434547,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Dab1 consistently discriminates OPCs from other cells rather than reflecting a small high-expression subset."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Dab1 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.12981794891458137,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 10,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Dab1 covaries with a multi-marker OPC identity program within OPCs despite weak specificity against other cells."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.7669093574395308,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Dab1 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.615,
+         "stat": -0.016577958411989807,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the claimed Dab1 increase within OPCs using the plaque-distant niche as a same-cell-type comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.88,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether plaque adjacency changes OPC representation independently of Dab1 expression."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Dab1 in OPC vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.87,
+         "stat": -0.042139159217002564,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether OPC Dab1 expression declines with distance from the plaque-adjacent niche, as expected for a locally associated state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7669093574395308,
+     "CES": 0.11525596315674692,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Dab1 is elevated in plaque-adjacent astrocytes relative to plaque-distant astrocytes, consistent with a local remodeling response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.015865234636124603,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Dab1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.025386756243564734,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Dab1 is elevated in Astro against the full non-Astro cellular background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Dab1 in Astro vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 0.89,
+         "stat": -0.01904133157045929,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Compare Astro with neighboring Neuron cells to challenge neuronal expression or spatial bleed as the source of apparent Astro Dab1."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Dab1 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.07449889023536183,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Determine whether Dab1 tracks the Astro identity program within Astro cells rather than merely appearing in their neighborhood."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Dab1 separates Astro from Neuron (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.46482724761647526,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Neuron"
+         },
+         "why": "Assess whether Dab1 discriminates Astro from Neuron across units despite the failed spatial contrast."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014805063291139241,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Dab1 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": -0.03367163726999428,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Dab1 is elevated within astrocytes near plaques relative to plaque-distant astrocytes."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Dab1 in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.68,
+         "stat": -0.013366252354785663,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether astrocytic Dab1 declines with distance from the plaque-adjacent niche, as expected for a localized response."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether astrocyte abundance also differs across the same regions, separating distribution changes from within-astrocyte state changes."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.015865234636124603,
+     "CES": 1.7995535005934686,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Dab1 is associated with a plaque-responsive Micro state and is increased within Micro in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9880546075085324,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Dab1 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.04814287734769271,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess Micro enrichment against the full cellular background, including potentially Dab1-expressing Neuron cells."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Dab1 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.04421657134069401,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether Micro expression exceeds that of nearby non-Micro cells rather than reflecting spatial neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Dab1 separates Micro from ['Astro', 'MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.965,
+         "stat": 0.48711044739687426,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": [
+           "Astro",
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Measure whether Dab1 distinguishes Micro from other major glial types, while retaining the broader comparisons as safeguards."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9880546075085324,
+     "CES": 0.005219052290654504,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Dab1 marks a mature oligodendrocyte state that is elevated in plaque_adjacent tissue during local myelin remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Dab1 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.06980913001445488,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Dab1 is elevated in MOL relative to the other measured cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Dab1 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4511094176287293,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Test whether Dab1 distinguishes mature oligodendrocytes from their precursor alternative."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Dab1 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.05680431424508127,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL retain higher Dab1 expression than adjacent non-MOL cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Dab1 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0919240107368842,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Dab1 covaries with the MOL identity program within MOL cells, distinguishing identity association from a potentially independent state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.7995535005934686,
+   "p_best": 0.015865234636124603,
+   "CES_iter1": 0.3373365159329059,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 3,
+   "lessons": [
+    "Reference choice matters: all-other specificity and program coexpression added information beyond Neuron-referenced contrasts; OPC-vs-MOL specificity alone did not establish broad OPC selectivity.",
+    "Separate niche abundance from gene-state evidence: Astro abundance was informative, but state-in-region and distance-gradient tests added little across tested chains.",
+    "With only 2 units and 2 sections, prioritize complete chains with evidence at both links; strong gene-to-cell evidence alone cannot resolve a weak or untested niche link."
+   ],
+   "cost_usd": 0.13583,
+   "secs": 282.7
+  }
+ },
+ "CES": 1.7995535005934686,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

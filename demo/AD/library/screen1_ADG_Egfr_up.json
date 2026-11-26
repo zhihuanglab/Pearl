@@ -1,0 +1,495 @@
+{
+ "run_id": "screen1_ADG_Egfr_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Egfr",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Egfr is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Egfr_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Egfr",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Egfr is elevated in plaque-adjacent reactive astrocytes relative to astrocytes farther from plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.014024866785079929,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Egfr in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.0037613418285965218,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Egfr is elevated in Astro compared with the overall non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Egfr in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.0039010697338204593,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro Egfr elevation persists relative to nearby non-Astro cells rather than reflecting a shared local signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Egfr separates Astro from OPC (spin null, gene map rotated)",
+         "p": 0.07,
+         "stat": 0.501932921263579,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "OPC"
+         },
+         "why": "Assess whether Egfr distinguishes Astro from OPC, a biologically relevant alternative source of glial Egfr expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Egfr ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.235,
+         "stat": 0.01590384858347969,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Egfr covaries with the astrocyte identity program within Astro cells, complementing the existing between-cell comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01463064786038728,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Egfr in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.011096024178105499,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Egfr is elevated within astrocytes near plaques relative to astrocytes farther away."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Egfr in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": -0.028503985369663906,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether astrocytic Egfr declines with distance from the plaque-adjacent niche, as expected for spatially localized state elevation."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether astrocyte enrichment accompanies or substitutes for the proposed within-astrocyte expression change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Astro with Egfr>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.045,
+         "stat": 0.01154997744145031,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Compare the fraction of Astro cells with detectable Egfr between plaque-adjacent and plaque-distant niches, independently of total Astro abundance."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.01463064786038728,
+     "CES": 1.8347364424350692,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Egfr is elevated in plaque-adjacent OPC relative to plaque-distant OPC, consistent with a localized progenitor response to plaque-associated injury.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6834785309291818,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Egfr in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.8,
+         "stat": -0.0008199943920684104,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Egfr enrichment is attributable to OPC rather than broadly shared across other cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Egfr separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.595,
+         "stat": 0.49989727104525195,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Egfr distinguishes progenitors from mature cells of the same oligodendrocyte lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Egfr in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.58,
+         "stat": -0.0002790906233097231,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC retain higher Egfr expression than adjacent non-OPC cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Egfr ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.835,
+         "stat": -0.02984447423033569,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Egfr covaries with the OPC identity program rather than behaving as an identity-independent state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6834785309291818,
+     "CES": 0.16527512271345982,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Egfr is associated with an activated Micro state that is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7896402121929877,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Egfr in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.645,
+         "stat": -0.0002847210179989391,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Egfr is elevated in Micro relative to the overall non-Micro population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Egfr separates Micro from ['Astro', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": 0.4982659996805111,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": [
+           "Astro",
+           "OPC"
+          ]
+         },
+         "why": "Test whether Egfr distinguishes Micro from competing glial populations rather than merely separating glia from other cells."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Egfr in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.725,
+         "stat": -0.0008134480021030492,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Assess whether Micro retain higher Egfr expression than adjacent non-Micro cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Egfr ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.905,
+         "stat": -0.03336494340158201,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Egfr covaries with the Micro identity program within Micro cells despite the absent between-cell-type enrichment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7896402121929877,
+     "CES": 0.10257074345792395,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Egfr is associated with a reactive pericyte state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5440456515302414,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Egfr in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.605,
+         "stat": -0.00023657381900637608,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Egfr is elevated in Pericyte cells relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Egfr in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.64,
+         "stat": -0.0004728936898175397,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Pericyte Egfr enrichment persists against nearby non-Pericyte cells, directly challenging neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Egfr separates Pericyte from all_other (spin null, gene map rotated)",
+         "p": 0.435,
+         "stat": 0.5001341967148297,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit cell-level discrimination to distinguish broadly supported Pericyte association from enrichment driven by a few high-expression cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5440456515302414,
+     "CES": 0.26436465659624936,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Egfr is elevated in plaque-adjacent Endo cells relative to plaque-distant Endo cells, consistent with a localized endothelial remodeling response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.450038814253705,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Egfr in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.325,
+         "stat": 0.00042117922914714943,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Egfr is elevated in Endo compared with the overall non-Endo population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Egfr in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.41,
+         "stat": 0.0001545505671560632,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether endothelial Egfr exceeds expression in nearby non-Endo cells rather than reflecting neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Egfr separates Endo from Pericyte (spin null, gene map rotated)",
+         "p": 0.44,
+         "stat": 0.5000737727243195,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Determine whether Egfr preferentially identifies Endo over the closely associated perivascular alternative."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Egfr ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.9095477386934674,
+         "stat": -0.02518262686319296,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Egfr covaries with the endothelial identity program within Endo cells, complementing the weak between-cell-type contrasts."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.450038814253705,
+     "CES": 0.34675002824851847,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8347364424350692,
+   "p_best": 0.01463064786038728,
+   "CES_iter1": 1.8347364424350692,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, specificity and local contrast against all other cells were more informative than close-cell-type AUROC or program coexpression; retain both comparison types for future genes.",
+    "For the Astro\u2192plaque_adjacent chain, within-cell-type regional state and gene-high fraction were informative, while distance gradient was not; abundance provides niche context, not gene-specific evide",
+    "With only 2 units and 2 sections, prioritize chains with informative gene-to-cell evidence before extending to niche tests, and check unit/section consistency before generalizing."
+   ],
+   "cost_usd": 0.118452,
+   "secs": 252.2
+  }
+ },
+ "CES": 1.8347364424350692,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

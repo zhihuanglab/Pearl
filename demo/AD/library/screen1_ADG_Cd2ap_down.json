@@ -1,0 +1,573 @@
+{
+ "run_id": "screen1_ADG_Cd2ap_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Cd2ap",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Cd2ap is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Cd2ap_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Cd2ap",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd2ap is reduced in plaque_adjacent Micro relative to plaque_distant Micro, potentially altering endocytic trafficking and plaque-associated phagocytic function.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.017041420118343194,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd2ap in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.009493497034258312,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cd2ap is enriched in Micro relative to the full non-Micro population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd2ap ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.45,
+         "stat": 0.008381423395783214,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Cd2ap tracks the Micro identity program within Micro rather than behaving solely as a state-associated gene."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd2ap in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.05,
+         "stat": 0.006136708813354363,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to distinguish intrinsic expression from shared local signal or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cd2ap separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.08,
+         "stat": 0.5037730941637358,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cd2ap consistently discriminates Micro from the broader cell population within units, complementing mean enrichment and spatial contrast."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014836644327429392,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cd2ap in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": 0.021627025578545334,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cd2ap expression is lower within plaque-adjacent Micro than within plaque-distant Micro."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Cd2ap>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.87,
+         "stat": 0.01817025213971779,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the proposed reduction includes fewer Micro with detectable Cd2ap expression, using zero as the expression-detection threshold."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Assesses altered Micro occupancy as a distinct, gene-independent explanation rather than treating enrichment as evidence of Cd2ap downregulation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.017041420118343194,
+     "CES": 1.7684942168544426,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd2ap is reduced in plaque-adjacent endothelial cells relative to plaque-distant endothelial cells, consistent with impaired vascular cytoskeletal and junctional maintenance.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.009794539825499578,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd2ap in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.012109710486688168,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cd2ap is enriched in Endo against the full non-Endo population without selecting a favorable reference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd2ap ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.58,
+         "stat": -5.16093045309927e-06,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 10,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Cd2ap tracks endothelial identity within Endo rather than behaving solely as a variable state gene."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd2ap in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.010490722413811856,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Endo with nearby non-Endo cells to test whether the signal is endothelial-intrinsic rather than neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cd2ap separates Endo from all_other (spin null, gene map rotated)",
+         "p": 0.15,
+         "stat": 0.5025199561568725,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cd2ap consistently discriminates endothelial cells from other cell types at the per-unit level."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014820310520791862,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cd2ap in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.875,
+         "stat": 0.015545801158101787,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Cd2ap within endothelial cells near plaques relative to distant endothelial cells."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Endo with Cd2ap>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.78,
+         "stat": 0.015458126588841922,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer plaque-adjacent endothelial cells have detectable Cd2ap expression, complementing the expression-level comparison."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Distinguishes altered endothelial occupancy from a within-endothelial Cd2ap state change without treating abundance as gene-specific evidence."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014820310520791862,
+     "CES": 1.829142696757931,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd2ap is reduced in plaque-adjacent neurons relative to plaque-distant neurons, consistent with altered neuronal endosomal and cytoskeletal homeostasis near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.014422854944209312,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd2ap in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.255,
+         "stat": 0.0005591360743236878,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cd2ap is enriched in neurons relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd2ap in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.245,
+         "stat": 0.001909783252323089,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether neuronal Cd2ap exceeds expression in nearby non-neuronal cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd2ap ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.06053795931974312,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Cd2ap tracks the neuronal identity program within neurons rather than merely showing a between-cell-type difference."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.9865599452125154,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cd2ap in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": 0.02963348586563655,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Cd2ap within neurons near plaques relative to distant neurons."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Cd2ap>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": 0.04637799097710011,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer plaque-adjacent neurons have detectable Cd2ap, complementing the expression-level comparison."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether altered neuronal representation accompanies or occurs without a within-neuron Cd2ap state change."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9865599452125154,
+     "CES": 0.005876521071635244,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd2ap is reduced within plaque-adjacent astrocytes relative to plaque-distant astrocytes, potentially accompanying altered endocytic trafficking and process remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9466451505202828,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd2ap in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.895,
+         "stat": -0.00468747762207462,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cd2ap is elevated in Astro cells relative to the remaining cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd2ap in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.96,
+         "stat": -0.005934299484864301,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro Cd2ap enrichment persists against spatially adjacent non-Astro cells rather than reflecting neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd2ap ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.05295242128741864,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Cd2ap tracks the Astro identity program within Astro cells, supporting an intrinsic association rather than solely a state-dependent signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9466451505202828,
+     "CES": 0.023812785570341603,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd2ap is reduced in plaque-adjacent Pericyte cells relative to plaque-distant Pericyte cells, potentially reflecting altered adhesion and endocytic trafficking at the vascular interface.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.12755244755244755,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd2ap in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.105,
+         "stat": 0.004285333087619487,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cd2ap is elevated in Pericyte cells relative to the remaining cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd2ap in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.095,
+         "stat": 0.004006654576221306,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Pericyte cells with nearby non-Pericyte cells to distinguish intrinsic expression from a shared vascular neighbourhood signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd2ap ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.14,
+         "stat": 0.02104089413475056,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Cd2ap tracks the Pericyte identity program within Pericyte cells rather than only a variable cellular state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cd2ap separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.24,
+         "stat": 0.5027812797151253,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Test whether Cd2ap preferentially identifies Pericyte cells over the vascular Endo comparator."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.12755244755244755,
+     "CES": 0.8943112034726645,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.829142696757931,
+   "p_best": 0.014820310520791862,
+   "CES_iter1": 1.7684942168544426,
+   "n_chains": 5,
+   "best_chain": "Endo->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "At cell resolution, pair all-other specificity with local contrast; program coexpression alone does not establish cell-type specificity.",
+    "For plaque-adjacent chains, separate gene-independent abundance from within-cell-type state and gene-high-fraction comparisons against plaque-distant cells.",
+    "With only 2 units and 2 sections, check unit-level consistency; Astro and Pericyte chains lacking niche tests cannot establish a complete cell-to-niche link."
+   ],
+   "cost_usd": 0.13217600000000002,
+   "secs": 284.1
+  }
+ },
+ "CES": 1.829142696757931,
+ "best_chain": "Endo->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

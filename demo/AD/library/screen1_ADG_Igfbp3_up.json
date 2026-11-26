@@ -1,0 +1,602 @@
+{
+ "run_id": "screen1_ADG_Igfbp3_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Igfbp3",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Igfbp3 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Igfbp3_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Igfbp3",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated astrocyte reactivity increases Igfbp3 expression in Astro within plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8479986659835648,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Igfbp3 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.82,
+         "stat": -0.0012854299844866357,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Igfbp3 expression is enriched in Astro compared with the broader cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Igfbp3 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": -0.003470020434237996,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds nearby non-Astro expression rather than reflecting a shared spatial signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Igfbp3 separates Astro from ['Endo', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": 0.49668901966245393,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "Endo",
+           "Pericyte"
+          ]
+         },
+         "why": "Determine whether Igfbp3 distinguishes Astro from vascular cells that could provide an alternative expression source."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Igfbp3 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.785,
+         "stat": -0.02745888372967304,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Igfbp3 covaries with the Astro identity program within Astro cells rather than merely appearing in the same spatial neighborhood."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01473899692937564,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Igfbp3 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.4,
+         "stat": 0.004042587897901302,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Igfbp3 expression is higher within plaque-adjacent Astro than within plaque-distant Astro."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separates Astro compositional enrichment from the hypothesized within-Astro expression change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Igfbp3 in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.96,
+         "stat": -0.039731907667122104,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Astro Igfbp3 expression declines away from the plaque-adjacent niche rather than being elevated uniformly."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8479986659835648,
+     "CES": 0.07160483094662613,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Igfbp3 is preferentially associated with Endo cells and is increased in their plaque-adjacent state relative to plaque-distant Endo cells.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4576479012054485,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Igfbp3 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.555,
+         "stat": -0.0007778635017179278,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Igfbp3 expression is higher in Endo than in the remaining cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Igfbp3 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.665,
+         "stat": -0.0012304307123436652,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether Endo expression exceeds nearby non-Endo cells rather than merely reflecting a shared spatial signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Igfbp3 separates Endo from Pericyte (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": 0.4944630449859992,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Test whether Igfbp3 discriminates Endo from Pericyte cells rather than marking vascular cells generally."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Igfbp3 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.23,
+         "stat": 0.03544846961463462,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Igfbp3 covaries with the Endo identity program within Endo cells; positive coexpression would support an intrinsic association but would not establish preferential expression."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014832580887885628,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Igfbp3 in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.83,
+         "stat": -0.00761279282801536,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Igfbp3 is increased within Endo cells near plaques relative to the specified distant baseline."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether plaque association reflects an altered Endo fraction rather than an Igfbp3 state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Igfbp3 in Endo vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.029511978970208238,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Endo Igfbp3 expression declines with distance from the plaque-adjacent region, supporting spatially localized induction."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4576479012054485,
+     "CES": 0.33946852499202956,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Igfbp3 is preferentially associated with Pericyte and is elevated within this cell type in plaque_adjacent regions, consistent with altered perivascular IGF regulation.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.196089620353235,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Igfbp3 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.44,
+         "stat": 0.0018329678496047039,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Igfbp3 is elevated in Pericyte relative to the full non-Pericyte population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Igfbp3 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.53,
+         "stat": -0.0002465148557975275,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Pericyte with nearby non-Pericyte cells to distinguish cell-associated expression from shared local signal or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Igfbp3 separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.09,
+         "stat": 0.5055369550140009,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Assess per-unit discrimination from Endo to test whether the association is Pericyte-preferential rather than broadly vascular."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Igfbp3 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.195,
+         "stat": 0.0038019054096160333,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Igfbp3 covaries with the Pericyte identity program within target cells, complementing the weak between-cell and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.6404256755453546,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Igfbp3 in Pericyte, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.525,
+         "stat": 0.0008545848073278142,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Igfbp3 is elevated within Pericytes near plaques rather than merely associated with more Pericytes."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Pericyte fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.83,
+         "stat": -0.0027150512661412857,
+         "gene_involving": false,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the alternative explanation that plaque-adjacent enrichment reflects a change in Pericyte fraction rather than Igfbp3 state."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Pericyte with Igfbp3>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.635,
+         "stat": 0.00011159593344418212,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether detectable Igfbp3 expression extends to a larger share of plaque-adjacent Pericytes, complementing the expression-level contrast."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6404256755453546,
+     "CES": 0.19353126494115147,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Igfbp3 is associated with a stress-responsive OPC state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.48267401101652474,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Igfbp3 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.425,
+         "stat": 0.0011777147688108516,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Igfbp3 is elevated in OPCs relative to the full non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Igfbp3 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.675,
+         "stat": -0.001436179235672891,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether OPC-associated Igfbp3 exceeds expression in nearby non-OPC cells rather than reflecting a shared local signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Igfbp3 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.42,
+         "stat": 0.5012250359000516,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Igfbp3 separates OPCs from mature oligodendrocytes rather than merely marking the broader oligodendroglial lineage."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.48267401101652474,
+     "CES": 0.31634608459952207,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Igfbp3 is associated with a plaque-responsive Micro state and is upregulated within Micro cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.02727272727272727,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Igfbp3 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.0072793754307295885,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Igfbp3 expression is higher in Micro than in the other observed cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Igfbp3 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.006008826485278654,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Micro retain higher Igfbp3 expression than nearby non-Micro cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Igfbp3 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.3,
+         "stat": 0.5020615349891014,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assesses per-unit discrimination of Micro from other cells rather than relying solely on average expression enrichment."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014650033715441671,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Igfbp3 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.355,
+         "stat": 0.007902225074210366,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Igfbp3 expression within Micro cells is higher in plaque-adjacent than plaque-distant regions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the alternative that regional enrichment reflects a change in Micro abundance rather than Igfbp3 expression within Micro cells."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Igfbp3>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.51,
+         "stat": 0.0017117742308581999,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent Micro cells more frequently express detectable Igfbp3, complementing the expression-level contrast."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.02727272727272727,
+     "CES": 1.5642714304385628,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.5642714304385628,
+   "p_best": 0.02727272727272727,
+   "CES_iter1": 0.07160483094662613,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 5,
+   "lessons": [
+    "Cell-type specificity and local contrast were more informative than marker AUROC here; retain complementary comparisons rather than relying on a single classifier-style test.",
+    "Plaque-adjacent abundance was informative for Astro, Endo and Micro localization, but is gene-independent; pair it with within-cell-type regional expression tests.",
+    "Prioritize complete gene\u2192cell\u2192niche chains: OPC lacked a niche test, and strong niche evidence cannot rescue weak gene\u2192cell evidence; check consistency across the two units and sections."
+   ],
+   "cost_usd": 0.14476,
+   "secs": 313.7
+  }
+ },
+ "CES": 1.5642714304385628,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

@@ -1,0 +1,985 @@
+{
+ "run_id": "benchmark_AD02",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Gfap",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD02"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Gfap",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Gfap is upregulated in reactive Astro cells in plaque_adjacent relative to Astro cells farther from plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gfap in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5015442076678577,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Gfap expression is higher in Astro cells than in the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gfap in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.39646122578601256,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro enrichment persists against nearby non-Astro cells sharing the local environment, arguing against neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gfap separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.7053779611568693,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Astro cells by Gfap rather than relying only on mean expression differences."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.006,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Gfap in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.45757312041728104,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the claimed increase in Gfap within Astro cells near plaques relative to distant Astro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures Astro enrichment so that a compositional difference is not mistaken for per-cell Gfap upregulation."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Gfap in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.12590554591964595,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Astro Gfap declines with increasing distance from the plaque-adjacent region, as predicted by spatially localized reactivity."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.006,
+     "CES": 2.221848749616356,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A reactive, astroglial-like subset of OPC-labeled cells expresses elevated Gfap preferentially in plaque_adjacent.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.014851115699395507,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gfap in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.060324222789854,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Gfap is elevated in OPC-labeled cells relative to mature oligodendrocytes rather than broadly expressed across the oligodendroglial lineage."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gfap ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.09431052436970613,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 10,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Gfap expression accompanies the OPC identity program, challenging astroglial mislabeling as an alternative explanation."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gfap in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.033133753863490024,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC-associated Gfap exceeds the immediate non-OPC neighborhood signal rather than merely reflecting local expression or bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014851115699395507,
+     "CES": 1.8282409184754078,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "The Other label contains GFAP-high reactive astroglial cells whose increased GFAP-associated state near plaques contributes to the plaque_adjacent signal.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gfap in Other vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.1670149690819706,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Gfap is elevated in Other relative to the remaining cell population without excluding Astro."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gfap in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.04819848221837779,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 8
+         },
+         "why": "Test whether Other cells retain elevated Gfap against nearby reference cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gfap separates Other from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.42544917423081524,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Measure per-unit discrimination to distinguish a broadly informative Other-associated signal from enrichment driven by a few extreme cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Gfap-associated astrocyte\u2013microglia reactivity links Micro cells to the plaque_adjacent niche, conditional on demonstrating a genuine Gfap-to-Micro association.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.01485148514851485,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gfap in Micro vs Astro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.38196032140520136,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro"
+         },
+         "why": "Test Micro enrichment against the principal biological alternative source of Gfap."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gfap in Micro vs adjacent Astro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.35194487985015777,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Determine whether apparent Micro expression persists when compared with nearby Astro cells rather than reflecting neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gfap ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.2002647982764016,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Gfap coheres with Micro identity rather than appearing as an isolated astrocytic signal or identity-independent state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.01485148514851485,
+     "CES": 1.8282301147269613,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated reactive MOL state expresses elevated Gfap and is enriched in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.062106588334032736,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gfap in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.185,
+         "stat": 0.032187129832150246,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Test whether elevated Gfap distinguishes MOL from the full cellular background without excluding competing Gfap-expressing cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gfap in MOL vs adjacent Astro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.4742043952852865,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Directly challenge the neighbourhood-bleed explanation by comparing MOL Gfap expression with spatially adjacent astrocytes."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gfap ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.08276581981020774,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Assess whether Gfap tracks the MOL identity program within MOL, distinguishing identity-linked expression from a restricted reactive state or contamination."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gfap separates MOL from all_other (spin null, gene map rotated)",
+         "p": 0.125,
+         "stat": 0.514789549107742,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit Gfap discrimination of MOL against the full cellular background, retaining Astro as a competing source."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.062106588334032736,
+     "CES": 1.2068623269514986,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.221848749616356,
+   "p_best": 0.006,
+   "CES_iter1": 2.221848749616356,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, pairing specificity/local contrast with marker AUROC distinguished cell-type enrichment from program coexpression alone; comparator choice matters.",
+    "The Astro\u2192plaque_adjacent chain supported both cell-identity and niche testing; chains tested only at N1 did not establish a niche link.",
+    "Use state-in-region and distance-gradient tests for gene-linked niche evidence; abundance-in-region is contextual, and two units/two sections limit generalization."
+   ],
+   "cost_usd": 0.092002,
+   "secs": 266.5
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Gfap",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Gfap is enriched in Astro cells and is elevated within Astro cells in plaque_adjacent relative to more distant niches, consistent with plaque-associated astrocyte reactivity.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.28171082482414805,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gfap in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.205,
+         "stat": 0.02804234746065254,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Gfap is elevated in Astro relative to the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gfap in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.54,
+         "stat": 0.0011847600808977039,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro retain higher Gfap expression than nearby non-Astro cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gfap separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.165,
+         "stat": 0.5167791868770275,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Astro by Gfap rather than relying solely on an average expression difference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gfap ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.71,
+         "stat": -0.045278733195038806,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 10,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1",
+           "Clu"
+          ]
+         },
+         "why": "Test whether Gfap covaries with the Astro identity program within Astro cells, providing a complementary check of intrinsic association."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.0143265306122449,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Gfap in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.26,
+         "stat": 0.05361638872641333,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Gfap is elevated within Astro cells near plaques relative to distant niches."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether Astro enrichment in cell composition accompanies or substitutes for the proposed expression-state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Gfap in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.18,
+         "stat": 0.04897836140386575,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Astro Gfap expression declines with increasing distance from the plaque-adjacent niche, as expected for spatially localized reactivity."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.28171082482414805,
+     "CES": 0.5501964647960081,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Gfap signal associates with plaque-adjacent Micro and increases within Micro near plaques relative to plaque-distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2629006047366599,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gfap in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.27,
+         "stat": 0.015474099229626892,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Gfap is elevated in Micro against the full cellular background without selecting favorable reference types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gfap in Micro vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.51,
+         "stat": 0.0008167835862250284,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Compare Micro with spatially adjacent Astro to challenge astrocytic signal bleed as an alternative explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gfap ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.125,
+         "stat": 0.05199326293220981,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Gfap tracks the Micro identity program within Micro rather than appearing as isolated neighborhood-derived signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gfap separates Micro from Astro (spin null, gene map rotated)",
+         "p": 0.645,
+         "stat": 0.4931486250052137,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro"
+         },
+         "why": "Assess whether Gfap ranks Micro above Astro consistently, directly challenging the alternative of an Astro-associated signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014350797266514805,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Gfap in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.175,
+         "stat": 0.08003618414061497,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Gfap is higher within Micro near plaques than within plaque-distant Micro."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether increased Micro abundance, rather than a within-Micro state change, could explain plaque-associated signal."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Gfap in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.3,
+         "stat": 0.04664857037987914,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Gfap within Micro declines with distance from plaque-adjacent regions, as predicted by spatially localized induction."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2629006047366599,
+     "CES": 0.5802084149073599,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A reactive, astroglial-like OPC subset expresses Gfap preferentially in plaque_adjacent tissue relative to plaque_distant tissue.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.330449591280654,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gfap separates OPC from all_other (spin null, gene map rotated)",
+         "p": 0.275,
+         "stat": 0.5069141738732421,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Measure whether Gfap discriminates OPCs from the full cellular background rather than only a favorable comparator."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gfap in OPC vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.735,
+         "stat": -0.008248819699935602,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Test OPC Gfap enrichment against nearby Astro cells, the most relevant alternative source of astroglial signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gfap ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.245,
+         "stat": 0.03231124451381153,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Gfap tracks the OPC identity program within annotated OPCs rather than appearing independently of that identity."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.330449591280654,
+     "CES": 0.4808947809539881,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Gfap marks an incompletely classified astroglial population within Other whose Gfap-associated state is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.38683058970618883,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gfap in Other vs all_other (spin null, gene map rotated)",
+         "p": 0.52,
+         "stat": -0.015594064138421793,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Gfap is elevated in Other against the full cellular background, including Astro."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gfap separates Other from all_other (spin null, gene map rotated)",
+         "p": 0.525,
+         "stat": 0.49052204703779745,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Assesses whether Gfap discriminates individual Other cells rather than producing only a mean-expression difference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gfap in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.34,
+         "stat": 0.0028562273014594887,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Gfap enrichment persists against nearby non-Other cells, challenging neighborhood bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gfap ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.28,
+         "stat": -0.021927689339547755,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 10,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Test whether Gfap covaries with the Other identity program within target cells rather than behaving as an isolated signal consistent with state variation or neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.38683058970618883,
+     "CES": 0.412479190185429,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated injury induces a GFAP-linked reactive program in a subset of MOL cells, increasing Gfap within MOL in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.18588227799719712,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gfap in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.145,
+         "stat": 0.039485530543846625,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Gfap is enriched in MOL relative to the overall non-MOL population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gfap ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.13,
+         "stat": 0.06002037009541262,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Determine whether Gfap tracks the MOL identity program within annotated MOL, providing evidence complementary to between-cell-type enrichment."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gfap in MOL vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.645,
+         "stat": -0.007017347233105215,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Directly challenge the astrocytic-neighborhood alternative by comparing MOL Gfap expression with nearby Astro expression."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.21686009574515686,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Gfap in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.405,
+         "stat": 0.03219698271536792,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Gfap expression within MOL is higher near plaques than in the matched distant region."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of MOL with Gfap>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.51,
+         "stat": 0.022109123877029624,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent MOL contain a larger Gfap-detectable subset using a prespecified expression-above-zero threshold."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.66,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures MOL enrichment so an abundance difference is not mistaken for a within-MOL reactive state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Gfap in MOL vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.08,
+         "stat": 0.08112227442468015,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Test whether Gfap in MOL declines with distance from plaque_adjacent regions without selecting an arbitrary distance cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.21686009574515686,
+     "CES": 0.663820354818647,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N2_cell_to_niche"
+    }
+   ],
+   "CES": 0.663820354818647,
+   "p_best": 0.21686009574515686,
+   "CES_iter1": 0.5501964647960081,
+   "n_chains": 5,
+   "best_chain": "MOL->plaque_adjacent",
+   "best_iteration": 5,
+   "lessons": [
+    "Astro/Micro abundance-in-region was informative about niche composition, but is gene-independent and cannot replace gene-to-cell or gene-state evidence.",
+    "Gene-to-cell tools gave weak separation across tested references; Astro-referenced local contrasts added little, so no reference choice clearly stood out.",
+    "With only 2 units and 2 sections, treat weak spatial signals cautiously; OPC/Other chains lacked niche tests and cannot support a complete cell-to-niche assessment."
+   ],
+   "cost_usd": 0.136654,
+   "secs": 343.3
+  }
+ },
+ "CES": 2.221848749616356,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.663820354818647
+ },
+ "margin": 1.5580283947977092
+}

@@ -1,0 +1,641 @@
+{
+ "run_id": "screen1_ADG_Epha1_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Epha1",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Epha1 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Epha1_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Epha1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Epha1 is associated with a Micro signaling state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.913151399393058,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Epha1 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.93,
+         "stat": -0.0018501052478413073,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Epha1 expression is elevated in Micro compared with the overall non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Epha1 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.88,
+         "stat": -0.00148272569190326,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to assess whether enrichment persists after accounting for shared spatial context and potential neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Epha1 separates Micro from ['Astro', 'MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": 0.4985771731676679,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": [
+           "Astro",
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess whether Epha1 distinguishes Micro from other major glial populations rather than merely separating glia from neurons."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Epha1 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.905,
+         "stat": -0.03211992364514115,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Epha1 covaries with the Micro identity program within Micro cells, complementing the negative between-cell-type comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014836781059428435,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Epha1 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": -0.004557734857405704,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Epha1 expression within Micro is elevated in the claimed niche relative to the specified comparison region."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Epha1 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.88,
+         "stat": -0.029459843833329266,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Micro Epha1 expression declines with distance from the plaque-adjacent region, supporting spatially localized state variation."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures Micro enrichment so that altered cell abundance is not mistaken for an Epha1-dependent state change."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.913151399393058,
+     "CES": 0.039457210998151214,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Epha1 is associated with endothelial cells and is upregulated within Endo in the plaque_adjacent niche relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8924100004979225,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Epha1 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": -0.0015579545505114128,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Epha1 expression is enriched in Endo relative to the full non-Endo population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Epha1 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.78,
+         "stat": -0.0006511187988036978,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether endothelial enrichment persists against nearby non-Endo cells rather than reflecting shared local signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Epha1 separates Endo from Pericyte (spin null, gene map rotated)",
+         "p": 0.88,
+         "stat": 0.49858359569858607,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Assess whether Epha1 discriminates Endo from a spatially associated vascular cell type."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Epha1 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.060442090149329775,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Epha1 covaries with the endothelial identity program within Endo rather than behaving as an unrelated state signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.029369079837618405,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Epha1 in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.895,
+         "stat": -0.004599473555729984,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Epha1 expression is higher within Endo in plaque_adjacent than in plaque_distant."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.01,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests endothelial enrichment independently of Epha1, distinguishing an abundance change from the claimed state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Epha1 in Endo vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": -0.051635179625315525,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Epha1 expression within Endo declines with distance from plaque_adjacent, providing spatial evidence beyond the categorical region contrast."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8924100004979225,
+     "CES": 0.049435571583259445,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Epha1 is associated with neurons and is increased in plaque-adjacent neurons relative to plaque-distant neurons, potentially reflecting altered neuronal contact signaling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.018478681565640802,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Epha1 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.115,
+         "stat": 0.0010589615717646658,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Epha1 expression is higher in Neuron than in the remaining cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Epha1 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.502256865001866,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Epha1 consistently discriminates Neuron from other cells within individual units."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Epha1 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.165,
+         "stat": 0.0009735204731951394,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Epha1 enrichment persists relative to nearby non-neuronal cells rather than reflecting neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Epha1 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.585,
+         "stat": -0.005635689612004117,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Epha1 covaries with the neuronal identity program within neurons rather than relying on weak target-versus-other-cell discrimination."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.6490984743411927,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Epha1 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.65,
+         "stat": -0.0024329656896204233,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the claimed increase in neuronal Epha1 against the biologically matched plaque-distant compartment."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Epha1 in Neuron vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.48,
+         "stat": 0.0037346537234173387,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether neuronal Epha1 declines with distance from the plaque-adjacent niche, as expected for spatially localized state alteration."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures neuronal composition across the same compartments to distinguish abundance changes from within-neuron expression changes."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6490984743411927,
+     "CES": 0.18768941164530503,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Epha1 is associated with a reactive astrocyte state enriched in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.711250294790992,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Epha1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.785,
+         "stat": -0.0005816103788445848,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Epha1 expression is elevated in Astro relative to the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Epha1 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.545,
+         "stat": -0.00012663173068893513,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro retain elevated Epha1 relative to nearby non-Astro cells rather than reflecting a shared local signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Epha1 separates Astro from ['MOL', 'Micro', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.66,
+         "stat": 0.4995920946271993,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "MOL",
+           "Micro",
+           "OPC"
+          ]
+         },
+         "why": "Assess per-unit discrimination of Astro from other glial populations rather than relying on differences from abundant neurons."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Epha1 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.08624934260825731,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Epha1 tracks the astrocyte identity program within Astro cells, complementing the unsupported between-cell-type comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.711250294790992,
+     "CES": 0.14797754059536153,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Epha1 marks a plaque-responsive OPC state with higher expression in plaque_adjacent than plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.029808184143222505,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Epha1 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.0027873476660284753,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Epha1 expression is elevated in OPC relative to the overall non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Epha1 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": 0.002219708647778494,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC retain elevated Epha1 expression compared with nearby non-OPC cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Epha1 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.185,
+         "stat": 0.501308761375235,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess per-unit discrimination of OPC from MOL to distinguish OPC association from a shared oligodendrocyte-lineage signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.34757040056900584,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Epha1 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.355,
+         "stat": 0.0007664693027210883,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether OPCs have higher Epha1 expression near plaques than in the biologically matched distant region."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Epha1 in OPC vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.77,
+         "stat": -0.016627744631721193,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Epha1 expression within OPCs declines with distance from plaque-adjacent regions, supporting spatially localized state regulation."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.875,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether OPC enrichment accompanies or provides an abundance-only alternative to the proposed expression-state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Epha1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.16,
+         "stat": 0.011224548158316174,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Compare the fraction of OPCs with detectable Epha1 expression across the biologically matched regions to test a prevalence-based state change rather than abundance."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.34757040056900584,
+     "CES": 0.4589572155861423,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N2_cell_to_niche"
+    }
+   ],
+   "CES": 0.4589572155861423,
+   "p_best": 0.34757040056900584,
+   "CES_iter1": 0.039457210998151214,
+   "n_chains": 5,
+   "best_chain": "OPC->plaque_adjacent",
+   "best_iteration": 5,
+   "lessons": [
+    "Compare complementary gene-to-cell tools: all-other AUROC was informative for Neuron, while specificity/local contrast were more informative for OPC than OPC-vs-MOL AUROC.",
+    "Micro/Endo abundance-in-region supplied niche context, not gene-specific support; pair it with state-in-region or distance-gradient tests.",
+    "Evaluate both chain links: Neuron/OPC cell association did not imply plaque association, and the Astro chain lacked a tested niche link."
+   ],
+   "cost_usd": 0.151926,
+   "secs": 325.5
+  }
+ },
+ "CES": 0.4589572155861423,
+ "best_chain": "OPC->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

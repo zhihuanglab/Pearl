@@ -1,0 +1,453 @@
+{
+ "run_id": "screen1_ADG_Cdkn2b_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Cdkn2b",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Cdkn2b is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Cdkn2b_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Cdkn2b",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Reduced Cdkn2b in Micro cells is associated with a less cell-cycle-restrained state preferentially found in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.02454408060453401,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cdkn2b in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.0073854701304787405,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cdkn2b expression is enriched in Micro compared with the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cdkn2b in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.007949057003154576,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Cdkn2b expression than nearby non-Micro cells sharing their local environment."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cdkn2b separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.29,
+         "stat": 0.501743301234647,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Micro by Cdkn2b beyond an average-expression contrast."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cdkn2b ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.105,
+         "stat": 0.040945528878199675,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Cdkn2b positively tracks the Micro identity program within Micro cells rather than relying on between-cell-type expression differences."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014834679028643355,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cdkn2b in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.91,
+         "stat": 0.013634357087619522,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test the predicted reduction of Cdkn2b within Micro cells near plaques against the same cell type in plaque-distant regions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether Micro enrichment provides an abundance-based alternative to a gene-state-specific niche association."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Cdkn2b>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.885,
+         "stat": 0.014434420541290773,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether plaque-adjacent Micro have a lower fraction of cells with detectable Cdkn2b, complementing the expression-level comparison without selecting a data-driven cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.02454408060453401,
+     "CES": 1.6100532314743148,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cdkn2b is linked to OPC cell-cycle restraint and is reduced in plaque-adjacent OPCs relative to plaque-distant OPCs.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.31387365911799764,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cdkn2b in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.22,
+         "stat": 0.0030880100146656146,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cdkn2b is enriched in OPCs relative to the full non-OPC population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cdkn2b ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.665,
+         "stat": -0.009188405681843627,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Cdkn2b tracks OPC identity within OPCs rather than merely marking an independent cell-cycle state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cdkn2b in OPC vs adjacent MOL (spin null, gene map rotated)",
+         "p": 0.285,
+         "stat": 0.00268133015325177,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL",
+          "k": 10
+         },
+         "why": "Compare OPCs with spatially adjacent mature oligodendrocytes to challenge shared-lineage expression or neighborhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.31387365911799764,
+     "CES": 0.5032451296000834,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cdkn2b is reduced in plaque-adjacent astrocytes relative to plaque-distant astrocytes, consistent with diminished cell-cycle restraint during local reactive remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5508416007134098,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cdkn2b in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.8,
+         "stat": -0.0012702845404911154,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "A broad reference tests astrocyte enrichment without selecting a favorable comparator cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cdkn2b in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.725,
+         "stat": -0.0018059424384133606,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Comparison with nearby non-Astro cells tests whether apparent astrocyte expression instead reflects neighborhood signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cdkn2b ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.355,
+         "stat": 0.007649483356052989,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Within-Astro identity-program coexpression distinguishes astrocyte-linked expression from an identity-independent state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5508416007134098,
+     "CES": 0.2589732683460642,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cdkn2b is associated with endothelial cell-cycle restraint and is reduced in plaque-adjacent Endo relative to plaque-distant Endo.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.218432515206942,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cdkn2b in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.455,
+         "stat": 0.0002482717175702927,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Cdkn2b is enriched in Endo compared with the full non-Endo population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cdkn2b ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.05163651521627067,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Determine whether Cdkn2b tracks endothelial identity within Endo rather than merely marking a heterogeneous cell-cycle state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cdkn2b in Endo vs adjacent Pericyte (spin null, gene map rotated)",
+         "p": 0.095,
+         "stat": 0.004541857443719413,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte",
+          "k": 10
+         },
+         "why": "Test whether endothelial Cdkn2b enrichment persists against nearby vascular-associated cells, addressing neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.218432515206942,
+     "CES": 0.660682713385419,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cdkn2b is associated with mature oligodendrocytes, whose Cdkn2b expression is lower in plaque_adjacent than in plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4073027548891325,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cdkn2b in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.335,
+         "stat": 0.001634278749239125,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cdkn2b is enriched in MOL relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cdkn2b ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.3,
+         "stat": 0.021864637188694743,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Cdkn2b tracks the MOL identity program within MOL rather than merely marking an unrelated state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cdkn2b in MOL vs adjacent OPC (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": -0.008046873038708298,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC",
+          "k": 20
+         },
+         "why": "Compare MOL with nearby OPC to test mature-lineage enrichment while reducing shared-neighbourhood explanations."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4073027548891325,
+     "CES": 0.3900826524499652,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.6100532314743148,
+   "p_best": 0.02454408060453401,
+   "CES_iter1": 1.6100532314743148,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "For this cell-resolution shape, Micro specificity and local contrast (k=10) were more informative than marker AUROC or program coexpression; retain complementary tests for future genes.",
+    "Separate niche abundance from gene-specific niche effects: abundance_in_region is contextual, not a substitute for state_in_region or gene_high_fraction_in_region.",
+    "OPC, Astro, Endo and MOL branches yielded limited gene-to-cell evidence and lacked niche tests; with only 2 units and 2 sections, avoid treating these as complete spatial chains."
+   ],
+   "cost_usd": 0.098444,
+   "secs": 202.7
+  }
+ },
+ "CES": 1.6100532314743148,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

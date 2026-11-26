@@ -1,0 +1,848 @@
+{
+ "run_id": "benchmark_AD08",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Clec7a",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD08"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Clec7a",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Clec7a is upregulated in plaque-associated Micro, linking microglial activation to the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clec7a in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.11007084632013861,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Clec7a is enriched in Micro relative to the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clec7a in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.10229029470820189,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to distinguish cell-associated expression from shared local signal or neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Clec7a ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.2769580606729956,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Clec7a tracks the Micro identity program within Micro, providing complementary evidence about identity versus activation-state expression."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.006,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Clec7a in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.15288272177159823,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Clec7a is upregulated within Micro near plaques, independently of Micro abundance."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests microglial enrichment using the same regional contrast to distinguish accumulation from a gene-state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Clec7a in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.08240914840945243,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Clec7a expression within Micro declines with distance from the plaque-adjacent niche."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.006,
+     "CES": 2.221848749616356,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "If Other contains activated non-microglial myeloid cells, their Clec7a-associated phagocytic state is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7257064093728463,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clec7a in Other vs ['Astro', 'Endo', 'MOL', 'Neuron', 'OPC', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.78,
+         "stat": -0.002297412587354877,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": [
+           "Astro",
+           "Endo",
+           "MOL",
+           "Neuron",
+           "OPC",
+           "Pericyte"
+          ]
+         },
+         "why": "Test whether Other carries elevated Clec7a relative to non-myeloid-labelled cells without treating shared expression in Micro as disproof."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clec7a in Other vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.07853755245361516,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the alternative that Clec7a assigned to Other merely reflects nearby Clec7a-expressing Micro."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Clec7a ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.54,
+         "stat": -0.005125794495819055,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 10,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Assess whether Clec7a tracks the Other identity program within Other cells, providing complementary evidence against an isolated contamination signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7257064093728463,
+     "CES": 0.13923904125224937,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated reactive astrocyte state expresses increased Clec7a and preferentially occurs in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9755244755244755,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clec7a in Astro vs Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.10481133499995608,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro"
+         },
+         "why": "Compare Astro with the principal alternative cellular source of Clec7a rather than dilute the comparison across all other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clec7a in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.10216693629697286,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Test whether Astro Clec7a exceeds that of spatially adjacent Micro, directly challenging a neighbourhood-source explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Clec7a ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.93,
+         "stat": -0.03604647574204633,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Clec7a tracks the Astro identity program within Astro cells as complementary evidence of intrinsic attribution."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9755244755244755,
+     "CES": 0.01076182985544541,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated endothelial activation increases Clec7a expression in Endo cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9649398407654682,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clec7a in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.011208979259654996,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Clec7a is elevated in Endo relative to the broader cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clec7a in Endo vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.10277500577270254,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare Endo with spatially adjacent Micro to challenge a plausible source of neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Clec7a ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.91,
+         "stat": -0.02707464703905784,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Clec7a tracks the endothelial identity program within Endo, while recognizing that an activation-specific gene need not do so."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9649398407654682,
+     "CES": 0.015499761928761792,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated injury-responsive OPC subset upregulates Clec7a in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9565217391304347,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clec7a in OPC vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.013819192482603772,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Clec7a is elevated in OPC against the full cellular background rather than a selectively weak comparator."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clec7a in OPC vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.09440273928911783,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the neighbourhood-bleed explanation by comparing OPC expression with spatially adjacent Micro."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Clec7a ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.88,
+         "stat": -0.0333786683192351,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Clec7a tracks the OPC identity program within OPC, providing complementary evidence for intrinsic attribution."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9565217391304347,
+     "CES": 0.019305155195386718,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.221848749616356,
+   "p_best": 0.006,
+   "CES_iter1": 2.221848749616356,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Cell-level specificity, local contrast (k=10), and program coexpression were concordant and informative for prioritizing the Micro chain.",
+    "Within-Micro regional state and distance-gradient tests supplied gene-linked niche evidence; abundance enrichment supplied only cell-population context.",
+    "Alternative-cell N1 comparisons were uninformative here; with only 2 units and 2 sections, prioritize supported chains rather than expanding weak ones."
+   ],
+   "cost_usd": 0.093604,
+   "secs": 265.1
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Clec7a",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Clec7a is elevated in plaque-responsive Micro cells in plaque_adjacent relative to Micro cells in plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.20671150775995184,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clec7a in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.215,
+         "stat": 0.0035489366840054416,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Clec7a expression is elevated in Micro relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clec7a in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.205,
+         "stat": 0.0024977716382754978,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Clec7a expression than nearby non-Micro cells, challenging neighborhood bleed as an explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Clec7a separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.28,
+         "stat": 0.5017715293063143,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit cell-level discrimination to determine whether preferential expression extends beyond a few highly expressing Micro."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Clec7a ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.16,
+         "stat": 0.030250295490066866,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Clec7a covaries with the Micro identity program within Micro cells, distinguishing identity linkage from a potentially restricted activation state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01471161307009225,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Clec7a in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.395,
+         "stat": -0.0013088196133924299,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the claimed elevation of Clec7a within Micro cells adjacent to plaques relative to distant Micro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Micro enrichment accompanies or could explain a regional signal without a within-cell expression change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Clec7a in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.72,
+         "stat": -0.02243430281071587,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Clec7a expression in Micro cells declines with distance from the plaque-adjacent niche without selecting an arbitrary distance cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.20671150775995184,
+     "CES": 0.6846353452521049,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Clec7a marks activated non-microglial myeloid cells within Other that show increased Clec7a expression in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5319559847293959,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clec7a in Other vs all_other (spin null, gene map rotated)",
+         "p": 0.48,
+         "stat": 0.00032265423006860514,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Test whether Clec7a expression is elevated in Other relative to the remaining cell populations."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clec7a in Other vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.47,
+         "stat": 0.0004607480411004874,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Test whether Other-associated expression exceeds that in nearby Micro cells, challenging a spatial-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Clec7a separates Other from Micro (spin null, gene map rotated)",
+         "p": 0.7,
+         "stat": 0.4978796192072869,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro"
+         },
+         "why": "Assess whether Clec7a consistently distinguishes Other from the principal competing myeloid population across units."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5319559847293959,
+     "CES": 0.27412430074998023,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated reactive Astro population expresses Clec7a and contributes to its claimed elevation in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6869969909729188,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clec7a in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.54,
+         "stat": -0.0007057953704009516,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Clec7a is preferentially expressed in Astro relative to the full competing cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clec7a in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.84,
+         "stat": -0.005207796451983299,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the Astro assignment against spatially adjacent Micro, the principal competing source of Clec7a."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Clec7a ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.755,
+         "stat": -0.009459596394644701,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Clec7a tracks the Astro identity program within Astro cells rather than appearing independently of that program."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6869969909729188,
+     "CES": 0.16304516513363612,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated injury induces a Clec7a-linked phagocytic state in OPC, increasing Clec7a within plaque_adjacent OPC relative to plaque-distant OPC.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2889711671853324,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clec7a in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.55,
+         "stat": -0.0012057928347160261,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Clec7a is elevated in OPC relative to the broader cellular background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clec7a in OPC vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.865,
+         "stat": -0.006383362399227301,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the OPC assignment against nearby Micro, a plausible source of Clec7a signal and neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Clec7a ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.135,
+         "stat": 0.043572552698548685,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Clec7a expression within OPC tracks the OPC identity program rather than appearing independently of cellular identity."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2889711671853324,
+     "CES": 0.5391454878904781,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Clec7a is associated with an innate-immune-like Pericyte state preferentially present in plaque_adjacent tissue.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8171840354767184,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clec7a in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.945,
+         "stat": -0.007510528280075233,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Test whether Clec7a is elevated in Pericytes relative to the full competing cell population, including Micro."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clec7a in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.63,
+         "stat": -0.001104761894643908,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Pericyte Clec7a exceeds nearby non-Pericyte expression rather than reflecting neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Clec7a separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": 0.4949477685911266,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Assess per-unit discrimination between Pericytes and Endo to distinguish Pericyte attribution from a broader vascular signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8171840354767184,
+     "CES": 0.0876801263421984,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.6846353452521049,
+   "p_best": 0.20671150775995184,
+   "CES_iter1": 0.6846353452521049,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, abundance_in_region informs cell\u2013niche enrichment but is gene-independent; pair it with state_in_region or distance_gradient for gene-linked niche evidence.",
+    "Micro was the only fully evaluated gene\u2192cell\u2192niche chain; other cell types had gene\u2192cell results only, so their chain scores are not equivalent end-to-end comparisons.",
+    "With only 2 units and 2 sections, check unit/section consistency and distinguish all_other specificity from Micro-referenced contrasts; they answer different questions."
+   ],
+   "cost_usd": 0.099954,
+   "secs": 223.3
+  }
+ },
+ "CES": 2.221848749616356,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.6846353452521049
+ },
+ "margin": 1.5372134043642514
+}

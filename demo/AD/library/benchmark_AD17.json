@@ -1,0 +1,911 @@
+{
+ "run_id": "benchmark_AD17",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Serpina3n",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD17"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Serpina3n",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Serpina3n is elevated in reactive Astro cells in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.006923076923076923,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Serpina3n in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.011279936155519085,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Serpina3n is elevated in Astro cells relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Serpina3n in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.008008690979645093,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds nearby non-Astro expression rather than merely reflecting a shared local signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Serpina3n ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.04166455565807068,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Serpina3n tracks the Astro identity program within Astro cells or behaves more like a variable state gene."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.012697674418604653,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Serpina3n in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": 0.025377385529778786,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Serpina3n is elevated within Astro cells near plaques rather than merely reflecting more Astro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Identifies Astro compositional enrichment as an alternative or accompanying explanation for the regional signal."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Serpina3n in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.13,
+         "stat": 0.02516545684214149,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Astro Serpina3n expression declines with distance from the plaque-adjacent niche, supporting localized rather than widespread activation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.012697674418604653,
+     "CES": 1.8962758128748491,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Serpina3n marks an activated microglial state that is elevated in plaque_adjacent relative to plaque_distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6834489512162304,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Serpina3n in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.455,
+         "stat": 0.0010340487300016295,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Serpina3n is elevated in Micro relative to the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Serpina3n in Micro vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.008943132184542589,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Challenge an astrocytic-source or neighbourhood-bleed explanation using spatially adjacent Astro as the comparator."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Serpina3n ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": -0.023176727934011453,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Determine whether Serpina3n tracks the Micro identity program within Micro rather than relying solely on between-cell-type differences."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6834489512162304,
+     "CES": 0.1652939185988024,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Serpina3n marks a reactive MOL state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.03759946949602122,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Serpina3n in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.00850324383392486,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Serpina3n is elevated in MOL relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Serpina3n in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.175,
+         "stat": 0.002269446366124893,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether MOL retain elevated Serpina3n relative to nearby non-MOL cells sharing the local environment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Serpina3n ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.135,
+         "stat": 0.03201687520455933,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Determine whether Serpina3n tracks the MOL identity program within MOL, while recognizing that a reactive-state gene may not."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.03759946949602122,
+     "CES": 1.4248182826408486,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Serpina3n is induced in injury-responsive OPCs near plaques, producing higher OPC-associated expression in plaque_adjacent than plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.24303109463217326,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Serpina3n in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.425,
+         "stat": 0.0010421771839516838,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Serpina3n expression is elevated in OPCs relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Serpina3n in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.435,
+         "stat": 0.0003149565363811978,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare OPCs with nearby non-OPCs to assess whether apparent OPC expression instead reflects a shared local signal or neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Serpina3n ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.13,
+         "stat": 0.03767969370708288,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Serpina3n tracks the OPC identity program within OPCs or behaves primarily as a heterogeneous state gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.24303109463217326,
+     "CES": 0.6143381570056667,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated vascular stress induces Serpina3n in Pericyte cells, producing higher pericyte Serpina3n expression in plaque_adjacent than plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3816329359578597,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Serpina3n in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.475,
+         "stat": 0.0011898271464023478,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Serpina3n is elevated in Pericyte cells relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Serpina3n in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.35,
+         "stat": 0.0009926536274278983,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Pericyte Serpina3n exceeds nearby non-Pericyte expression, challenging neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Serpina3n ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.345,
+         "stat": -0.0013997871304676135,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 10,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Assess whether Serpina3n tracks the Pericyte identity program rather than appearing solely as a variable stress-associated signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3816329359578597,
+     "CES": 0.4183541515583408,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8962758128748491,
+   "p_best": 0.012697674418604653,
+   "CES_iter1": 1.8962758128748491,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, combine specificity with local contrast and program coexpression; specificity alone can leave a cell-type assignment weakly supported.",
+    "Advance coherent gene-to-cell branches to niche testing; a gene-to-cell-only chain does not establish plaque adjacency.",
+    "Separate gene-dependent regional state from gene-independent abundance; the regional contrast was more informative here than the distance gradient."
+   ],
+   "cost_usd": 0.09124399999999999,
+   "secs": 226.1
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Serpina3n",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Serpina3n is induced in reactive Astro cells and is higher within Astro cells in plaque_adjacent than in plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.39400921658986177,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Serpina3n in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.285,
+         "stat": 0.002518438065336158,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Serpina3n is elevated in Astro cells relative to the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Serpina3n in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.5,
+         "stat": -5.2263532359081626e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Astro cells with nearby non-Astro cells to distinguish cell-intrinsic expression from shared neighborhood signal or bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Serpina3n ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.475,
+         "stat": 0.0010057564691541366,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Serpina3n tracks the Astro identity program within Astro cells rather than relying solely on between-cell-type enrichment."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.009868421052631578,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Serpina3n in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.026665540248251088,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Serpina3n is higher within Astro cells in the claimed niche than in the specified alternative region."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether Astro enrichment provides an abundance-based alternative or accompaniment to the proposed expression-state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Serpina3n in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.25,
+         "stat": 0.021383036231632607,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Astro Serpina3n expression declines with distance from plaque-adjacent regions, supporting spatial localization rather than a region-independent state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.39400921658986177,
+     "CES": 0.4044936191203568,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Serpina3n marks a reactive Micro state that is elevated in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.0658694373652225,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Serpina3n in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.16,
+         "stat": 0.0031034437174964815,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Serpina3n is elevated in Micro relative to the full alternative-cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Serpina3n in Micro vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.005434745395899053,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Challenges whether the Micro signal exceeds nearby Astro expression rather than reflecting a shared reactive neighborhood or spatial bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Serpina3n separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.05,
+         "stat": 0.5032472156434165,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Checks per-unit discrimination to distinguish a broadly informative Micro association from enrichment driven by a few highly expressing cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Serpina3n ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.875,
+         "stat": -0.024570468815004208,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Compare Serpina3n expression with the Micro identity program within Micro cells to distinguish identity-linked expression from state-restricted expression."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014164733178654292,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Serpina3n in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.11,
+         "stat": 0.01110647684957208,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Serpina3n is elevated within Micro in the claimed niche relative to the matched distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Distinguishes regional Micro enrichment from the gene-level state change using the same regional comparison."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Serpina3n in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.37,
+         "stat": 0.014690434102229647,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Micro Serpina3n expression declines with distance from the plaque-adjacent niche, as predicted by a spatially localized reactive state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.0658694373652225,
+     "CES": 1.181316046141343,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Serpina3n is elevated in injury-responsive mature oligodendrocytes preferentially located in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5935076948457495,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Serpina3n in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.625,
+         "stat": -0.0008618160954240485,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Compare MOL against all other cell types to test the claimed cell-type attribution without selecting a favorable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Serpina3n in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.605,
+         "stat": -0.0008401035739948676,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare MOL with nearby non-MOL cells to challenge neighborhood-associated signal or bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Serpina3n ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.555,
+         "stat": 0.010950736129626123,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Determine whether Serpina3n tracks the MOL identity program within MOL, distinguishing identity-linked expression from an injury-state-only association."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5935076948457495,
+     "CES": 0.2265736460314042,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Serpina3n marks an injury-responsive OPC state that is elevated in plaque_adjacent relative to plaque_distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5410547969905093,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Serpina3n in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": -0.005416916232673094,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Serpina3n is elevated in OPC relative to mature oligodendrocytes rather than reflecting a shared oligodendroglial signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Serpina3n in OPC vs adjacent ['Astro', 'Micro'] (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.008637664509980682,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": [
+           "Astro",
+           "Micro"
+          ],
+          "k": 10
+         },
+         "why": "Challenge intrinsic OPC expression against nearby reactive glial sources that could explain spatial contamination or cell assignment errors."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Serpina3n ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.285,
+         "stat": 0.018070601568351375,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess coupling to the OPC identity program without assuming that an injury-state gene must behave as a canonical identity marker."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5410547969905093,
+     "CES": 0.26675874815507017,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Serpina3n is induced in inflammatory endothelial cells in the plaque_adjacent niche relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4726319295164855,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Serpina3n in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.505,
+         "stat": -0.0001254177276358709,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Serpina3n is enriched in Endo rather than predominantly attributable to another cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Serpina3n in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.805,
+         "stat": -0.0017526616666666678,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether endothelial Serpina3n exceeds expression in nearby non-Endo cells, challenging neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Serpina3n ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.32,
+         "stat": 0.02465631477172162,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Serpina3n tracks the endothelial identity program within Endo rather than showing only identity-independent state variation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4726319295164855,
+     "CES": 0.32547694215263423,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.181316046141343,
+   "p_best": 0.0658694373652225,
+   "CES_iter1": 0.4044936191203568,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "Micro-versus-Astro local contrast and Micro marker AUROC were more informative than broad specificity or program coexpression; retain these complementary comparisons.",
+    "Plaque-adjacent abundance supported cell-to-niche context but was gene-independent; pair it with gene-dependent state or distance tests rather than treating it as gene evidence.",
+    "With only 2 units and 2 sections, prioritize replication-aware follow-up; MOL, OPC and Endo chains lacked niche tests, so their niche links remain unassessed."
+   ],
+   "cost_usd": 0.11154800000000001,
+   "secs": 247.4
+  }
+ },
+ "CES": 1.8962758128748491,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 1.181316046141343
+ },
+ "margin": 0.7149597667335061
+}

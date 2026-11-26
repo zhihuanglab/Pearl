@@ -1,0 +1,560 @@
+{
+ "run_id": "screen1_ADG_Adamts8_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Adamts8",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Adamts8 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Adamts8_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Adamts8",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adamts8 is upregulated in plaque-adjacent astrocytes and contributes to extracellular-matrix remodeling in the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8212669683257919,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adamts8 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.00804738397352082,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Adamts8 is upregulated in Astro compared with the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adamts8 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.007458706599164928,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Astro with nearby non-Astro cells to test whether enrichment persists after controlling for shared spatial environment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Adamts8 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.605,
+         "stat": -0.010501912213076905,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Adamts8 tracks the astrocyte identity program within Astro rather than merely marking a restricted state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014739658995336035,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Adamts8 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.595,
+         "stat": -0.0024073465496313087,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Adamts8 is elevated within astrocytes near plaques rather than merely reflecting more astrocytes."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures astrocyte enrichment independently of Adamts8 to distinguish abundance changes from within-cell state changes."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Adamts8 in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.54,
+         "stat": 0.005656347388040304,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether astrocytic Adamts8 declines with distance from the plaque-adjacent niche, as expected for a spatially localized response."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8212669683257919,
+     "CES": 0.08551564431297932,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adamts8 is associated with mature oligodendrocytes whose matrix-remodeling state is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2707862893806551,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adamts8 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.25,
+         "stat": 0.002745298037644426,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Adamts8 expression is elevated in MOL relative to the remaining cellular populations."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Adamts8 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.46,
+         "stat": 0.5001662115930039,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Test whether Adamts8 discriminates mature oligodendrocytes from their precursor population across units."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adamts8 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.135,
+         "stat": 0.002548011943541489,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL expression exceeds nearby non-MOL expression, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Adamts8 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.84,
+         "stat": -0.015467396207565846,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Assess whether Adamts8 tracks the MOL identity program within MOL cells rather than merely appearing in their spatial neighbourhood."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.2824949698189135,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Adamts8 in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.13,
+         "stat": 0.013239307687229442,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Adamts8 expression is elevated within MOL in plaque_adjacent relative to plaque_distant."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.65,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the alternative that the niche association reflects a change in MOL fraction rather than an Adamts8 expression-state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Adamts8 in MOL vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.72,
+         "stat": -0.014516613477265669,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Adamts8 expression within MOL declines with distance from plaque_adjacent, as expected for a spatially localized state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2824949698189135,
+     "CES": 0.5489892809395457,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adamts8 is associated with an extracellular-matrix-remodeling OPC state that is elevated in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5494022511200961,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adamts8 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.51,
+         "stat": -0.0004299919526697185,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Adamts8 expression is enriched in OPCs relative to the remaining cell population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Adamts8 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.53,
+         "stat": 0.49983378840699616,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Adamts8 distinguishes OPCs from mature oligodendrocytes rather than marking the oligodendrocyte lineage broadly."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adamts8 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.62,
+         "stat": -0.001218236676754669,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds that of nearby non-OPC cells, challenging a spatial neighborhood-bleed explanation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5494022511200961,
+     "CES": 0.26010956543414465,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adamts8 is associated with a pericyte extracellular-matrix remodeling state that is elevated in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2603870534082424,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adamts8 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.61,
+         "stat": -0.0008289766252857038,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Adamts8 expression is elevated in pericytes relative to the rest of the cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adamts8 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.385,
+         "stat": 0.00033114039022954606,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether pericyte enrichment persists against nearby cells rather than reflecting spatially shared expression or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Adamts8 separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.32,
+         "stat": 0.5015332244505533,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Assess whether Adamts8 consistently distinguishes pericytes from endothelial cells, a relevant alternative vascular source."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Adamts8 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.125,
+         "stat": 0.01997921290818413,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Adamts8 tracks the Pericyte identity program within Pericyte cells, providing evidence distinct from between-cell-type enrichment and spatial contrast."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.5712757958058318,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Adamts8 in Pericyte, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.37,
+         "stat": 0.006126707325565542,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Test whether Adamts8 is elevated within pericytes near plaques rather than merely reflecting more pericytes."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Pericyte fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.77,
+         "stat": -0.0027150512661412857,
+         "gene_involving": false,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measure pericyte enrichment independently of Adamts8 to distinguish abundance changes from the proposed expression-state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Adamts8 in Pericyte vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.8,
+         "stat": -0.019992921690102743,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Test whether pericyte Adamts8 expression declines with distance from plaque-adjacent regions, as expected for a spatially localized state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5712757958058318,
+     "CES": 0.2431541760281039,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adamts8 is associated with an endothelial matrix-remodeling state that is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.33094874911291833,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adamts8 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.245,
+         "stat": 0.0016946134483881714,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Adamts8 expression is elevated in Endo relative to the remaining cell populations."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adamts8 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.18,
+         "stat": 0.002406386061446438,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether endothelial expression exceeds nearby non-endothelial expression rather than reflecting neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Adamts8 separates Endo from Pericyte (spin null, gene map rotated)",
+         "p": 0.69,
+         "stat": 0.4984667755494468,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Check per-unit discrimination of Endo from Pericyte, a spatially close vascular alternative source of matrix-remodeling expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Adamts8 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.08143928120279335,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Adamts8 covaries with the endothelial identity program within Endo cells, complementing the weak between-cell-type comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.33094874911291833,
+     "CES": 0.48023925607565277,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.5489892809395457,
+   "p_best": 0.2824949698189135,
+   "CES_iter1": 0.08551564431297932,
+   "n_chains": 5,
+   "best_chain": "MOL->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "Abundance-in-region can inform niche context but is not gene-specific; pair it with within-cell state or distance-gradient tests.",
+    "Evaluate complete chains: strong cell-to-niche evidence cannot rescue weak gene-to-cell evidence, and missing niche tests leave OPC/Endo chains incomplete.",
+    "With only 2 units and 2 sections, prioritize unit-level consistency; cell-level contrasts and marker comparisons do not substitute for independent replication."
+   ],
+   "cost_usd": 0.123432,
+   "secs": 279.2
+  }
+ },
+ "CES": 0.5489892809395457,
+ "best_chain": "MOL->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

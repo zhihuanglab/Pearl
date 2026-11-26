@@ -1,0 +1,623 @@
+{
+ "run_id": "screen1_ADG_Dock1_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Dock1",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Dock1 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Dock1_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Dock1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Dock1 is reduced in plaque-adjacent Micro cells, potentially reflecting altered RAC1-dependent engulfment and cytoskeletal remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8376469010991539,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Dock1 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.93,
+         "stat": -0.011053110227730853,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess broad Micro enrichment without selecting a favorable narrow comparator."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Dock1 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.023250308640378546,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro expression exceeds nearby non-Micro expression, addressing neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Dock1 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.605,
+         "stat": -0.003472634306339308,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Determine whether Dock1 tracks the Micro identity program rather than merely varying with cell state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Dock1 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": 0.4930044768792345,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Dock1 consistently distinguishes Micro cells from the full alternative-cell population despite weak expression contrasts and identity coexpression."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014659571739966662,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Dock1 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.515,
+         "stat": 0.002404611743358147,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test the predicted reduction of Dock1 within Micro cells near plaques."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether plaque adjacency changes Micro representation independently of Dock1 expression."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Dock1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.37,
+         "stat": -0.006187832523710385,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether plaque-adjacent Micro cells have a lower fraction with detectable Dock1 expression, complementing the expression-level contrast."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8376469010991539,
+     "CES": 0.07693901385272786,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Dock1-associated OPC remodeling is attenuated in plaque_adjacent tissue, producing lower Dock1 expression within OPCs near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.008869179600886918,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Dock1 in OPC vs MOL (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.054836046789177584,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Dock1 is enriched in OPCs relative to mature oligodendrocytes rather than merely reflecting shared oligodendrocyte-lineage expression."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Dock1 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.010353567664520284,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Dock1 expression exceeds nearby non-OPC expression, addressing spatial neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Dock1 separates OPC from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5119077865420892,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Dock1 consistently distinguishes OPCs from other cells rather than showing only an outlier-driven mean difference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Dock1 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.13559410835067426,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Dock1 positively tracks the OPC identity program within OPCs, complementing the weak discrimination and failed OPC\u2013MOL specificity contrast."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.5523762162162161,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Dock1 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.54,
+         "stat": 0.0032293964009353776,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Dock1 expression is lower within OPCs near plaques than in plaque-distant OPCs."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.855,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether OPC representation changes across the same regions, distinguishing composition changes from within-OPC expression changes."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Dock1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.415,
+         "stat": -0.0071422443376801675,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent tissue contains a smaller fraction of OPCs with detectable Dock1, complementing the expression-level comparison."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5523762162162161,
+     "CES": 0.2577650292035177,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Dock1 is associated with mature oligodendrocytes and is downregulated within MOL cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Dock1 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.0782815673070838,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Dock1 expression is higher in MOL than in the broader cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Dock1 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.04561676690547476,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL retain higher Dock1 expression than spatially adjacent non-MOL cells, arguing against neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Dock1 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5278955932307954,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Determine whether Dock1 discriminates mature oligodendrocytes from the closely related precursor population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Dock1 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.1747826122288528,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Determine whether Dock1 tracks the MOL identity program within MOL cells, complementing between-cell-type and spatial comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.783813576358641,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Dock1 in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.825,
+         "stat": 0.026086848182359304,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Dock1 expression is lower within plaque-adjacent MOL than within plaque-distant MOL."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.695,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the alternative explanation that regional differences reflect MOL abundance rather than Dock1 regulation within MOL."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of MOL with Dock1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": 0.03889529932140992,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether downregulation includes a reduced fraction of MOL with detectable Dock1 rather than only a change in expression magnitude."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.783813576358641,
+     "CES": 0.10578721842033184,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Dock1 is associated with Astro cells and is downregulated within plaque_adjacent astrocytes relative to plaque_distant astrocytes, consistent with altered RAC-dependent cytoskeletal remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Dock1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.04047812862662967,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Dock1 expression is higher in Astro cells than in the remaining cell types without selecting a favourable comparator."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Dock1 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.019728445643006264,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro enrichment persists against nearby non-Astro cells, challenging a shared local environment or neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Dock1 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5241525208566308,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Astro cells by Dock1 rather than relying solely on an expression-level difference."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014798945885774,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Dock1 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.77,
+         "stat": 0.014698680847419182,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether Dock1 expression is lower in plaque-adjacent than plaque-distant astrocytes."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measure astrocyte enrichment or depletion separately from gene-specific state changes."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Astro with Dock1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.705,
+         "stat": 0.015542157144224342,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Determine whether the fraction of astrocytes with detectable Dock1 also decreases near plaques, complementing the expression-level comparison."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014798945885774,
+     "CES": 1.8297692178682479,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Dock1 is associated with neuronal cytoskeletal programs that are reduced in plaque_adjacent neurons relative to plaque_distant neurons.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.96398891966759,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Dock1 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.03457715572541729,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Dock1 is enriched in neurons against the full non-neuronal background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Dock1 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.015101374425303786,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Dock1 enrichment persists relative to nearby non-neuronal cells rather than reflecting neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Dock1 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.87,
+         "stat": -0.03636590357500294,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Dock1 tracks the neuronal identity program within neurons, supporting an intrinsic cell-type association."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Dock1 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.48194687652965906,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Dock1 consistently ranks higher in neurons than in other cell types using per-unit AUROC rather than mean enrichment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.96398891966759,
+     "CES": 0.015927957959077,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8297692178682479,
+   "p_best": 0.014798945885774,
+   "CES_iter1": 0.07693901385272786,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 4,
+   "lessons": [
+    "Pair all-other comparisons with lineage-matched controls (e.g., OPC versus MOL); broad discrimination need not imply within-lineage specificity.",
+    "Separate cell-abundance evidence from gene-specific regional evidence: abundance can drive a strong niche node without supporting regional gene modulation.",
+    "With only 2 units and 2 sections, prioritize replication-aware checks; a gene-to-cell-only chain cannot establish a plaque-adjacent link."
+   ],
+   "cost_usd": 0.15090399999999998,
+   "secs": 346.3
+  }
+ },
+ "CES": 1.8297692178682479,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

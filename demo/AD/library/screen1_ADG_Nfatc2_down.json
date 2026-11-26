@@ -1,0 +1,467 @@
+{
+ "run_id": "screen1_ADG_Nfatc2_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Nfatc2",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Nfatc2 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Nfatc2_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Nfatc2",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nfatc2 is associated with Micro, and plaque-adjacent Micro show lower Nfatc2 expression than Micro in plaque-distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.0066480446927374304,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nfatc2 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.019635126587222072,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Nfatc2 expression is higher in Micro than in the remaining cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nfatc2 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5112967319792223,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Nfatc2 consistently discriminates Micro from other cells rather than showing only a mean-expression difference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nfatc2 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.017572399756572033,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro have higher Nfatc2 expression than nearby non-Micro cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Nfatc2 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.595,
+         "stat": 0.0012667673876387681,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Nfatc2 positively tracks the Micro identity program within Micro, distinguishing identity-linked expression from a state-restricted association."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014653804543815362,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Nfatc2 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.645,
+         "stat": 0.007953757217417971,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Nfatc2 expression is lower within plaque-adjacent Micro than within plaque-distant Micro."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Nfatc2>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.315,
+         "stat": -0.003643303261623876,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the claimed decrease includes a smaller fraction of Micro with detectable Nfatc2 expression, using a fixed detection threshold."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures Micro enrichment or depletion to distinguish a within-Micro expression change from a change in cell-type abundance."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014653804543815362,
+     "CES": 1.8340496054890123,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nfatc2 expression is lower in plaque-adjacent Astro cells than in plaque-distant Astro cells.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.46067566109012414,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nfatc2 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.26,
+         "stat": 0.005578944738249714,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Nfatc2 is elevated in Astro cells relative to the full non-Astro population rather than selecting a favourable comparator."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nfatc2 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.475,
+         "stat": -1.584392640918581e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Astro cells with nearby non-Astro cells to distinguish cell-associated expression from shared spatial signal or neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Nfatc2 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.675,
+         "stat": -0.029221181898163206,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Nfatc2 tracks the Astro identity program within Astro cells rather than behaving solely as a variable state gene."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nfatc2 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.8,
+         "stat": 0.4997617168160589,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether higher Nfatc2 expression consistently distinguishes Astro from other cells across units despite the weak mean-expression and coexpression results."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.46067566109012414,
+     "CES": 0.33660473225237614,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nfatc2 is reduced within plaque-adjacent neurons relative to plaque-distant neurons, consistent with altered neuronal calcium\u2013calcineurin signaling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.08464453492013779,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nfatc2 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.91,
+         "stat": -0.00453508164518622,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Nfatc2 is enriched in neurons relative to the full non-neuronal population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nfatc2 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.0049332922476769125,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Nfatc2 exceeds nearby non-neuronal expression, addressing neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Nfatc2 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.04173266822866993,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Nfatc2 tracks neuronal identity within neurons rather than behaving solely as a variable state-associated signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.08464453492013779,
+     "CES": 1.072401076901139,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nfatc2 is associated with an endothelial transcriptional state that is reduced in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7303802703467491,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nfatc2 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.6,
+         "stat": -0.0011260862725325886,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Nfatc2 is enriched in Endo relative to the full non-endothelial population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nfatc2 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.66,
+         "stat": -0.0013014868129418158,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether endothelial Nfatc2 exceeds nearby non-endothelial expression, distinguishing intrinsic signal from neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nfatc2 separates Endo from Pericyte (spin null, gene map rotated)",
+         "p": 0.82,
+         "stat": 0.4949908160159464,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Assess whether Nfatc2 distinguishes Endo from a closely associated vascular cell type rather than merely marking the vascular neighbourhood."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Nfatc2 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.93,
+         "stat": -0.020747449220511544,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Nfatc2 tracks the endothelial identity program within Endo cells, distinguishing identity coupling from a non-identity-associated state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7303802703467491,
+     "CES": 0.13645096684734073,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated stress suppresses an Nfatc2-linked calcium-responsive program in OPCs, producing lower Nfatc2 expression within plaque_adjacent OPCs than within plaque-distant OPCs.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5291603253739176,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nfatc2 separates OPC from all_other (spin null, gene map rotated)",
+         "p": 0.485,
+         "stat": 0.5010659684343116,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Nfatc2 consistently discriminates OPCs from the broader cellular population."
+        },
+        {
+         "tool": "specificity",
+         "test": "specificity: Nfatc2 in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.495,
+         "stat": 0.0009415907765537822,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Nfatc2 is enriched in OPCs relative to mature oligodendrocytes rather than merely shared across the oligodendrocyte lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nfatc2 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.63,
+         "stat": -0.001068835111397296,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds that of nearby non-OPC cells, addressing neighborhood-associated signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5291603253739176,
+     "CES": 0.2764127251744532,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8340496054890123,
+   "p_best": 0.014653804543815362,
+   "CES_iter1": 1.8340496054890123,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, Micro specificity, marker AUROC and local contrast were concordant; treat these overlapping comparisons as corroboration, not independent replication.",
+    "For plaque-adjacent chains, distinguish gene-specific regional contrasts from cell abundance: abundance enrichment cannot substitute for a gene-to-niche link.",
+    "With 2 units and 2 sections, check replicate consistency; isolated program coexpression and chains lacking a tested niche step provide limited spatial evidence."
+   ],
+   "cost_usd": 0.11088799999999999,
+   "secs": 225.5
+  }
+ },
+ "CES": 1.8340496054890123,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

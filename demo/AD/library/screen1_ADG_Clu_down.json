@@ -1,0 +1,479 @@
+{
+ "run_id": "screen1_ADG_Clu_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Clu",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Clu is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Clu_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Clu",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Clu is associated with Astro, and astrocytic Clu is reduced in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clu in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.3277986784232012,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Clu expression is higher in Astro than in the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clu in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.284610128947286,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro retain higher Clu expression than nearby non-Astro cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Clu separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.6582468081766994,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Clu discriminates Astro from other cells consistently within units rather than only showing a mean-expression difference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Clu ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.31753829559517815,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Clu positively tracks the Astro identity program within Astro cells, complementing the existing between-cell-type and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01480264009317976,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Clu in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.665,
+         "stat": 0.020103227593874007,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Clu expression within Astro is lower adjacent to plaques than in the distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether altered Astro occupancy offers a compositional alternative to a within-cell Clu state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Astro with Clu>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": 0.04638311253298333,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the share of Clu-expressing Astro is reduced near plaques, complementing the expression-level comparison."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.01480264009317976,
+     "CES": 1.8296608200343751,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Clu is associated with a microglial lipid-handling state that is reduced within Micro cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clu in Micro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.029302735183808895,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Clu is elevated in Micro relative to the full non-Micro cellular background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clu in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.060416626769716084,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Clu expression than nearby non-Micro cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Clu separates Micro from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4806995496983662,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Clu consistently discriminates Micro across units rather than relying on a mean difference driven by a few high-expressing cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Clu is associated with a mature oligodendrocyte homeostatic program that is reduced within MOL cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.49510721351799375,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clu in MOL vs OPC (spin null, gene map rotated)",
+         "p": 0.2,
+         "stat": 0.021355077867391006,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "The lineage-matched comparison tests whether Clu is elevated with oligodendrocyte maturation rather than shared equally with precursors."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Clu ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.04534370345880701,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Within-MOL coexpression tests whether Clu tracks the identity program expected under the mature homeostatic interpretation."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clu in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.09716954362446535,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Comparison with spatially adjacent non-MOL cells tests whether the signal is attributable to MOL rather than nearby Clu-expressing cells."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Clu separates MOL from all_other (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": 0.4881435542511794,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Clu consistently discriminates MOL from the broader cell population despite weak subtype specificity and negative local and program evidence."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.49510721351799375,
+     "CES": 0.3053007461220851,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Clu is associated with an endothelial maintenance program that is reduced within Endo cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.34273725447627806,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clu in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.16,
+         "stat": 0.01222917984884661,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Clu expression is elevated in Endo against the full set of alternative cell identities."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Clu separates Endo from all_other (spin null, gene map rotated)",
+         "p": 0.345,
+         "stat": 0.5030499013846911,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Clu consistently discriminates Endo cells rather than showing only a mean difference driven by a small subset."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clu in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.89,
+         "stat": -0.010403702423056011,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Endo with nearby non-Endo cells to challenge spatially shared expression or neighbourhood bleed as alternative explanations."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Clu ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.715,
+         "stat": -0.002761855936216299,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Clu covaries with endothelial identity markers within Endo cells rather than merely occurring in or near them."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.34273725447627806,
+     "CES": 0.46503868654149033,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Clu is associated with Pericyte cells and is reduced within this cell type in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6234442139375401,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Clu in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.815,
+         "stat": -0.008556084888493104,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Clu expression is enriched in Pericyte cells relative to the remaining cell populations."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Clu in Pericyte vs adjacent Endo (spin null, gene map rotated)",
+         "p": 0.74,
+         "stat": -0.009149054726309594,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo",
+          "k": 10
+         },
+         "why": "Compare Pericyte cells with nearby Endo cells to distinguish pericyte-associated expression from shared vascular expression or neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Clu separates Pericyte from all_other (spin null, gene map rotated)",
+         "p": 0.41,
+         "stat": 0.5017053817544488,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Clu consistently discriminates Pericyte cells from other cells rather than showing enrichment driven by a few high-expressing cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Clu ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.715,
+         "stat": -0.02408816135161616,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 10,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Clu covaries with the Pericyte identity program within target cells, distinguishing intrinsic identity association from expression unrelated to that program."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6234442139375401,
+     "CES": 0.20520240130814638,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8296608200343751,
+   "p_best": 0.01480264009317976,
+   "CES_iter1": 1.8296608200343751,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, use specificity, local contrast, AUROC and program coexpression together to prioritize cell-type chains before extending niche tests.",
+    "Separate regional cell abundance from within-cell-type state and gene-high fraction: abundance is gene-independent and cannot substitute for a gene-specific niche link.",
+    "With only 2 units and 2 sections, check unit-level consistency; neither many cells nor concordant tools provide independent biological replication."
+   ],
+   "cost_usd": 0.11465600000000001,
+   "secs": 242.6
+  }
+ },
+ "CES": 1.8296608200343751,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

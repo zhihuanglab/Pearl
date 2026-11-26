@@ -1,0 +1,481 @@
+{
+ "run_id": "screen1_ADG_Grn_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Grn",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Grn is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Grn_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Grn",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Grn is linked to Micro, with lower Grn expression in plaque_adjacent Micro than in Micro farther from plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Grn in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.11860766832840794,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Grn expression is higher in Micro than in the overall non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Grn in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.11299739211777077,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Grn expression than nearby non-Micro cells, addressing shared spatial context and neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Grn separates Micro from ['Astro', 'MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5641301960341203,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": [
+           "Astro",
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess whether Grn distinguishes Micro from other glial populations rather than relying on a neuron-dominated reference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Grn ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.26806460629186724,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Determine whether Grn tracks the Micro identity program within Micro cells rather than merely marking a variable cellular state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01485148514851485,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Grn in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.12640156903997657,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Grn expression is lower in plaque-adjacent Micro than in plaque-distant Micro."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests Micro enrichment or depletion independently of Grn, distinguishing abundance changes from the proposed expression-state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Grn>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.11605366643534581,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the fraction of Micro with detectable Grn is lower near plaques, distinguishing reduced expression prevalence from a change in expression magnitude alone."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.01485148514851485,
+     "CES": 1.8282301147269613,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Grn is reduced within plaque-adjacent Astro relative to plaque-distant Astro, consistent with a niche-associated shift in astrocytic lysosomal or trophic function.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.84,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Grn in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.7,
+         "stat": -0.0013158232548380819,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Grn is enriched in Astro against the full cellular background without selecting a favorable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Grn in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.10793578318528185,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the neighborhood-bleed alternative by comparing Astro with nearby Micro, a plausible source of strong Grn signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Grn ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.875,
+         "stat": -0.025225378065501628,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Grn tracks the astrocyte identity program within Astro rather than behaving solely as a shared state-associated signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.84,
+     "CES": 0.07572071393811834,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Grn expression is lower within Neuron cells in plaque_adjacent than in plaque_distant, consistent with altered neuronal lysosomal maintenance near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.42056682502122433,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Grn in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.014494108114357186,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test neuronal enrichment against the full non-neuronal population rather than a selectively low-expressing comparator."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Grn ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.195,
+         "stat": 0.015993113094271042,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Grn tracks the neuronal identity program within Neuron cells rather than only a shared lysosomal state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Grn in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.009913060534667619,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Neuron expression with nearby non-neuronal cells to challenge neighborhood bleed as an explanation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.42056682502122433,
+     "CES": 0.37616498813675453,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Grn is associated with OPCs and is reduced within plaque-adjacent OPCs relative to plaque-distant OPCs.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.15677803100417467,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Grn in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.010289810081128822,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Grn is enriched in OPCs relative to the full non-OPC population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Grn separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.045,
+         "stat": 0.5069464603127477,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Grn distinguishes OPCs from mature oligodendrocytes rather than merely reflecting shared lineage expression."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Grn in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.915,
+         "stat": -0.006560008763683194,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether OPC Grn expression exceeds that of nearby non-OPC cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Grn ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.845,
+         "stat": -0.030766015827868146,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Grn covaries positively with the OPC identity program within OPCs, distinguishing identity-associated expression from a nonspecific or state-associated signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.15677803100417467,
+     "CES": 0.8047147942160598,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Grn is associated with macrophage-like cells within Other and is reduced within this population in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5153374233128835,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Grn in Other vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.02226617166686847,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Test whether Grn is enriched in Other relative to the remaining annotated cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Grn in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.011975545196779064,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Grn enrichment persists against nearby reference cells, reducing the plausibility of neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Grn separates Other from Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.43517604174770075,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro"
+         },
+         "why": "Assess whether Grn distinguishes Other from the principal competing myeloid label rather than merely marking a shared myeloid program."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Grn ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.21,
+         "stat": 0.010404538388030696,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 10,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Test whether Grn covaries with the Other identity program within Other cells, distinguishing intrinsic identity association from expression unrelated to that program."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5153374233128835,
+     "CES": 0.28790831834207614,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8282301147269613,
+   "p_best": 0.01485148514851485,
+   "CES_iter1": 1.8282301147269613,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "For this cell-resolution, 2-unit/2-section dataset, Micro versus all-other specificity/local contrast and AUROC versus Astro/MOL/OPC provided concordant cell-assignment evidence.",
+    "At the niche step, separate cell abundance from gene-specific enrichment: Micro abundance differed by plaque proximity, while state and gene-high-fraction comparisons were uninformative.",
+    "Alternative cell chains offered little convergent evidence; an isolated OPC-versus-MOL AUROC signal was not reinforced by specificity, local contrast, or program coexpression."
+   ],
+   "cost_usd": 0.10965,
+   "secs": 248.2
+  }
+ },
+ "CES": 1.8282301147269613,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

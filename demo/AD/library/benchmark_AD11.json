@@ -1,0 +1,962 @@
+{
+ "run_id": "benchmark_AD11",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Ctsb",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD11"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Ctsb",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctsb is elevated in plaque_adjacent through a lysosomal, phagocytic Micro state with higher Ctsb than Micro farther from plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsb ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.36723910662738357,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2",
+           "Ly86"
+          ]
+         },
+         "why": "Assess whether Ctsb tracks the Micro identity program within Micro cells, distinguishing identity-linked expression from a variable state signal."
+        },
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsb in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.3776485635769735,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Ctsb is elevated in Micro relative to the full non-Micro population without selecting a favorable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsb in Micro vs adjacent ['Astro', 'MOL'] (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.34280844319032594,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": [
+           "Astro",
+           "MOL"
+          ],
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Ctsb than nearby alternative glial sources, addressing shared neighborhood signal and spatial bleed."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.006666666666666667,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ctsb in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5662797345896406,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Ctsb is higher within plaque-adjacent Micro than within Micro farther from plaques."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests Micro enrichment independently of gene expression so abundance can be distinguished from a within-Micro state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Ctsb in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.09338332612536873,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Micro Ctsb declines with distance from the plaque-adjacent region, supporting spatial localization rather than uniformly high expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.006666666666666667,
+     "CES": 2.1760912590556813,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent reactive astrocytes increase Ctsb-associated lysosomal activity, contributing to elevated Ctsb in plaque_adjacent.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.04221992526039596,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsb in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.047236278447988556,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Ctsb is enriched in Astro relative to the overall non-astrocyte population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsb ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.295,
+         "stat": -0.029062105916755936,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Ctsb tracks the astrocyte identity program within Astro cells, providing complementary evidence of intrinsic expression."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsb in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.31129598012369514,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Test whether Astro Ctsb exceeds nearby Micro expression, challenging a competing cellular source and neighborhood-bleed explanation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.04221992526039596,
+     "CES": 1.3744825398352394,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent mature oligodendrocytes upregulate Ctsb as part of a stress-associated lysosomal remodeling program.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.881069851986497,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsb in MOL vs adjacent ['Astro', 'Micro'] (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.23172281046578277,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": [
+           "Astro",
+           "Micro"
+          ],
+          "k": 10
+         },
+         "why": "Test whether MOL Ctsb expression exceeds nearby glial sources that could account for neighbourhood bleed."
+        },
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsb in MOL vs OPC (spin null, gene map rotated)",
+         "p": 0.725,
+         "stat": -0.024827732567535343,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Distinguish mature oligodendrocyte expression from expression shared with oligodendrocyte precursors."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsb ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": -0.023489678799923835,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Assess whether Ctsb tracks the MOL identity program within target cells, complementing between-cell-type comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.881069851986497,
+     "CES": 0.05498965897761334,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent endothelial cells upregulate Ctsb as part of a lysosomal proteolytic response to local amyloid-associated vascular stress.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsb in Endo vs Pericyte (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0824381504842947,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Determine whether elevated Ctsb distinguishes endothelial cells from another vascular-associated cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsb in Endo vs adjacent ['Astro', 'Micro'] (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.23661091492224037,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": [
+           "Astro",
+           "Micro"
+          ],
+          "k": 10
+         },
+         "why": "Test whether endothelial Ctsb exceeds nearby glial expression rather than reflecting neighborhood bleed from plausible lysosomal-signal sources."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsb ~ Endo identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.16445417137806137,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Ctsb tracks the endothelial identity program within Endo, distinguishing identity-linked expression from a potentially independent stress state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctsb is elevated in a phagocytic subset of Other cells whose lysosomal activation is greater in plaque_adjacent than plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.07142857142857142,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsb in Other vs Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.3990723760460607,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro"
+         },
+         "why": "Micro is the most relevant alternative source of a phagocytic lysosomal Ctsb signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsb in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.029536393419392716,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Comparison with nearby non-Other cells tests whether Ctsb enrichment is intrinsic rather than shared neighbourhood signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsb ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.005861809245594942,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Within-Other identity-program coupling helps distinguish a cell-type-linked signal from a restricted activation state or misassigned cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.07142857142857142,
+     "CES": 1.146128035678238,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.1760912590556813,
+   "p_best": 0.006666666666666667,
+   "CES_iter1": 2.1760912590556813,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, combine cell-assignment tests with state-in-region and distance-gradient tests; the Micro chain was complete, while other listed chains lacked niche evidence.",
+    "Comparison choice matters: pair broad specificity or program coexpression with local contrasts against plausible competing cell types rather than relying on an isolated positive test.",
+    "Regional abundance provides cell-context evidence, not gene-specific evidence; with only 2 units and 2 sections, check consistency across units rather than treating cells as independent replicates."
+   ],
+   "cost_usd": 0.095464,
+   "secs": 302.5
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Ctsb",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctsb is elevated in plaque_adjacent through an enhanced lysosomal state in Micro.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2453257086026852,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsb in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.11,
+         "stat": 0.02402793799419045,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Ctsb is elevated in Micro relative to the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsb in Micro vs adjacent ['Astro', 'MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.715,
+         "stat": -0.0059592756019979,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": [
+           "Astro",
+           "MOL",
+           "OPC"
+          ],
+          "k": 10
+         },
+         "why": "Test whether Micro enrichment persists against nearby alternative glial cells rather than reflecting a shared local expression environment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsb ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.575,
+         "stat": -0.013035278243499069,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2",
+           "Ly86"
+          ]
+         },
+         "why": "Assess whether within-Micro Ctsb expression tracks the Micro identity program, providing complementary evidence for intrinsic cell assignment."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014718298155226857,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ctsb in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.72,
+         "stat": -0.0046495792016671145,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Ctsb is elevated within Micro near plaques rather than merely reflecting more Micro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures the gene-independent abundance alternative using the same regional comparison."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Ctsb in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.41,
+         "stat": 0.003048842474492254,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Micro Ctsb expression declines away from the plaque-adjacent niche, supporting spatially localized state elevation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2453257086026852,
+     "CES": 0.610256938058406,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctsb is elevated in plaque-adjacent Astro cells as part of a reactive lysosomal degradation response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.13557374468754918,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsb in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.055,
+         "stat": 0.03847801961369621,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Ctsb is elevated in Astro relative to the overall non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsb in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.45,
+         "stat": 0.002333198490083512,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the alternative that Astro-assigned Ctsb reflects nearby lysosome-rich Micro signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsb ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.58,
+         "stat": -0.045373803013683,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Ctsb tracks Astro identity within Astro cells rather than behaving solely as a shared reactive-state gene."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014810723644426527,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ctsb in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.785,
+         "stat": -0.03268370039402532,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Ctsb is elevated within plaque-adjacent Astro cells relative to the same cell type in the distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether Astro enrichment accompanies or substitutes for the hypothesized within-cell expression change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Ctsb in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.78,
+         "stat": -0.03977763757937254,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Astro Ctsb expression declines with distance from the plaque-adjacent niche, supporting spatially localized rather than widespread elevation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.13557374468754918,
+     "CES": 0.8678244081190933,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctsb is elevated in plaque-adjacent endothelial cells as part of a lysosomal response to local amyloid-associated vascular stress.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.34113712374581945,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsb in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.375,
+         "stat": 0.004379438660068291,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Ctsb is elevated in endothelial cells relative to the overall non-endothelial population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsb in Endo vs adjacent ['Astro', 'Micro', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.51,
+         "stat": -0.000137812545405113,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": [
+           "Astro",
+           "Micro",
+           "Pericyte"
+          ],
+          "k": 10
+         },
+         "why": "Challenge endothelial assignment against nearby glial and vascular cells that could contribute apparent endothelial Ctsb signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsb ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.24,
+         "stat": 0.047202713810526695,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 10,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Ctsb tracks endothelial identity within Endo cells rather than behaving as an identity-independent lysosomal state gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.34113712374581945,
+     "CES": 0.467071016562512,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctsb is associated with a lysosomal remodeling state in Pericyte cells that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6677300398033247,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsb in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.625,
+         "stat": 0.011138620456800918,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Ctsb is elevated in Pericyte cells against the full alternative-cell background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsb in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.845,
+         "stat": -0.007925413881106534,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Pericyte Ctsb elevation persists against nearby reference cells sharing the local environment."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctsb separates Pericyte from all_other (spin null, gene map rotated)",
+         "p": 0.585,
+         "stat": 0.5086614912945909,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assesses per-unit Pericyte discrimination to distinguish a broadly distributed expression shift from elevation driven by a small subset."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6677300398033247,
+     "CES": 0.17539908531008805,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent OPCs engage a lysosomal remodeling state with increased Ctsb, contributing to the claimed regional elevation.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.0348218105235447,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsb in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.11,
+         "stat": 0.04598052549592471,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Ctsb is elevated in OPCs relative to mature oligodendrocytes rather than broadly shared across these lineage stages."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsb in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.020600373633612366,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Ctsb exceeds nearby non-OPC expression, directly challenging neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsb ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.37,
+         "stat": 0.00045945496632370664,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 10,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Ctsb tracks the OPC identity program within OPCs, distinguishing identity-associated expression from a potentially independent state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctsb separates OPC from Micro (spin null, gene map rotated)",
+         "p": 0.325,
+         "stat": 0.5026144235606536,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Micro"
+         },
+         "why": "Test whether Ctsb discriminates OPCs from Micro rather than relying on a heterogeneous all_other reference."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.5839503528225807,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ctsb in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.635,
+         "stat": -2.4620943877562418e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the predicted increase in Ctsb within OPCs against a plaque-distant baseline of the same cell type."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.89,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Distinguishes an OPC compositional contribution to regional elevation from the proposed within-OPC state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Ctsb in OPC vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.41,
+         "stat": -0.0033191285440502733,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether OPC Ctsb decreases with distance from the plaque-adjacent niche, as predicted for a localized state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5839503528225807,
+     "CES": 0.23362407482551706,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N2_cell_to_niche"
+    }
+   ],
+   "CES": 0.8678244081190933,
+   "p_best": 0.13557374468754918,
+   "CES_iter1": 0.610256938058406,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "Local-contrast reference choice mattered: OPC versus all_other was informative where OPC-versus-MOL specificity and program coexpression were weak.",
+    "Micro/Astro plaque-adjacent abundance supplied gene-independent context; state and distance tests added little, so abundance alone should not support gene-to-niche linkage.",
+    "Evaluate both chain links: OPC was limited by niche evidence, while Endo/Pericyte lacked tested niche links; with only 2 units and 2 sections, avoid treating cell counts as independent replication."
+   ],
+   "cost_usd": 0.12357199999999999,
+   "secs": 289.6
+  }
+ },
+ "CES": 2.1760912590556813,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.8678244081190933
+ },
+ "margin": 1.308266850936588
+}

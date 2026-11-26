@@ -1,0 +1,528 @@
+{
+ "run_id": "screen1_ADG_Farp1_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Farp1",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Farp1 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Farp1_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Farp1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Farp1 is associated with Neuron, and its expression within Neuron is lower in plaque_adjacent than in plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6855494049266537,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Farp1 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.73,
+         "stat": -0.006904758885797585,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Farp1 expression is higher in Neuron than in the remaining cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Farp1 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.58,
+         "stat": -0.0007327129242315935,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether neuronal enrichment persists relative to nearby non-neuronal cells rather than reflecting shared local signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Farp1 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.78,
+         "stat": -0.018631055052225405,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Farp1 tracks the neuronal identity program within Neuron rather than only a variable cellular state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.727004716981132,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Farp1 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.685,
+         "stat": 0.011112959384699368,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether neuronal Farp1 expression is lower adjacent to plaques than in distant regions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separates altered neuronal representation from a within-neuron Farp1 state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Farp1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.6,
+         "stat": 0.00015704414368111763,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the regional expression difference includes a lower fraction of neurons with detectable Farp1, using a non-data-selected zero threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.727004716981132,
+     "CES": 0.13846277132496346,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Farp1 is associated with Astro and is downregulated within plaque-adjacent astrocytes relative to plaque-distant astrocytes, consistent with altered process remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Farp1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.0696748768672094,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Compare Astro with all other cell types to test whether Farp1 is genuinely enriched in the claimed cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Farp1 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.06490744764770355,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Astro with nearby non-Astro cells to distinguish intrinsic expression from neighborhood-associated signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Farp1 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.13894628472826848,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Farp1 tracks the astrocyte identity program within Astro rather than merely marking a variable state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Farp1 separates Astro from Neuron (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5324061811225137,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Neuron"
+         },
+         "why": "Assess whether Farp1 preferentially identifies Astro over Neuron rather than merely separating Astro from the pooled non-Astro population."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014417744916820702,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Farp1 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.325,
+         "stat": -0.011668790007941021,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Farp1 within plaque-adjacent astrocytes relative to the specified matched comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Distinguishes a gene-dependent state change from a change in astrocyte representation alone."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Astro with Farp1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.2,
+         "stat": -0.01819176134421613,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent astrocytes have a lower fraction of detectable Farp1 expression, complementing the expression-level comparison."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014417744916820702,
+     "CES": 1.841102662416089,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Farp1 is associated with an OPC process-remodeling program that is reduced in plaque_adjacent OPCs relative to plaque_distant OPCs.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.43643950620550964,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Farp1 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.81,
+         "stat": -0.005740954356290351,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Farp1 is elevated in OPCs relative to the broader cellular background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Farp1 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.91,
+         "stat": -0.005026302419832583,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Farp1 enrichment persists against nearby non-OPC cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Farp1 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.175,
+         "stat": 0.5039323432061459,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess whether Farp1 distinguishes OPCs from mature oligodendrocytes rather than merely marking their shared lineage."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Farp1 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.895,
+         "stat": -0.04024800452049276,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Farp1 positively tracks the OPC identity program within OPCs rather than merely appearing in OPC-labeled cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.43643950620550964,
+     "CES": 0.3600759442649616,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Farp1 is associated with a microglial cytoskeletal state that is reduced in plaque-adjacent relative to plaque-distant microglia.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8639095149171172,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Farp1 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.87,
+         "stat": -0.007624047849402536,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Farp1 is elevated in Micro relative to the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Farp1 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.011440434477392219,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether Micro retain higher Farp1 than nearby non-Micro cells, distinguishing intrinsic expression from neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Farp1 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": 0.4926521487254619,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit Farp1 discrimination of Micro without relying solely on mean expression differences."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Farp1 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.68,
+         "stat": -0.014350244449487244,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Farp1 tracks the microglial identity program within Micro cells, rather than merely being expressed broadly or reflecting neighboring cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8639095149171172,
+     "CES": 0.06353174274112224,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Farp1 is associated with mature oligodendrocytes and is reduced within plaque-adjacent MOL relative to plaque-distant MOL, consistent with altered process or myelin maintenance.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8008841843088418,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Farp1 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": -0.008104994006017847,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Test whether Farp1 is enriched in MOL relative to the overall non-MOL population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Farp1 in MOL vs adjacent ['Neuron', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.65,
+         "stat": -0.003220418218135158,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": [
+           "Neuron",
+           "OPC"
+          ],
+          "k": 10
+         },
+         "why": "Test whether MOL expression exceeds nearby lineage-related OPC and potentially confounding Neuron expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Farp1 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": -0.04908087425819512,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Farp1 tracks the MOL identity program within MOL cells, supporting an intrinsic cell-type association."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8008841843088418,
+     "CES": 0.09643028260766295,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.841102662416089,
+   "p_best": 0.014417744916820702,
+   "CES_iter1": 0.13846277132496346,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "Use specificity, local contrast, and program coexpression as complementary checks, not independent replications; targeted AUROC adds an explicit cell-type comparison.",
+    "Separate niche abundance from within-cell gene effects: abundance_in_region is gene-independent and can dominate a chain despite weak gene-specific regional contrasts.",
+    "With only 2 units and 2 sections, prioritize replicate consistency; missing niche tests leave OPC, Micro, and MOL chains incomplete for plaque-adjacency assessment."
+   ],
+   "cost_usd": 0.12170800000000001,
+   "secs": 289.0
+  }
+ },
+ "CES": 1.841102662416089,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

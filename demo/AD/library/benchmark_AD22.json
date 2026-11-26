@@ -1,0 +1,882 @@
+{
+ "run_id": "benchmark_AD22",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Aqp4",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD22"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Aqp4",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Aqp4 is enriched in Astro and is upregulated within Astro in plaque_adjacent relative to plaque_distant and plaque_intermediate niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Aqp4 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.19345650211581564,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Compare Astro against all alternative cell types to test the claimed cell-type enrichment without selecting a favorable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Aqp4 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.1882602729786013,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro retain higher Aqp4 expression than neighboring non-Astro cells, challenging spatial bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Aqp4 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.1295345939505068,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Aqp4 tracks the Astro identity program within Astro rather than behaving solely as a regional state marker."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Aqp4 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.6051192368013794,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Aqp4 consistently distinguishes Astro from the full set of alternative cell types within each unit."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.007058823529411765,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Aqp4 in Astro, plaque_adjacent vs ['plaque_distant', 'plaque_intermediate'] (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.10532283283187727,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": [
+           "plaque_distant",
+           "plaque_intermediate"
+          ]
+         },
+         "why": "Directly tests whether Aqp4 expression within Astro is elevated in plaque-adjacent cells relative to Astro in the two alternative niches."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs ['plaque_distant', 'plaque_intermediate'] (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.06869862976858282,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": [
+           "plaque_distant",
+           "plaque_intermediate"
+          ]
+         },
+         "why": "Using the same regional comparison distinguishes Astro enrichment from the hypothesized within-Astro expression change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Aqp4 in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.04,
+         "stat": 0.060728829490376245,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Astro Aqp4 expression declines with distance from the plaque-adjacent niche, supporting spatial localization beyond categorical niche labels."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.007058823529411765,
+     "CES": 2.151267675330649,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "An astroglial subset labeled Other expresses Aqp4 and shows increased Aqp4 expression in plaque_adjacent relative to the other niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2288135593220339,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Aqp4 in Other vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.03352387092105819,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Aqp4 is enriched in Other rather than broadly expressed across the remaining cell types."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Aqp4 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.09,
+         "stat": 0.0227738639125044,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 10,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Test whether Aqp4 tracks the identity program within Other rather than an isolated state or contamination signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Aqp4 in Other vs adjacent Astro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.13606760272034893,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Compare Other cells with nearby Astro cells to challenge the alternative of astrocytic neighborhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2288135593220339,
+     "CES": 0.640518243147138,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Aqp4 signal associated with Endo-labeled cells is elevated in plaque_adjacent regions, reflecting plaque-associated alteration of the astrocyte\u2013vascular interface.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9485294117647058,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Aqp4 in Endo vs Astro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.18863439865249962,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Astro"
+         },
+         "why": "Tests whether Endo Aqp4 expression exceeds the principal alternative astrocytic source."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Aqp4 in Endo vs adjacent Astro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.1684250756367591,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Tests whether Endo-associated Aqp4 remains elevated relative to nearby Astro cells rather than reflecting neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Aqp4 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": -0.01943952064217223,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Tests whether Aqp4 tracks endothelial identity within Endo-labeled cells, supporting an intrinsic association."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9485294117647058,
+     "CES": 0.02294919807096859,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated pericyte state carries elevated Aqp4 signal and is enriched in plaque_adjacent tissue.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8564972237765247,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Aqp4 in Pericyte vs ['Astro', 'Endo'] (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.09205633681135375,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": [
+           "Astro",
+           "Endo"
+          ]
+         },
+         "why": "Tests pericyte enrichment against a plausible astrocytic signal source and an alternative vascular identity."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Aqp4 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.010306213557975279,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether pericyte Aqp4 exceeds its immediate cellular surroundings rather than reflecting neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Aqp4 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.67,
+         "stat": -0.021180897354558244,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Assesses whether Aqp4 covaries with the pericyte identity program within assigned pericytes."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8564972237765247,
+     "CES": 0.06727404040482204,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Aqp4 is associated with a plaque-adjacent Micro state, with higher expression in plaque_adjacent than in plaque_distant or plaque_intermediate.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7462311557788943,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Aqp4 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0370422872891693,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro cells have higher Aqp4 expression than nearby non-Micro cells, directly challenging neighborhood bleed."
+        },
+        {
+         "tool": "specificity",
+         "test": "specificity: Aqp4 in Micro vs Astro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.19016681380718353,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro"
+         },
+         "why": "Challenge the Micro assignment against Astro, a biologically plausible alternative source of Aqp4."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Aqp4 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.495,
+         "stat": 0.006821100325073173,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Aqp4 tracks the Micro identity program within Micro cells rather than appearing independently of cellular identity."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7462311557788943,
+     "CES": 0.1271266227564756,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.151267675330649,
+   "p_best": 0.007058823529411765,
+   "CES_iter1": 2.151267675330649,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, pair all-other specificity and local contrast with program coexpression and marker AUROC; agreement across these tools was more informative than coexpression alone.",
+    "For cell-to-niche links, distinguish gene-dependent state and distance tests from abundance enrichment, which is contextual rather than gene-specific; the distance test was less informative here.",
+    "Prioritize niche follow-up for chains with strong gene-to-cell support; weak alternative-cell chains added little here, and only 2 units/2 sections limit replication."
+   ],
+   "cost_usd": 0.100188,
+   "secs": 203.5
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Aqp4",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Aqp4 is elevated in Astro cells in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.15834781422007912,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Aqp4 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.105,
+         "stat": 0.011762222463224364,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Aqp4 is elevated in Astro relative to the full non-Astro population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Aqp4 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.245,
+         "stat": 0.016704748357950168,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Aqp4 tracks the Astro identity program within Astro cells rather than behaving solely as a state-associated gene."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Aqp4 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.185,
+         "stat": 0.004147154136743217,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro retain higher Aqp4 expression than nearby non-Astro cells, helping distinguish cell-associated expression from neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Aqp4 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.16,
+         "stat": 0.5059450485914201,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Measure per-unit discrimination of Astro from other cells to complement expression enrichment with a rank-based marker assessment."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014311926605504587,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Aqp4 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.12,
+         "stat": 0.026232328361883155,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Aqp4 is elevated within Astro cells near plaques rather than merely reflecting more Astro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether Astro population enrichment accompanies or substitutes for the proposed gene-state difference."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Aqp4 in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.78,
+         "stat": -0.02966227197775869,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests the directional spatial prediction that Astro Aqp4 expression declines with increasing distance from the plaque-adjacent niche."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.15834781422007912,
+     "CES": 0.8003879271055203,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Aqp4-expressing glial cells assigned to Other contribute to elevated Aqp4 in the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3044295302013423,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Aqp4 in Other vs all_other (spin null, gene map rotated)",
+         "p": 0.72,
+         "stat": -0.006941974922053749,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Test whether Aqp4 is elevated in Other relative to the full set of alternative cell types, including Astro."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Aqp4 in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.135,
+         "stat": 0.002806333832075155,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Aqp4 enrichment persists against spatially adjacent non-Other cells rather than reflecting neighbourhood signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Aqp4 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.945,
+         "stat": -0.05726784266995399,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Assess whether Aqp4 tracks the Other identity program within Other cells, supporting intrinsic expression rather than isolated or contaminating signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3044295302013423,
+     "CES": 0.5165132225274239,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Aqp4 signal associates with Endo-labeled cells through the perivascular astrocytic interface and is elevated in that vascular context in plaque_adjacent.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5608459214501511,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Aqp4 in Endo vs Astro (spin null, gene map rotated)",
+         "p": 0.68,
+         "stat": -0.006864030079085599,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Astro"
+         },
+         "why": "Astro is the mechanistically relevant competing source of Aqp4, making this a direct test of endothelial rather than astrocytic attribution."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Aqp4 in Endo vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.455,
+         "stat": 0.001118767561174552,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Comparing Endo with nearby Astro cells tests whether endothelial Aqp4 enrichment survives a spatially matched comparison against the proposed source of neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Aqp4 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.595,
+         "stat": 0.006455182572707513,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Association with the endothelial identity program within Endo cells would support intrinsic attribution rather than proximity alone."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5608459214501511,
+     "CES": 0.25115643402872634,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "An astroglial-like OPC subset expresses Aqp4 and increases its expression in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6933945012992846,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Aqp4 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.815,
+         "stat": -0.00444159389583372,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Aqp4 is enriched in OPC relative to the overall non-OPC population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Aqp4 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.52,
+         "stat": 0.00370618359215242,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 15,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Aqp4 tracks OPC identity within OPC rather than appearing independently of their identity program."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Aqp4 in OPC vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": -0.008781796213135866,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Challenge the OPC-intrinsic interpretation against adjacent Astro cells, the principal competing source of Aqp4 signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6933945012992846,
+     "CES": 0.1590196066727676,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated Micro state expresses increased Aqp4 and contributes to its elevation in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.22459553158705703,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Aqp4 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.46,
+         "stat": 0.0015217374276048704,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Aqp4 is elevated in Micro relative to the broader cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Aqp4 in Micro vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.845,
+         "stat": -0.006280488557833858,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby Astro to challenge astrocytic expression or neighbourhood bleed as the explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Aqp4 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.1,
+         "stat": 0.03717605888428574,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Aqp4 tracks the Micro identity program within Micro, providing evidence distinct from between-cell expression contrasts."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.22459553158705703,
+     "CES": 0.6485988884413839,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.8003879271055203,
+   "p_best": 0.15834781422007912,
+   "CES_iter1": 0.8003879271055203,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, abundance_in_region provides gene-independent niche context; it cannot replace gene-specific state_in_region or distance_gradient evidence.",
+    "Only Astro had a complete gene\u2192cell\u2192niche chain; its gene\u2192cell node was the bottleneck, while missing niche nodes made alternative chains incomplete, not negative.",
+    "With only 2 units and 2 sections, check unit/section consistency and sensitivity to all_other versus Astro references before generalizing cell-level contrasts."
+   ],
+   "cost_usd": 0.09451599999999999,
+   "secs": 190.2
+  }
+ },
+ "CES": 2.151267675330649,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.8003879271055203
+ },
+ "margin": 1.3508797482251287
+}

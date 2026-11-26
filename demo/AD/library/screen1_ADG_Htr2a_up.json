@@ -1,0 +1,551 @@
+{
+ "run_id": "screen1_ADG_Htr2a_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Htr2a",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Htr2a is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Htr2a_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Htr2a",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Htr2a is preferentially associated with Neuron cells and is upregulated within those cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.006,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Htr2a in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.011321548276267183,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Directly tests the claimed preferential expression in Neuron cells versus all other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Htr2a in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.0093715513266619,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether neuronal enrichment persists relative to nearby non-neuronal cells rather than reflecting a shared spatial signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Htr2a separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5171269164665336,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assesses per-unit discrimination of Neuron cells without relying solely on mean expression differences."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.9452054794520548,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Htr2a in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": -0.023279063002687266,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Htr2a expression is higher within neurons in plaque_adjacent than plaque_distant regions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately tests neuronal compositional enrichment, which cannot by itself establish Htr2a upregulation within neurons."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Htr2a in Neuron vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": -0.059536875193664955,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether neuronal Htr2a expression declines with distance from plaque_adjacent regions, providing complementary spatial evidence for niche-linked regulation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9452054794520548,
+     "CES": 0.0244737693832006,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Htr2a-expressing astrocytes show increased Htr2a expression in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9861186112258188,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Htr2a in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": -0.010355746464396878,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Htr2a is enriched in Astro relative to the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Htr2a in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": -0.007153879363778705,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether Astro expression exceeds nearby non-Astro expression rather than reflecting shared local signal or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Htr2a separates Astro from Neuron (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.47184025347661096,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Neuron"
+         },
+         "why": "Directly challenge neuronal expression as an alternative explanation using per-unit Astro-versus-Neuron discrimination."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Htr2a ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.06886271911623745,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Htr2a covaries with the Astro identity program within Astro cells rather than behaving as an unrelated state signal or neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9861186112258188,
+     "CES": 0.0060708445894440115,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Htr2a-associated signaling in Pericyte cells is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.025234285714285716,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Htr2a in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.24,
+         "stat": 0.004480414320889872,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Htr2a is elevated in Pericytes relative to the full non-Pericyte population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Htr2a in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.23,
+         "stat": 0.002402823757504413,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 15
+         },
+         "why": "Check whether Pericyte Htr2a exceeds nearby non-Pericyte expression, challenging neighbourhood bleed as an alternative."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Htr2a separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.5107605759841457,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Determine whether Htr2a distinguishes Pericytes from another vascular cell type rather than merely marking the vascular compartment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Htr2a ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.05588238574416543,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Htr2a tracks a multi-gene Pericyte identity program within Pericyte cells rather than relying on the narrow Endo comparison."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8065009560229445,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Htr2a in Pericyte, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.026664664747808063,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Htr2a expression is elevated within Pericyte cells in the claimed niche relative to the specified alternative."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Pericyte fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.74,
+         "stat": -0.0027150512661412857,
+         "gene_involving": false,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether plaque-adjacent enrichment reflects altered Pericyte abundance rather than an Htr2a expression-state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Htr2a in Pericyte vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.76,
+         "stat": -0.0343019263028856,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Pericyte Htr2a expression declines with distance from plaque-adjacent regions, as expected for a spatially localized gene-state effect."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8065009560229445,
+     "CES": 0.09339511346380668,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Htr2a is associated with an OPC state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.12031128638047113,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Htr2a in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.63,
+         "stat": -1.6904754019962664e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Htr2a is elevated in OPCs relative to the overall non-OPC population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Htr2a separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": 0.5111845116684118,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Htr2a distinguishes OPCs from mature oligodendrocytes rather than reflecting a shared lineage property."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Htr2a in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.48,
+         "stat": 1.5614271732131134e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether OPC expression exceeds that of nearby non-OPC cells, challenging neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Htr2a ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.07187614162693202,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Htr2a covaries with the OPC identity program within OPCs, complementing the weak broad and spatial enrichment evidence."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.15403422982885087,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Htr2a in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.12,
+         "stat": 0.02867012439200682,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Htr2a expression within OPCs is elevated in the claimed niche relative to the specified alternative."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.875,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the alternative that plaque adjacency changes OPC abundance rather than Htr2a expression within OPCs."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Htr2a>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.1,
+         "stat": 0.04239590482727065,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the fraction of Htr2a-expressing OPCs increases near plaques, distinguishing broader state recruitment from expression increases confined to a few cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.15403422982885087,
+     "CES": 0.8123827585537601,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated Micro state has increased Htr2a expression relative to plaque-distant Micro, linking Htr2a to the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9201526717557252,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Htr2a in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.82,
+         "stat": -0.0026809536163679565,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Htr2a is elevated in Micro relative to the full alternative cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Htr2a in Micro vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": -0.012372774682439538,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Challenge neuronal neighbourhood bleed by comparing Micro Htr2a expression with spatially adjacent Neuron cells."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Htr2a separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": 0.49449514848895015,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Micro from other cells rather than relying solely on an expression-level difference."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9201526717557252,
+     "CES": 0.036140108523871416,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.8123827585537601,
+   "p_best": 0.15403422982885087,
+   "CES_iter1": 0.0244737693832006,
+   "n_chains": 5,
+   "best_chain": "OPC->plaque_adjacent",
+   "best_iteration": 4,
+   "lessons": [
+    "Pair all-other specificity/local contrast with close-cell-type AUROC controls (e.g., OPC vs MOL, Pericyte vs Endo); pairwise separation need not imply broad specificity.",
+    "Evaluate both chain links: strong gene-to-cell evidence did not guarantee informative plaque-adjacency evidence; abundance tests provide context, not gene-specific support.",
+    "With only 2 units and 2 sections, treat modest regional signals cautiously and check unit/section consistency rather than treating cells or correlated tools as independent replication."
+   ],
+   "cost_usd": 0.132836,
+   "secs": 291.0
+  }
+ },
+ "CES": 0.8123827585537601,
+ "best_chain": "OPC->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

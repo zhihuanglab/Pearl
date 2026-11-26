@@ -1,0 +1,139 @@
+{
+ "dataset": "AD",
+ "endpoint_niche": "plaque_adjacent",
+ "hypotheses": [
+  {
+   "gene": "Cst7",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Cst7 is induced in microglia adjacent to amyloid plaques (disease-associated microglia).",
+   "reference": "Keren-Shaul et al., Cell 2017; Chen et al., Cell 2020"
+  },
+  {
+   "gene": "Gfap",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Gfap is elevated in astrocytes adjacent to amyloid plaques.",
+   "reference": "Habib et al., Nat Neurosci 2020; Chen et al., Cell 2020"
+  },
+  {
+   "gene": "Trem2",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Trem2 is required for and enriched in plaque-associated microglia.",
+   "reference": "Keren-Shaul et al., Cell 2017; Ulland & Colonna, Nat Rev Neurol 2018"
+  },
+  {
+   "gene": "Apoe",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Apoe is induced in plaque-associated microglia as part of the DAM program.",
+   "reference": "Keren-Shaul et al., Cell 2017"
+  },
+  {
+   "gene": "Itgax",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Itgax (CD11c) marks plaque-associated microglia.",
+   "reference": "Keren-Shaul et al., Cell 2017; Kamphuis et al., Neurobiol Aging 2016"
+  },
+  {
+   "gene": "Clec7a",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Clec7a marks activated plaque-associated microglia.",
+   "reference": "Krasemann et al., Immunity 2017"
+  },
+  {
+   "gene": "Cd68",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Cd68 (phagolysosomal) is elevated in plaque-engulfing microglia.",
+   "reference": "Keren-Shaul et al., Cell 2017"
+  },
+  {
+   "gene": "Ctsb",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Cathepsin B is induced in plaque-associated phagocytic microglia.",
+   "reference": "Keren-Shaul et al., Cell 2017"
+  },
+  {
+   "gene": "Ctsd",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Cathepsin D is induced in plaque-associated microglia.",
+   "reference": "Keren-Shaul et al., Cell 2017"
+  },
+  {
+   "gene": "P2ry12",
+   "direction": "down",
+   "niche": "plaque_adjacent",
+   "text": "The homeostatic marker P2ry12 is downregulated in plaque-associated microglia.",
+   "reference": "Keren-Shaul et al., Cell 2017; Butovsky & Weiner, Nat Rev Neurosci 2018"
+  },
+  {
+   "gene": "Tmem119",
+   "direction": "down",
+   "niche": "plaque_adjacent",
+   "text": "Homeostatic Tmem119 is reduced in plaque-associated microglia.",
+   "reference": "Keren-Shaul et al., Cell 2017"
+  },
+  {
+   "gene": "Hexb",
+   "direction": "down",
+   "niche": "plaque_adjacent",
+   "text": "Homeostatic Hexb is reduced in plaque-associated microglia.",
+   "reference": "Masuda et al., Nature 2019"
+  },
+  {
+   "gene": "Serpina3n",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Serpina3n marks reactive astrocytes around plaques.",
+   "reference": "Zamanian et al., J Neurosci 2012; Habib et al., Nat Neurosci 2020"
+  },
+  {
+   "gene": "Vim",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Vimentin is induced in reactive astrocytes near plaques.",
+   "reference": "Habib et al., Nat Neurosci 2020"
+  },
+  {
+   "gene": "C1qa",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Complement C1qa is elevated in plaque-associated microglia.",
+   "reference": "Hong et al., Science 2016"
+  },
+  {
+   "gene": "Ctss",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Cathepsin S is elevated in plaque-associated microglia.",
+   "reference": "Keren-Shaul et al., Cell 2017"
+  },
+  {
+   "gene": "Aqp4",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Aqp4 is redistributed and elevated in plaque-associated astrocytes.",
+   "reference": "Yang et al., J Neuroinflammation 2011"
+  },
+  {
+   "gene": "Il33",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Il33 marks disease-associated oligodendrocytes near plaques.",
+   "reference": "Kenigsbuch et al., Nat Neurosci 2022"
+  },
+  {
+   "gene": "Cd9",
+   "direction": "up",
+   "niche": "plaque_adjacent",
+   "text": "Cd9 is part of the DAM signature in plaque-associated microglia.",
+   "reference": "Keren-Shaul et al., Cell 2017"
+  }
+ ]
+}

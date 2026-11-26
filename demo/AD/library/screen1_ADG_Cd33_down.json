@@ -1,0 +1,453 @@
+{
+ "run_id": "screen1_ADG_Cd33_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Cd33",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Cd33 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Cd33_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Cd33",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd33 is associated with Micro, and plaque_adjacent Micro exhibit lower Cd33 expression or a lower Cd33-high fraction than plaque_distant Micro.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005999999999999999,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd33 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.025456252934431767,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Compare Cd33 in Micro against all other cell types to test broad cell-type enrichment without selecting a favourable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd33 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.023578283699789697,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to distinguish cell-intrinsic Cd33 enrichment from shared local signal or neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd33 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.062065568003296,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Cd33 tracks the Micro identity program within Micro rather than merely identifying a variable cellular state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cd33 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5158509770397744,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cd33 consistently discriminates Micro from the full non-Micro population rather than merely showing a positive average expression difference."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014280000000000001,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cd33 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.34,
+         "stat": -0.0031627365669482307,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cd33 expression within Micro is lower adjacent to plaques than in the matched distant niche."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Cd33>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.14,
+         "stat": -0.007529493407356001,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer plaque-adjacent Micro have detectable Cd33 expression, complementing the expression-level comparison."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures Micro enrichment or depletion so that gene-independent abundance changes are not mistaken for a Cd33 state change."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014280000000000001,
+     "CES": 1.8452717925598443,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd33-expressing non-microglial myeloid cells within Other show reduced Cd33 expression in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.582451773490977,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd33 in Other vs all_other (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": -0.004027092837990549,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cd33 is enriched in Other relative to the full competing cell population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd33 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.32,
+         "stat": 0.00405448278202766,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 10,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Test whether Cd33 tracks an intrinsic Other identity program rather than isolated detection or a shared state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd33 in Other vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.01990575105888274,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge microglial neighbourhood bleed by testing Cd33 enrichment in Other against spatially adjacent Micro cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.582451773490977,
+     "CES": 0.23474002802523927,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd33 is detectably expressed in an immune-associated astrocyte state and is lower within Astro cells in plaque_adjacent than in plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.932219570405728,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd33 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.93,
+         "stat": -0.003346407755034847,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cd33 is enriched in Astro relative to the full non-Astro population without selecting a favorable reference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd33 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.875,
+         "stat": -0.02981952192936488,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Determine whether within-Astro Cd33 expression tracks the Astro identity program rather than appearing as an unanchored immune signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd33 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.028134055761482257,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge intrinsic Astro attribution by comparing Cd33 against nearby Micro cells, a plausible source of neighborhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.932219570405728,
+     "CES": 0.030481784014459713,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd33 marks an endothelial inflammatory state that is reduced in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8220402084884587,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd33 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.64,
+         "stat": -0.000990824223132472,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cd33 is enriched in Endo against the full cellular background rather than a selectively favorable reference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd33 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": -0.027847903547369574,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Cd33 tracks the endothelial identity program within Endo, supporting intrinsic attribution."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd33 in Endo vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.02163590627297444,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the alternative that endothelial Cd33 signal reflects neighboring Micro, a plausible source of this myeloid-associated gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8220402084884587,
+     "CES": 0.08510693927553523,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Pericytes carry a Cd33-associated inflammatory state that is reduced in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5078399202508774,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd33 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.715,
+         "stat": -0.0012124318780196881,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cd33 is enriched in Pericyte cells relative to the full non-Pericyte population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd33 in Pericyte vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.021439464979988228,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the alternative that Pericyte-associated Cd33 reflects nearby Micro expression rather than a target-cell-enriched signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd33 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.285,
+         "stat": 0.011392574600478005,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Assess whether Cd33 tracks the Pericyte identity program within target cells, distinguishing identity coupling from a separate inflammatory state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5078399202508774,
+     "CES": 0.2942731631250855,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8452717925598443,
+   "p_best": 0.014280000000000001,
+   "CES_iter1": 1.8452717925598443,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, specificity, local contrast and marker AUROC against all_other provide complementary cell-type checks; program coexpression adds context.",
+    "For plaque-adjacent chains, separate within-cell-type state and gene-high-fraction contrasts from abundance: abundance is gene-independent and cannot establish gene-specific niche enrichment.",
+    "Prioritize niche follow-up for cell types supported by gene-to-cell tests; comparisons against Micro alone do not establish specificity among alternative cell types, and 2 units/2 sections limit repli"
+   ],
+   "cost_usd": 0.09695000000000001,
+   "secs": 209.9
+  }
+ },
+ "CES": 1.8452717925598443,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

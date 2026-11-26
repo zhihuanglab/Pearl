@@ -1,0 +1,551 @@
+{
+ "run_id": "screen1_ADG_Nrip3_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Nrip3",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Nrip3 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Nrip3_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Nrip3",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nrip3 is enriched in Neuron cells and is elevated within those cells in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.012456747404844289,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nrip3 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.014841879553526893,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Nrip3 is elevated in Neuron cells relative to the full non-neuronal population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nrip3 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.225,
+         "stat": 0.002686281514653324,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Nrip3 enrichment persists against nearby non-neuronal cells, arguing against neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nrip3 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5223019721864159,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Neuron cells by Nrip3 rather than relying solely on average expression differences."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Nrip3 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.11513169360964863,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Nrip3 tracks the neuronal identity program within Neuron cells, complementing the weak between-cell-type and spatial evidence."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.7857073027666438,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Nrip3 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.57,
+         "stat": -0.005466277875041989,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Nrip3 is elevated within neurons near plaques relative to the explicitly claimed distant comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures neuronal composition so that abundance differences are not mistaken for gene-specific state changes."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Nrip3 in Neuron vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": -0.07945224584672092,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether neuronal Nrip3 declines with distance from the plaque-adjacent region, providing spatial support beyond the categorical regional contrast."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7857073027666438,
+     "CES": 0.10473921028069157,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nrip3 is elevated within plaque-adjacent Astro cells relative to plaque-distant Astro cells as part of a local reactive transcriptional response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9932432432432433,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nrip3 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": -0.014723795903368218,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Nrip3 is elevated in Astro cells relative to the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nrip3 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.010508738204592902,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Astro cells with nearby non-Astro cells to assess whether expression is Astro-associated rather than a shared local signal or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nrip3 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.48444660540951007,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Astro from non-Astro cells, complementing expression enrichment with a rank-based measure."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9932432432432433,
+     "CES": 0.0029443806467812916,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nrip3 marks an OPC state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.25374344128822146,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nrip3 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.52,
+         "stat": -0.0010490068442839812,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Nrip3 is elevated in OPC relative to the full non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nrip3 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.29,
+         "stat": 0.0017824602897617504,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds nearby non-OPC expression, addressing shared spatial exposure and neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nrip3 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.155,
+         "stat": 0.5048529103140421,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Nrip3 distinguishes OPC from mature oligodendrocytes rather than merely marking their shared lineage."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8070663271737211,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Nrip3 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.71,
+         "stat": -0.015966231660289112,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Nrip3 expression is elevated within OPCs in the claimed niche relative to the specified comparison region."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.835,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether OPC redistribution accompanies or substitutes for a gene-level state difference."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Nrip3 in OPC vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.9,
+         "stat": -0.058815088993540626,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Nrip3 expression within OPCs declines with distance from the plaque-adjacent region, supporting spatially localized state regulation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8070663271737211,
+     "CES": 0.09309077216534983,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nrip3 marks a microglial state enriched in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.01901758467081952,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nrip3 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.13,
+         "stat": 0.004799429296749286,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Nrip3 expression is enriched in Micro relative to the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nrip3 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.008654987732386961,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Nrip3 expression than adjacent non-Micro cells, challenging neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nrip3 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.61,
+         "stat": 0.49875642566166367,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Micro by Nrip3 rather than relying solely on average expression enrichment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Nrip3 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.07569455360625488,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Nrip3 covaries with the Micro identity program within Micro cells rather than relying solely on spatial contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014642389882250327,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Nrip3 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.395,
+         "stat": 0.0007801482198154519,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Nrip3 expression is elevated within plaque-adjacent microglia relative to plaque-distant microglia."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures microglial enrichment so increased cell abundance is not mistaken for a gene-expression state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Nrip3>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.425,
+         "stat": 0.0025676613462872963,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether a larger fraction of plaque-adjacent microglia express Nrip3 using a prespecified detectable-expression threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.01901758467081952,
+     "CES": 1.7208446414860976,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nrip3 marks a mature oligodendrocyte state that is increased in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.44244612806533073,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nrip3 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.515,
+         "stat": -0.00048632901916791094,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Test whether Nrip3 expression is higher in MOL than across the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nrip3 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.2,
+         "stat": 0.002962740173652694,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL retain higher Nrip3 expression than nearby non-MOL cells, challenging a shared spatial signal or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nrip3 separates MOL from all_other (spin null, gene map rotated)",
+         "p": 0.91,
+         "stat": 0.4932523371382014,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of MOL from all other cells without restricting the reference to an easy comparator."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Nrip3 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.07783613737047212,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Nrip3 covaries with the MOL identity program within MOL cells, distinguishing an intrinsic maturation-associated signal from nonspecific expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.44244612806533073,
+     "CES": 0.3541396011430059,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.7208446414860976,
+   "p_best": 0.01901758467081952,
+   "CES_iter1": 0.10473921028069157,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 4,
+   "lessons": [
+    "For this 2-unit, 2-section cell dataset, specificity, local contrast, AUROC and coexpression provided nonredundant evidence; compare them rather than relying on one readout.",
+    "Separate gene-specific niche tests from abundance: plaque-adjacent cell enrichment can be informative about composition without supporting a gene-specific spatial association.",
+    "Evaluate both links of each cell-to-niche chain: strong cell-type evidence need not imply niche evidence, and an untested niche link leaves the chain incomplete."
+   ],
+   "cost_usd": 0.132996,
+   "secs": 284.1
+  }
+ },
+ "CES": 1.7208446414860976,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

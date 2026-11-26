@@ -1,0 +1,899 @@
+{
+ "run_id": "benchmark_AD16",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Hexb",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD16"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Hexb",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Hexb is decreased within Micro cells in plaque_adjacent relative to plaque_distant, despite microglial enrichment near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hexb in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.7675472688985401,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Hexb is elevated in Micro rather than broadly expressed across the other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hexb in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.7517857931156677,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to distinguish cell-associated Hexb expression from neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hexb ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5705168499739509,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2",
+           "Ly86"
+          ]
+         },
+         "why": "Determine whether Hexb tracks the Micro identity program within Micro cells rather than only a variable cellular state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01485148514851485,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Hexb in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.3420842486182709,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Hexb is lower within Micro cells near plaques rather than reflecting a change in cell-type composition."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the proposed microglial enrichment independently of Hexb expression, distinguishing abundance from state."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Hexb>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.2247513300948415,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether adjacent Micro cells less often express detectable Hexb, distinguishing reduced expression prevalence from an intensity-only change."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.01485148514851485,
+     "CES": 1.8282301147269613,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Hexb is reduced within plaque-adjacent astrocytes relative to plaque-distant astrocytes, linking astrocytic lysosomal state to the claimed regional decrease.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9318181818181818,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hexb in Astro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.05152001399764286,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Hexb is enriched in Astro cells relative to the overall non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hexb in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.7424538527118999,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare Astro cells with nearby Micro cells to challenge microglial expression or spatial bleed as an alternative explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hexb ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.82,
+         "stat": -0.012983847328983743,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Hexb tracks the Astro identity program within Astro cells rather than merely reflecting a variable lysosomal state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9318181818181818,
+     "CES": 0.030668819766451964,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Hexb-associated lysosomal activity in OPC is reduced in plaque_adjacent relative to plaque_distant, providing a precursor-cell route to the claimed regional decrease.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6978609625668449,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hexb in OPC vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.06904856398813239,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Hexb is enriched in OPC relative to the overall non-OPC cellular background."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hexb ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.435,
+         "stat": 0.012784099695340851,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Hexb tracks OPC identity within OPC rather than appearing only as an unrelated state or contamination signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hexb in OPC vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.6955285080631036,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Use nearby Micro as a stringent alternative cellular source to assess whether local Hexb signal favors OPC rather than microglial neighborhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6978609625668449,
+     "CES": 0.15623109486219916,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Hexb participates in a mature oligodendrocyte lysosomal maintenance program whose expression is reduced in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9791666666666666,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hexb in MOL vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.08059207249293351,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Test whether Hexb is enriched in MOL relative to the overall non-MOL population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hexb ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": -0.03919190136666452,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Hexb tracks the MOL identity program within MOL, supporting intrinsic expression rather than an unrelated state signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hexb in MOL vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.8391598356839178,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the MOL assignment against nearby Micro, a plausible alternative source of lysosomal expression and neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9791666666666666,
+     "CES": 0.009143379439869814,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Hexb-associated lysosomal activity in a myeloid-like subset of Other cells is reduced in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8392070484581499,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hexb in Other vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.13002228354289375,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Test whether Hexb is enriched in Other cells relative to the remaining cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hexb in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.06809496440530112,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Hexb enrichment persists against adjacent non-Other cells rather than reflecting neighbourhood signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hexb ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.635,
+         "stat": -0.009450543421601511,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Assess whether Hexb tracks the Other identity program, recognizing that a heterogeneous Other label may weaken this evidence."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8392070484581499,
+     "CES": 0.07613087718148459,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8282301147269613,
+   "p_best": 0.01485148514851485,
+   "CES_iter1": 1.8282301147269613,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, specificity versus all_other, local contrast, and program coexpression provided concordant cell-type discrimination; prioritize supported cell types for niche follow-up.",
+    "Separate niche abundance from gene-state evidence: cell enrichment near plaques is gene-independent and cannot substitute for state_in_region or gene_high_fraction comparisons.",
+    "With only 2 units and 2 sections, treat results as limited-replication evidence; weak cell-type links do not justify extending every chain to the niche."
+   ],
+   "cost_usd": 0.09436399999999999,
+   "secs": 289.5
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Hexb",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Hexb is preferentially associated with Micro cells and is reduced within Micro cells in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.33587342869527526,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hexb in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.53,
+         "stat": 0.0008577897300304227,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Directly tests the claimed preferential association of Hexb with Micro across the available cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hexb in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.17,
+         "stat": 0.009253146118296529,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Hexb enrichment persists relative to nearby non-Micro cells rather than reflecting shared local signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hexb ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": -0.02783608688428189,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2",
+           "Ly86"
+          ]
+         },
+         "why": "Tests whether Hexb tracks the Micro identity program within Micro cells, complementing between-cell-type contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014610891599381549,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Hexb in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.405,
+         "stat": -0.024898749645646895,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Hexb expression within Micro cells is lower adjacent to plaques than in the distal niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Micro representation differs between these niches, providing a gene-independent compositional alternative to a state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Hexb>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.35,
+         "stat": -0.020610687022900753,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the fraction of Micro cells with detectable Hexb is reduced adjacent to plaques, distinguishing expression prevalence from average expression level."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.33587342869527526,
+     "CES": 0.47382435229846276,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Reduced Hexb in plaque-adjacent astrocytes marks diminished lysosomal processing associated with the plaque-adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4287328767123288,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hexb in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.39,
+         "stat": 0.007264183098860844,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test astrocyte specificity against the complete cellular background without selecting a favorable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hexb in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.39,
+         "stat": 0.002809458519311065,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Determine whether Astro expression exceeds that of nearby non-Astro cells, challenging neighbourhood bleed as an alternative explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hexb ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.535,
+         "stat": 0.008920899943783091,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Hexb tracks astrocyte identity within Astro cells rather than behaving solely as a shared lysosomal state gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4287328767123288,
+     "CES": 0.367813212017047,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent MOL have reduced Hexb expression relative to plaque-distant MOL, consistent with altered lysosomal glycosphingolipid turnover near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7865713531004423,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hexb in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.865,
+         "stat": -0.025931712671510065,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Test MOL association against the full cellular background without selecting favourable reference cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hexb in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.675,
+         "stat": -0.004220079310949528,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL Hexb expression exceeds that of nearby non-MOL cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hexb ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": -0.03485640450498209,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Determine whether Hexb tracks the MOL identity program rather than only a variable lysosomal state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7865713531004423,
+     "CES": 0.10426187462720345,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Hexb is linked to neuronal lysosomal function and shows reduced expression within Neuron cells in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3983913610912306,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hexb in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.365,
+         "stat": -0.0023964172551756424,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Hexb is elevated in neurons relative to all other cell types, retaining potential glial sources as competing explanations."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hexb in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.29,
+         "stat": 0.0038144493523945685,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Hexb exceeds expression in adjacent non-neuronal cells rather than reflecting spatial neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hexb ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.745,
+         "stat": -0.027527153781593712,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Hexb tracks the neuronal identity program within neurons rather than only a shared lysosomal state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3983913610912306,
+     "CES": 0.3996900875954427,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Hexb is linked to an OPC lysosomal state that is reduced in plaque_adjacent relative to plaque_distant, potentially contributing to the claimed regional decrease.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.14166666666666666,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hexb in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.3,
+         "stat": 0.006381729018775845,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Hexb is elevated in OPC relative to the full cellular background, including potentially Hexb-rich Micro."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hexb in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.06,
+         "stat": 0.014510519188667097,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Hexb expression exceeds that of nearby non-OPC cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hexb ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": -0.030760855926713078,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Determine whether Hexb tracks the OPC identity program within OPC, distinguishing identity-associated expression from a shared lysosomal state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.4335702162327302,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Hexb in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.335,
+         "stat": -0.030455774036989763,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether Hexb expression within OPCs is lower adjacent to plaques than in the matched distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.895,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether altered OPC representation could explain a regional decrease independently of a Hexb state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Hexb>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.355,
+         "stat": -0.02462251201098148,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether plaque-adjacent OPCs have a lower fraction with detectable Hexb rather than relying solely on expression-level differences."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4335702162327302,
+     "CES": 0.3629405589651554,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N2_cell_to_niche"
+    }
+   ],
+   "CES": 0.47382435229846276,
+   "p_best": 0.33587342869527526,
+   "CES_iter1": 0.47382435229846276,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, local contrast added information beyond all-other specificity for some targets; program coexpression was comparatively uninformative here.",
+    "Micro abundance distinguished plaque-adjacent from plaque-distant regions, but this gene-independent result cannot substitute for gene-specific regional tests.",
+    "Only Micro and OPC had evaluated cell-to-niche nodes; Astro, MOL and Neuron chains cannot establish niche links from these results alone."
+   ],
+   "cost_usd": 0.10371000000000001,
+   "secs": 242.7
+  }
+ },
+ "CES": 1.8282301147269613,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.47382435229846276
+ },
+ "margin": 1.3544057624284984
+}

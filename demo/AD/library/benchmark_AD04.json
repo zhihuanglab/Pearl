@@ -1,0 +1,869 @@
+{
+ "run_id": "benchmark_AD04",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Trem2",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD04"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Trem2",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Trem2 is upregulated in plaque-adjacent microglia as part of a plaque-responsive lipid-sensing and phagocytic program.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Trem2 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.3146290158118707,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Trem2 expression is elevated in Micro relative to the other cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Trem2 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.6563835605983515,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Trem2 consistently discriminates Micro from other cells within individual units rather than relying on pooled enrichment."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Trem2 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.3070494409421661,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to distinguish cell-associated Trem2 expression from shared local signal or neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.006,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Trem2 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.40652692092174736,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Trem2 is elevated within plaque-adjacent microglia relative to the same cell type in a plaque-distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures microglial enrichment independently of Trem2 to distinguish a state change from an abundance-only explanation."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Trem2 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.10153572602869496,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether microglial Trem2 expression declines with distance from the plaque-adjacent niche, supporting a spatially localized response."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.006,
+     "CES": 2.221848749616356,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Trem2-expressing non-microglial myeloid cells within Other preferentially occupy plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6258278145695363,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Trem2 in Other vs ['Astro', 'Endo', 'MOL', 'Neuron', 'OPC', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.7,
+         "stat": -0.007180723194006809,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": [
+           "Astro",
+           "Endo",
+           "MOL",
+           "Neuron",
+           "OPC",
+           "Pericyte"
+          ]
+         },
+         "why": "Tests Trem2 enrichment over non-myeloid populations without imposing the unsupported requirement that Other exceed Micro."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Trem2 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.45,
+         "stat": -0.01507774083015307,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 15,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Tests whether Trem2 tracks the target's identity program rather than merely marking a state or incidental signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Trem2 in Other vs adjacent ['Astro', 'Endo', 'MOL', 'Neuron', 'OPC', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.875,
+         "stat": -0.004096221904713974,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": [
+           "Astro",
+           "Endo",
+           "MOL",
+           "Neuron",
+           "OPC",
+           "Pericyte"
+          ],
+          "k": 10
+         },
+         "why": "Tests whether enrichment persists against nearby non-myeloid cells exposed to a similar spatial environment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6258278145695363,
+     "CES": 0.20354513878390657,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A Trem2-associated reactive astrocyte state is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9464944649446495,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Trem2 in Astro vs Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.3084578564609827,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro"
+         },
+         "why": "Test astrocyte enrichment against the key alternative cellular source rather than diluting that comparison across unrelated cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Trem2 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.30900716140814205,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds spatially adjacent Micro expression, directly challenging neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Trem2 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.855,
+         "stat": -0.03792921173722099,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Trem2 expression within Astro is coupled to the astrocyte identity program, providing complementary evidence of intrinsic cellular assignment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9464944649446495,
+     "CES": 0.02388192142657058,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Trem2 is elevated in a plaque-adjacent MOL state associated with myelin injury and altered lipid handling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9499425947187141,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Trem2 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.03544307262165843,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Test whether Trem2 is elevated in MOL relative to the full non-MOL population without excluding competing cellular sources."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Trem2 in MOL vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.3225066727698888,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare MOL with spatially adjacent Micro to challenge the alternative that apparent MOL expression reflects nearby microglial signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Trem2 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.875,
+         "stat": -0.020621102761940013,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Assess whether Trem2 tracks the MOL identity program within MOL rather than appearing independently as a state-associated or contaminating signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9499425947187141,
+     "CES": 0.022302638448169796,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Trem2-associated pericyte amyloid-handling activity is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9773519163763067,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Trem2 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.01903310183261786,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Test whether Trem2 is elevated in Pericyte cells relative to the full competing cellular background, including Micro."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Trem2 in Pericyte vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.248709725942319,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare Pericyte Trem2 with nearby Micro cells to challenge the alternative of spatially associated Micro-derived signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Trem2 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.061834533254596,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 10,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Trem2 tracks the Pericyte identity program within Pericyte cells rather than an unrelated state or contaminating signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9773519163763067,
+     "CES": 0.009949031141812122,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.221848749616356,
+   "p_best": 0.006,
+   "CES_iter1": 2.221848749616356,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, specificity, marker AUROC, and local contrast were concordant on the Micro chain; alternative-cell specificity/program panels added little here.",
+    "For plaque-adjacent chains, state-in-region and distance-gradient tests provide gene-linked evidence; abundance-in-region supplies cell-context evidence, not gene-specific support.",
+    "With only 2 units and 2 sections, prioritize unit/section consistency checks; multiple concordant tools do not substitute for independent replication."
+   ],
+   "cost_usd": 0.083432,
+   "secs": 281.5
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Trem2",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Trem2 is upregulated in plaque-adjacent Micro cells as part of a plaque-responsive microglial state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.20179957967859255,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Trem2 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.415,
+         "stat": 0.0027865474160505346,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Trem2 expression is higher in Micro than in the remaining cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Trem2 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.46,
+         "stat": 0.501535830716138,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Micro by Trem2 rather than relying solely on mean enrichment."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Trem2 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.525,
+         "stat": -0.0001918779705573064,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Trem2 expression than nearby non-Micro cells, addressing spatial bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Trem2 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.075,
+         "stat": 0.05029017989116085,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Ly86"
+          ]
+         },
+         "why": "Test whether Trem2 covaries with the Micro identity program within Micro cells rather than relying on between-cell-type enrichment."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.013884297520661157,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Trem2 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.28,
+         "stat": 0.021632203658916674,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Trem2 is elevated within Micro cells near plaques rather than merely reflecting more Micro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the alternative or accompanying explanation that plaque-adjacent tissue contains a higher Micro cell fraction."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Trem2 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.08,
+         "stat": 0.06366586449369964,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Micro Trem2 expression declines with distance from the plaque-adjacent niche, as expected for a spatially localized plaque response."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.20179957967859255,
+     "CES": 0.6950797426752133,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Trem2 associates with a macrophage-like population within Other whose Trem2-linked state is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2763140964869938,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Trem2 in Other vs all_other (spin null, gene map rotated)",
+         "p": 0.595,
+         "stat": -0.005559040280244745,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Assess Trem2 enrichment in Other without selecting an artificially weak reference population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Trem2 in Other vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.1,
+         "stat": 0.009508219535312865,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge whether Trem2 in Other can be distinguished from spatially adjacent Micro signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Trem2 separates Other from all_other (spin null, gene map rotated)",
+         "p": 0.615,
+         "stat": 0.4963570315153398,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Measure per-unit discriminatory expression rather than relying solely on an average enrichment driven by a small subset."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Trem2 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.855,
+         "stat": -0.04973128976861995,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 10,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Test whether Trem2 covaries with the Other identity program within Other cells rather than merely appearing through spatial contamination or an unrelated state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2763140964869938,
+     "CES": 0.558596958477076,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Trem2 associates with a reactive, phagolysosomal Astro state that is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2904456581381404,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Trem2 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.285,
+         "stat": 0.008217713163817301,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test Astro enrichment against the full cellular background rather than a selectively low-expressing reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Trem2 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.41,
+         "stat": 0.0013408656106471807,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the alternative that apparent Astro Trem2 expression reflects nearby Trem2-expressing Micro."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Trem2 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.22,
+         "stat": 0.5055286516847449,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit cell-level discrimination to distinguish consistent Astro association from enrichment driven by a small subset of cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Trem2 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.305,
+         "stat": 0.002869976729514879,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess within-Astro identity-program coupling as complementary evidence of intrinsic expression, while recognizing that a state-associated gene need not track identity markers."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2904456581381404,
+     "CES": 0.5369351113920595,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Trem2 associates with a lipid-handling response in MOL cells that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7162830877257819,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Trem2 in MOL vs Micro (spin null, gene map rotated)",
+         "p": 0.615,
+         "stat": -0.005398783976022732,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Micro"
+         },
+         "why": "Directly test MOL enrichment against Micro, a plausible alternative source of Trem2 signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Trem2 separates MOL from all_other (spin null, gene map rotated)",
+         "p": 0.66,
+         "stat": 0.49761506209096085,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Trem2 consistently discriminates MOL from the broader cellular population rather than only a selected comparator."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Trem2 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": -0.009778620324779014,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 15
+         },
+         "why": "Test whether MOL-associated Trem2 exceeds nearby non-MOL expression, challenging a neighborhood-spillover explanation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7162830877257819,
+     "CES": 0.14491530291659746,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Trem2 associates with a plaque-responsive Pericyte clearance state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7476044420941301,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Trem2 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.84,
+         "stat": -0.0032014315659731063,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Test whether Pericyte Trem2 expression exceeds the full non-Pericyte background without selecting a favorable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Trem2 in Pericyte vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.66,
+         "stat": -0.002180070297233666,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare Pericytes with spatially adjacent Micro cells to challenge microglial expression and neighborhood bleed as alternative explanations."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Trem2 separates Pericyte from all_other (spin null, gene map rotated)",
+         "p": 0.765,
+         "stat": 0.499284970067606,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Trem2 consistently discriminates Pericytes from other cells rather than showing enrichment driven by a few high-expression cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7476044420941301,
+     "CES": 0.12632812680733418,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.6950797426752133,
+   "p_best": 0.20179957967859255,
+   "CES_iter1": 0.6950797426752133,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Separate niche context from gene evidence: Micro abundance near plaques was informative but gene-independent; state and distance-gradient tests address the gene-to-niche link.",
+    "Program coexpression added complementary information for Micro; specificity, AUROC, and local contrast\u2014including Micro-reference comparisons\u2014were largely uninformative here.",
+    "With only 2 units and 2 sections, prioritize unit-consistent evidence and complete chains; gene-to-cell-only alternatives do not establish plaque adjacency."
+   ],
+   "cost_usd": 0.107694,
+   "secs": 246.6
+  }
+ },
+ "CES": 2.221848749616356,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.6950797426752133
+ },
+ "margin": 1.5267690069411428
+}

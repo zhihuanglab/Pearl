@@ -1,0 +1,1006 @@
+{
+ "run_id": "benchmark_AD05",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Apoe",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD05"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Apoe",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated microglial accumulation and induction of Apoe in reactive microglia contribute to increased Apoe in the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.007481296758104738,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoe in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.2097824646634766,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Apoe is enriched in Micro relative to the overall non-microglial population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoe in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.13785944712460566,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Determine whether Micro retain elevated Apoe relative to adjacent non-microglial cells, challenging neighborhood bleed as an explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Apoe separates Micro from Astro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.38515097282500127,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro"
+         },
+         "why": "Test whether Apoe distinguishes Micro from Astro, a plausible alternative glial source, rather than merely separating glia from other cells."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.006,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Apoe in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.4801066936082072,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether plaque-adjacent microglia have higher Apoe expression than microglia in a matched plaque-distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether increased microglial fraction contributes to niche-level Apoe independently of within-microglia expression changes."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Apoe in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.12126459190284429,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether microglial Apoe declines with distance from the plaque-adjacent niche, supporting spatially localized induction."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.007481296758104738,
+     "CES": 2.12602311790052,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Apoe expression in plaque-associated reactive astrocytes is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoe in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.4797253612582564,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Apoe is elevated in Astro relative to the overall non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoe in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.21833147739300623,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge astrocyte attribution against nearby Micro cells, a plausible alternative source of Apoe signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Apoe ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.18458615662737962,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1",
+           "Clu"
+          ]
+         },
+         "why": "Determine whether Apoe tracks an astrocyte identity program within Astro cells rather than behaving solely as a state-associated gene."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Apoe separates Astro from Micro (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.6148490271749988,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro"
+         },
+         "why": "Micro is a plausible alternative cellular source of Apoe, making per-unit Astro-versus-Micro discrimination an informative check beyond average expression differences."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.009948979591836734,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Apoe in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.16516414438816418,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Astro cells have elevated Apoe expression in the hypothesized niche relative to the specified distant comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether altered Astro representation accompanies the expression difference, helping distinguish state change from abundance change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Apoe in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.65,
+         "stat": -0.01221998560980023,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Apoe expression in Astro cells declines with distance from the plaque-adjacent region, supporting spatially localized induction."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.009948979591836734,
+     "CES": 2.002221459993958,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated lipid and myelin stress induces an Apoe-linked lipid-handling state in MOL within plaque_adjacent.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.35575623208781704,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoe in MOL vs OPC (spin null, gene map rotated)",
+         "p": 0.17,
+         "stat": 0.023562690236293177,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Test whether Apoe is elevated in mature oligodendrocytes relative to their precursor lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoe in MOL vs adjacent ['Astro', 'Micro'] (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.38491237231907616,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": [
+           "Astro",
+           "Micro"
+          ],
+          "k": 10
+         },
+         "why": "Challenge neighbourhood bleed by comparing MOL Apoe expression with adjacent potential glial sources."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Apoe ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.645,
+         "stat": 0.016292258542255585,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Determine whether Apoe tracks the MOL identity program rather than behaving as an identity-independent state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.35575623208781704,
+     "CES": 0.44884748326716944,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Apoe is elevated in plaque-adjacent Pericyte cells as part of a vascular lipid-handling and amyloid-response state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5550355761424955,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoe in Pericyte vs Endo (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.03467946542380265,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Tests whether Apoe is enriched in Pericytes relative to another vascular cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoe in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.295,
+         "stat": 0.0051563723513831684,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Pericyte Apoe exceeds nearby non-Pericyte expression, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Apoe ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.15086246911536114,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Tests whether Apoe tracks the Pericyte identity program rather than assuming that a response-state gene is a lineage marker."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5550355761424955,
+     "CES": 0.2556791789904838,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Apoe upregulation in reactive OPC contributes to a lipid-handling cell state preferentially associated with the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6540455335814226,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoe in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": -0.023562690236293177,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Apoe is elevated in OPC relative to mature oligodendrocytes rather than broadly shared across the oligodendrocyte lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoe in OPC vs adjacent MOL (spin null, gene map rotated)",
+         "p": 0.72,
+         "stat": -0.011767570989911996,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL",
+          "k": 15
+         },
+         "why": "Test whether OPC enrichment persists against spatially adjacent MOL, reducing confounding by shared local exposure."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Apoe ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.39,
+         "stat": 0.013328782857255292,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Apoe tracks the OPC identity program, recognizing that a null result remains compatible with a reactive-state gene."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Apoe separates OPC from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4741822466146656,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Apoe consistently discriminates OPC from the full alternative-cell population, extending beyond the existing MOL-only comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6540455335814226,
+     "CES": 0.18439201575098327,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.12602311790052,
+   "p_best": 0.007481296758104738,
+   "CES_iter1": 2.12602311790052,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Micro and Astro chains provided both cell-association and niche tests; MOL, OPC and Pericyte chains stopped at N1, leaving their niche links untested.",
+    "Head-to-head Micro\u2013Astro comparisons added discrimination beyond all-other contrasts; regional state and distance-gradient tests were not interchangeable.",
+    "Abundance-in-region is contextual, not gene-specific evidence; with only 2 units and 2 sections, prioritize replication checks over treating multiple tools as independent confirmation."
+   ],
+   "cost_usd": 0.10560000000000001,
+   "secs": 327.0
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Apoe",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent Micro adopt an Apoe-high reactive state, contributing to increased Apoe expression in the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5598918083462133,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoe in Micro vs Astro (spin null, gene map rotated)",
+         "p": 0.375,
+         "stat": -0.0024419562564896857,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro"
+         },
+         "why": "Determine whether Apoe is elevated in Micro relative to Astro, a plausible alternative cellular source."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Apoe separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.69,
+         "stat": 0.5009756399873055,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Apoe consistently discriminates Micro from the full background of other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoe in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.805,
+         "stat": -0.008162370026288116,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Apoe than nearby non-Micro cells, helping distinguish intrinsic expression from shared local signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014332344213649853,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Apoe in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.14,
+         "stat": 0.09215407305307904,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Apoe expression is higher within plaque-adjacent Micro rather than merely reflecting more Micro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests Micro enrichment over the same comparison, distinguishing an abundance contribution from the proposed expression-state contribution."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Apoe in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.46,
+         "stat": 0.006008925277634322,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Micro Apoe expression declines with distance from the plaque-adjacent niche, supporting spatial localization rather than a uniform Micro state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5598918083462133,
+     "CES": 0.25189588652548817,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Apoe is enriched in Astro cells and is elevated within plaque_adjacent astrocytes relative to plaque_distant astrocytes.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6015679256742034,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoe in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.68,
+         "stat": 0.009372600151672072,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Apoe is elevated in Astro relative to the full non-Astro population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Apoe separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.725,
+         "stat": 0.504907395866873,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Apoe consistently discriminates Astro from other cells rather than showing enrichment driven by a small subset."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoe in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.42,
+         "stat": 0.004503742402922757,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Test whether Astro Apoe exceeds that of nearby Micro cells, challenging an alternative cellular source or neighborhood-associated signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Apoe ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.705,
+         "stat": -0.03617325320840556,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1",
+           "Clu"
+          ]
+         },
+         "why": "Test whether Apoe tracks the Astro identity program within Astro cells rather than merely reflecting a variable state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6015679256742034,
+     "CES": 0.2207153274597133,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Apoe is associated with a stress-responsive mature oligodendrocyte state that shows increased Apoe expression in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.07789106129620718,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoe in MOL vs OPC (spin null, gene map rotated)",
+         "p": 0.17,
+         "stat": 0.025078277335624066,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Test whether Apoe is enriched in mature oligodendrocytes relative to oligodendrocyte precursors."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Apoe separates MOL from all_other (spin null, gene map rotated)",
+         "p": 0.23,
+         "stat": 0.5121808761273662,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Apoe discriminates MOL from the broader cellular population rather than only a favorable comparator."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoe in MOL vs adjacent ['Astro', 'Micro'] (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.03303278347091532,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": [
+           "Astro",
+           "Micro"
+          ],
+          "k": 10
+         },
+         "why": "Challenge intrinsic MOL expression against spatially adjacent Micro and Astro as potential sources of neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Apoe ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.89,
+         "stat": -0.023474866566654113,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Assess whether Apoe tracks the MOL identity program within MOL cells, complementing the existing between-cell-type and spatial comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.11457778158605031,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Apoe in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.065,
+         "stat": 0.1485655434778138,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Apoe expression is higher within MOL in plaque_adjacent than plaque_distant regions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.695,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether regional MOL enrichment offers a compositional alternative to the proposed within-cell-type state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Apoe in MOL vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.37,
+         "stat": 0.024647411591870578,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Apoe expression within MOL declines with distance from plaque_adjacent regions, supporting a proximity-associated state."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of MOL with Apoe>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.065,
+         "stat": 0.12123272617379593,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Compare the fraction of MOL with detectable Apoe between the claimed niche and the matched distant region to assess whether the state association extends across more cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.11457778158605031,
+     "CES": 0.9408995906591398,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Apoe is associated with a lipid-handling OPC state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4380837298057917,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoe in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.815,
+         "stat": -0.025078277335624066,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Tests whether Apoe is elevated in OPCs relative to mature oligodendrocytes rather than shared across these related cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoe in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.765,
+         "stat": -0.00604144253187379,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether OPC Apoe expression exceeds that of nearby non-OPC cells, challenging neighborhood bleed as an explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Apoe separates OPC from all_other (spin null, gene map rotated)",
+         "p": 0.19,
+         "stat": 0.5075541980986554,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Provides a broad per-unit assessment of whether Apoe distinguishes OPCs from other cell types."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Apoe ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.75,
+         "stat": -0.027935755466191006,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Compare Apoe with the OPC identity program within OPC cells to assess cell-program coupling rather than repeat between-cell-type enrichment tests."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4380837298057917,
+     "CES": 0.3584428759858906,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Apoe-associated lipid handling in Pericyte cells is elevated in plaque_adjacent regions relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5186761932889565,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoe in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.835,
+         "stat": -0.004518957665504364,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Apoe is enriched in Pericyte cells relative to the overall non-Pericyte population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Apoe ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.735,
+         "stat": -0.05672359738616745,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Apoe tracks the Pericyte identity program within Pericyte cells rather than appearing as an unrelated signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoe in Pericyte vs adjacent ['Astro', 'Micro'] (spin null, gene map rotated)",
+         "p": 0.31,
+         "stat": 0.006465869227192472,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": [
+           "Astro",
+           "Micro"
+          ],
+          "k": 10
+         },
+         "why": "Compare Pericyte Apoe with nearby Astro and Micro cells to challenge attribution driven by spatially adjacent Apoe sources."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5186761932889565,
+     "CES": 0.28510368522506246,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.9408995906591398,
+   "p_best": 0.11457778158605031,
+   "CES_iter1": 0.25189588652548817,
+   "n_chains": 5,
+   "best_chain": "MOL->plaque_adjacent",
+   "best_iteration": 3,
+   "lessons": [
+    "At cell resolution, MOL local contrast against Astro/Micro was more informative here than MOL-versus-OPC specificity or program coexpression; retain targeted comparisons for future genes.",
+    "Separate cell abundance from gene-state evidence: Micro plaque enrichment was informative about cell distribution, not the gene-to-cell link or gene-specific niche association.",
+    "Evaluate both chain links: MOL was the strongest complete chain here, but with only 2 units and 2 sections, treat this ranking as exploratory rather than a general preference."
+   ],
+   "cost_usd": 0.124086,
+   "secs": 295.3
+  }
+ },
+ "CES": 2.12602311790052,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.9408995906591398
+ },
+ "margin": 1.1851235272413803
+}

@@ -1,0 +1,460 @@
+{
+ "run_id": "screen1_ADG_Abi3_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Abi3",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Abi3 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Abi3_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Abi3",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Reduced Abi3 in plaque-adjacent microglia alters cytoskeletal remodeling and plaque engagement, mediating the claimed decrease in Abi3 within plaque_adjacent.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.008,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Abi3 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.007796136692161961,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Abi3 is enriched in Micro relative to the complete set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Abi3 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.008497033892744478,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Abi3 enrichment persists against nearby non-Micro cells, addressing spatial neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Abi3 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.061189000695226335,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Abi3 tracks the Micro identity program within Micro cells rather than behaving solely as a state-associated gene."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Abi3 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.5040555200865382,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Abi3 provides consistent cell-level discrimination of Micro from the other cell types across units."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014711511660317757,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Abi3 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.455,
+         "stat": -0.00029434757308132234,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Abi3 expression is lower within plaque-adjacent microglia than within plaque-distant microglia."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the alternative that niche-level differences reflect altered microglial abundance rather than altered Abi3 expression within microglia."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Abi3>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.58,
+         "stat": 0.0008558871154290999,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent microglia have a lower fraction of Abi3-expressing cells, complementing the expression-level comparison without selecting an arbitrary high-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014711511660317757,
+     "CES": 1.832342699671912,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Abi3 is associated with macrophage-like cells within Other, and its expression in those cells is lower in plaque_adjacent than in plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.26767584458463534,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Abi3 in Other vs ['Astro', 'Endo', 'MOL', 'Neuron', 'OPC', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.475,
+         "stat": -0.000679760836030564,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": [
+           "Astro",
+           "Endo",
+           "MOL",
+           "Neuron",
+           "OPC",
+           "Pericyte"
+          ]
+         },
+         "why": "Test Abi3 enrichment against non-myeloid populations without treating the related Micro population as a lineage-negative control."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Abi3 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.135,
+         "stat": 0.013418896132627256,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Assess whether Abi3 tracks the target's identity program rather than an isolated state signal within heterogeneous Other cells."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Abi3 in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.59,
+         "stat": -0.0002764680374098304,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Abi3 is elevated within Other cells relative to nearby alternative cell types, including Micro, challenging spatial bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.26767584458463534,
+     "CES": 0.5723908183421214,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Abi3 participates in an astrocytic phagocytic/cytoskeletal program whose activity is reduced in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9127115864385891,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Abi3 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.855,
+         "stat": -0.001139840927129026,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Abi3 is enriched in Astro relative to the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Abi3 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.010550118236430062,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the neighbourhood-bleed alternative by comparing Astro with spatially adjacent Micro, a plausible source of Abi3 signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Abi3 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.895,
+         "stat": -0.02565569290459808,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 30,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Determine whether Abi3 tracks an astrocytic identity program within Astro rather than appearing only as an isolated signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9127115864385891,
+     "CES": 0.039666436273401245,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Abi3 is reduced in plaque-adjacent Endo cells relative to plaque-distant Endo cells, accompanying altered endothelial adhesion and cytoskeletal state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8137411481090854,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Abi3 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.8,
+         "stat": -0.0014799884163620297,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Abi3 is enriched in Endo relative to the full non-Endo population, including competing Micro expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Abi3 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": -0.015671187500344325,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Abi3 tracks endothelial identity within Endo rather than merely marking a variable state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Abi3 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.785,
+         "stat": -0.0012814244127243072,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Endo Abi3 expression exceeds that of nearby non-Endo cells, challenging neighborhood bleed as its explanation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8137411481090854,
+     "CES": 0.08951372266127897,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Abi3-linked cytoskeletal activity is reduced in plaque-adjacent OPC relative to plaque-distant OPC.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6253298153034301,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Abi3 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.79,
+         "stat": -0.0015880551143161127,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Abi3 is enriched in OPC relative to the full alternative-cell population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Abi3 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.395,
+         "stat": 0.006237840795374163,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Abi3 positively tracks the OPC identity program within OPC rather than merely appearing in a subset of cells."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Abi3 in OPC vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.007788771542820348,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare OPC with spatially adjacent Micro to directly challenge microglial attribution or neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6253298153034301,
+     "CES": 0.20389086395796843,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.832342699671912,
+   "p_best": 0.014711511660317757,
+   "CES_iter1": 1.832342699671912,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Screen cell-type chains with all_other specificity and local contrast, using program coexpression/AUROC as corroboration rather than expanding every chain equally.",
+    "For plaque-adjacent versus plaque-distant comparisons, distinguish gene-specific state/high-fraction tests from cell abundance; abundance alone cannot establish a gene-to-niche link.",
+    "With only 2 units and 2 sections, check unit/section consistency; strong cell-level evidence does not establish robust biological replication."
+   ],
+   "cost_usd": 0.091566,
+   "secs": 226.9
+  }
+ },
+ "CES": 1.832342699671912,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

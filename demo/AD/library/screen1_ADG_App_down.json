@@ -1,0 +1,552 @@
+{
+ "run_id": "screen1_ADG_App_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "App",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "App is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_App_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "App",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "App is downregulated in plaque-adjacent neurons relative to neurons farther from plaques, linking neuronal APP biology to the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.009910714285714285,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: App in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.37,
+         "stat": 0.008294117119952926,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test whether App is enriched in neurons relative to the full non-neuronal population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: App ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.07748006819800085,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether App tracks the neuronal identity program within neurons rather than behaving solely as a state-associated gene."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: App in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.0167449202880629,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal App enrichment persists against spatially adjacent non-neuronal cells, challenging neighborhood bleed."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.03928639210476371,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: App in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.115,
+         "stat": -0.049424594422908946,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether App expression is lower in plaque-adjacent neurons than in the biologically matched plaque-distant population."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with App>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": -0.10645451430529379,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the claimed downregulation includes a lower fraction of neurons with detectable App, using zero as the expression-detection threshold."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures neuronal representation to distinguish a within-neuron state change from an abundance-only niche difference."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.03928639210476371,
+     "CES": 1.4057578531158705,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "App is coupled to a mature oligodendrocyte program that is reduced in plaque_adjacent relative to plaque_distant, yielding lower App within plaque-adjacent MOL cells.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: App in MOL vs OPC (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.14854611225847267,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Tests whether App is enriched in mature oligodendrocytes relative to their progenitor lineage."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: App ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.1831806168059695,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Tests whether App tracks the MOL identity program within MOL cells rather than merely differing between cell populations."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: App in MOL vs adjacent ['Astro', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.17538172993520101,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": [
+           "Astro",
+           "OPC"
+          ],
+          "k": 20
+         },
+         "why": "Tests whether MOL App enrichment persists against spatially adjacent non-MOL glia rather than reflecting shared local signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.849013357079252,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: App in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": 0.1288864137207792,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the prediction that App is lower within plaque-adjacent MOL cells than within plaque-distant MOL cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.69,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether MOL abundance also changes, separating compositional effects from the proposed within-cell-type state effect."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of MOL with App>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": 0.09493392675622958,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether reduced App includes fewer App-expressing MOL cells, distinguishing expression prevalence from expression magnitude."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.849013357079252,
+     "CES": 0.07108547717632777,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent astrocytes undergo a local state transition associated with reduced App expression relative to plaque-distant astrocytes.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: App in Astro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0996589428210577,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether App is enriched in astrocytes without selectively excluding potentially higher-expressing reference cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: App in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.12285997628496868,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether astrocyte App expression exceeds that of nearby non-astrocytes, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: App ~ Astro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.2392824584006812,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether App tracks the astrocyte identity program within astrocytes rather than merely marking a restricted state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "App is associated with an OPC precursor program that is reduced in plaque_adjacent relative to plaque_distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.028594122319301033,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: App in OPC vs MOL (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.14854611225847267,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether App is enriched in OPC relative to mature oligodendrocytes rather than merely shared across the oligodendroglial lineage."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: App ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.10859191858823405,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether App tracks the OPC identity program within OPC cells rather than behaving as an unrelated state-associated gene."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: App in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.06,
+         "stat": 0.013911108694140376,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC App expression exceeds that of nearby non-OPC cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: App separates OPC from all_other (spin null, gene map rotated)",
+         "p": 0.045,
+         "stat": 0.5135873986814415,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether App consistently discriminates OPC from the full non-OPC population rather than merely covarying with an OPC program."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.08176814011676398,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: App in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.095,
+         "stat": -0.0520361363626701,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction in App expression within OPCs in plaque_adjacent versus plaque_distant niches."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.86,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether OPC abundance changes between the same niches, distinguishing compositional differences from within-OPC expression differences."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with App>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.04,
+         "stat": -0.06902739647677875,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque_adjacent contains a smaller fraction of App-expressing OPCs using a prespecified zero-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.08176814011676398,
+     "CES": 1.0874158805188083,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated microglial state changes are associated with lower App expression within Micro cells in plaque_adjacent than in plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: App in Micro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.10017609325538956,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether App is enriched in Micro against the full alternative cell population without selecting a favorable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: App in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0995698257208202,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro App expression exceeds that of nearby non-Micro cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: App ~ Micro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.2170599272109747,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether App tracks the Micro identity program within Micro cells rather than merely varying as a state-associated gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.4057578531158705,
+   "p_best": 0.03928639210476371,
+   "CES_iter1": 1.4057578531158705,
+   "n_chains": 5,
+   "best_chain": "Neuron->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Pair program coexpression with local contrast; specificity depends on the reference, so MOL\u2013OPC comparisons are not interchangeable with all-other comparisons.",
+    "Evaluate both chain links: strong cell-type evidence alone did not make the MOL\u2192plaque_adjacent chain informative; niche evidence was the bottleneck.",
+    "At cell resolution, gene-positive fractions added niche information where abundance did not; threshold 0 measures detection, and cells should not replace the 2 units as biological replicates."
+   ],
+   "cost_usd": 0.11367,
+   "secs": 293.9
+  }
+ },
+ "CES": 1.4057578531158705,
+ "best_chain": "Neuron->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

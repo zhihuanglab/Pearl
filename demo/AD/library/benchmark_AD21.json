@@ -1,0 +1,893 @@
+{
+ "run_id": "benchmark_AD21",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Ctss",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD21"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Ctss",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctss is elevated in plaque_adjacent Micro as part of a plaque-associated lysosomal and antigen-processing state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctss in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.43130758074589315,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Ctss is elevated in Micro compared with the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctss in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.41081547714458466,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Ctss expression than nearby non-Micro cells, addressing shared spatial exposure and neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctss ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.49528786836050187,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 10,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2",
+           "Ly86"
+          ]
+         },
+         "why": "Assess whether Ctss tracks the Micro identity program within Micro, distinguishing identity coupling from a purely state-restricted signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.007446808510638298,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ctss in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.26727626764149304,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Ctss is elevated within plaque-adjacent Micro relative to the same cell type in a matched distal niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether Micro enrichment accompanies or potentially explains the regional signal without implying a Ctss state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Ctss in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.35,
+         "stat": 0.022748321700645592,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Ctss expression within Micro declines with distance from the plaque-adjacent niche, supporting spatially localized state regulation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.007446808510638298,
+     "CES": 2.128029813585442,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent reactive astrocytes upregulate Ctss as part of a lysosomal inflammatory response relative to plaque-distant astrocytes.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9791666666666666,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctss in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": -0.019240204002474864,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test astrocytic Ctss enrichment against the full cellular background without excluding potentially stronger expressing cell types such as Micro."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctss in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.06482319981158663,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Astro cells with nearby non-Astro cells to challenge a neighborhood-derived rather than intrinsic Ctss signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctss ~ Astro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.05058939357602433,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Ctss tracks the Astro identity program within Astro cells, distinguishing identity-associated expression from a potentially independent inflammatory state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9791666666666666,
+     "CES": 0.009143379439869814,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "If Other contains non-microglial antigen-presenting immune cells, their Ctss expression is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9863013698630136,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctss in Other vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0757835241369814,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Ctss is enriched in Other relative to the remaining cell populations rather than broadly expressed."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctss in Other vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.3360506146997148,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the alternative that Ctss assigned to Other reflects proximity to Ctss-expressing Micro cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctss ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.96,
+         "stat": -0.04982640901484073,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 10,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Assess whether Ctss tracks the within-Other identity program, while recognizing that heterogeneous antigen-presenting subsets may instead carry a state-specific signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9863013698630136,
+     "CES": 0.005990363689187419,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated inflammatory activation increases Ctss in Endo cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8659248720616651,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctss in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.02805444686699554,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Ctss is enriched in Endo relative to the full alternative-cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctss in Endo vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.3956756577553018,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the endothelial assignment against nearby Micro, a plausible alternative source of Ctss signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctss ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.69,
+         "stat": -0.0033341935029377926,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 15,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Ctss tracks the endothelial identity program within Endo cells rather than appearing independently of that program."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8659248720616651,
+     "CES": 0.06251978588612643,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctss is elevated in an inflammatory, matrix-remodeling pericyte state preferentially associated with plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.996661101836394,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctss in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.022394461483496456,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Ctss is elevated in Pericyte relative to the full alternative-cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctss in Pericyte vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.3441326339923484,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge neighbourhood bleed by comparing pericyte Ctss with spatially adjacent Micro cells, a plausible alternative source."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctss ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.09816593880531227,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Assess whether Ctss tracks the pericyte identity program within Pericyte cells rather than appearing as an unrelated signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.996661101836394,
+     "CES": 0.0014524912599423307,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.128029813585442,
+   "p_best": 0.007446808510638298,
+   "CES_iter1": 2.128029813585442,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Use specificity, local contrast and program coexpression as complementary cell-type screens; extend supported chains rather than treating untested niche links as negative.",
+    "For cell-to-niche links, distinguish gene-dependent state_in_region from gene-independent abundance_in_region; abundance alone cannot establish a gene\u2013niche association.",
+    "Region contrasts were more informative here than distance_gradient; assess gradients separately and temper generalization with only 2 units and 2 sections."
+   ],
+   "cost_usd": 0.089684,
+   "secs": 222.4
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Ctss",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctss is upregulated in Micro cells in plaque_adjacent relative to Micro cells in plaque_distant and plaque_intermediate, reflecting a plaque-associated lysosomal activation state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.09484651311324897,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctss in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.27,
+         "stat": 0.007257493729755385,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Ctss is elevated in Micro relative to the full set of alternative cell assignments."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctss in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.014020579188222925,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Ctss than nearby non-Micro cells, challenging neighborhood bleed or shared local activation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctss separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.25,
+         "stat": 0.5039335033755198,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit Ctss discrimination of Micro without relying solely on mean enrichment driven by a few highly expressing cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctss ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.88,
+         "stat": -0.027509643490735414,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2",
+           "Ly86"
+          ]
+         },
+         "why": "Assess whether Ctss tracks the Micro identity program within Micro cells, distinguishing identity-linked expression from a more restricted state-associated signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014749362786745964,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ctss in Micro, plaque_adjacent vs ['plaque_distant', 'plaque_intermediate'] (spin null, gene map rotated)",
+         "p": 0.62,
+         "stat": -0.006284589037127003,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": [
+           "plaque_distant",
+           "plaque_intermediate"
+          ]
+         },
+         "why": "Directly tests whether Ctss is elevated within Micro cells near plaques rather than reflecting a change in cell-type composition."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs ['plaque_distant', 'plaque_intermediate'] (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.16111330132281926,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": [
+           "plaque_distant",
+           "plaque_intermediate"
+          ]
+         },
+         "why": "Using the same regional comparison distinguishes Micro enrichment from the gene-specific state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Ctss in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.56,
+         "stat": 0.003054628355566743,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Ctss expression within Micro cells declines with distance from the plaque-adjacent niche, as predicted by localized activation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.09484651311324897,
+     "CES": 1.0229786306531337,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctss is elevated in reactive Astro cells in plaque_adjacent regions relative to plaque_distant and plaque_intermediate regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9209379893517068,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctss in Astro vs Micro (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": -0.023288413477764322,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro"
+         },
+         "why": "Micro is a biologically plausible alternative source of Ctss, making this a stringent test of Astro assignment."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctss in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": -0.01867504816388309,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Comparison with spatially adjacent Micro cells challenges neighbourhood-associated signal or bleed as an explanation for Astro Ctss."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctss ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": -0.02423344127008425,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Within-Astro coexpression tests whether Ctss follows the Astro identity program rather than merely marking a reactive state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9209379893517068,
+     "CES": 0.03576961170221479,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctss-expressing non-microglial immune cells within Other contribute to increased Ctss in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2749545379401554,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctss in Other vs ['Astro', 'Endo', 'MOL', 'Neuron', 'OPC', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.27,
+         "stat": 0.005863844115502018,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": [
+           "Astro",
+           "Endo",
+           "MOL",
+           "Neuron",
+           "OPC",
+           "Pericyte"
+          ]
+         },
+         "why": "Tests Ctss enrichment in Other relative to non-microglial alternatives without requiring it to outperform the known microglial source."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctss in Other vs adjacent ['Astro', 'Endo', 'MOL', 'Neuron', 'OPC', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.7,
+         "stat": -0.0017702570442878712,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": [
+           "Astro",
+           "Endo",
+           "MOL",
+           "Neuron",
+           "OPC",
+           "Pericyte"
+          ],
+          "k": 10
+         },
+         "why": "Tests whether enrichment persists against nearby non-microglial cells sharing the local environment, rather than reflecting broadly elevated neighborhood signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctss ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.14,
+         "stat": 0.027955883076286474,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Tests whether Ctss tracks an Other identity program rather than only a spatially induced state, while recognizing that subset-restricted expression may weaken this association."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctss separates Other from Micro (spin null, gene map rotated)",
+         "p": 0.44,
+         "stat": 0.49820071262364146,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro"
+         },
+         "why": "Test whether Ctss preferentially identifies Other rather than Micro, directly challenging the competing microglial assignment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2749545379401554,
+     "CES": 0.560739108183938,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent Endo adopt an inflammatory antigen-processing state with increased Ctss expression relative to Endo in more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3227879303017424,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctss in Endo vs Pericyte (spin null, gene map rotated)",
+         "p": 0.16,
+         "stat": 0.01198380256163542,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Tests whether Ctss is elevated in Endo relative to a closely associated vascular cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctss in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.505,
+         "stat": -3.682405600870025e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether endothelial Ctss exceeds its immediate cellular surroundings rather than merely reflecting a locally Ctss-rich neighborhood."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctss ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": -0.04291834747886686,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assesses whether Ctss tracks endothelial identity within Endo, while recognizing that an induced state gene need not behave as an identity marker."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3227879303017424,
+     "CES": 0.49108271280173654,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctss is elevated in plaque-adjacent Pericyte cells, consistent with a local inflammatory proteolytic state associated with vascular remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7771388843448387,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctss in Pericyte vs Endo (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": -0.01198380256163542,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Determine whether Ctss is elevated in Pericyte cells relative to the alternative vascular cell type Endo."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctss in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.69,
+         "stat": -0.0033062649846968806,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Pericyte Ctss expression exceeds nearby non-Pericyte expression rather than merely reflecting a locally inflammatory neighbourhood."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctss ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.81,
+         "stat": -0.0390366299829514,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Assess whether Ctss tracks the Pericyte identity program within Pericyte cells, providing complementary evidence against misassignment or neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7771388843448387,
+     "CES": 0.10950136045958252,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.0229786306531337,
+   "p_best": 0.09484651311324897,
+   "CES_iter1": 1.0229786306531337,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "For cell-resolution data with 2 units and 2 sections, local_contrast against all_other was more informative for the Micro chain than broad specificity, marker AUROC or program coexpression.",
+    "Abundance_in_region informed the Micro-to-plaque_adjacent context but was gene-independent; state_in_region and distance_gradient added little here.",
+    "Alternative cell-type chains and selected pairwise specificity comparisons added little here; prioritize chains with support at both gene-to-cell and cell-to-niche steps."
+   ],
+   "cost_usd": 0.105738,
+   "secs": 211.8
+  }
+ },
+ "CES": 2.128029813585442,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 1.0229786306531337
+ },
+ "margin": 1.1050511829323082
+}

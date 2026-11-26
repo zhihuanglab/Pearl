@@ -1,0 +1,505 @@
+{
+ "run_id": "screen1_ADG_Chrna9_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Chrna9",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Chrna9 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Chrna9_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Chrna9",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated changes in Micro cholinergic signaling are accompanied by reduced Chrna9 expression in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9781750938204742,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Chrna9 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.965,
+         "stat": -0.003331839623565305,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Chrna9 expression is higher in Micro than in the other cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Chrna9 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": 0.49566945950328817,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Chrna9 consistently discriminates Micro from other cells within each unit rather than reflecting a few high-expression cells."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Chrna9 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": -0.002226533105678234,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to test whether the signal exceeds the local background expected from neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014720183891786755,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Chrna9 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.555,
+         "stat": -0.0004779254490535527,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Chrna9 within Micro cells near plaques relative to distant niches."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Distinguishes a change in Micro representation from a gene-specific change within Micro cells."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Chrna9>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.5,
+         "stat": -0.0004510756419153373,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent Micro cells have a lower fraction with detectable Chrna9, complementing the expression-level comparison."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9781750938204742,
+     "CES": 0.009583399329128056,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Chrna9 is associated with Neuron cells and is downregulated within those cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.00854867256637168,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Chrna9 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.005658087461867979,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test whether Chrna9 expression is higher in Neuron cells than in the pooled non-neuronal population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Chrna9 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.004460507925303788,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Chrna9 enrichment persists against nearby non-neuronal cells, helping distinguish cell-intrinsic expression from neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Chrna9 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.805,
+         "stat": -0.021470874896487704,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Chrna9 tracks the neuronal identity program within Neuron cells rather than merely marking a variable cellular state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Chrna9 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5077255259534854,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Chrna9 consistently discriminates Neuron from non-neuronal cells across units despite the absent identity-program association."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.08328003070231547,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Chrna9 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.155,
+         "stat": -0.007789182409304673,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Chrna9 expression is lower within Neuron cells adjacent to plaques than in the specified distant reference."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the gene-independent abundance alternative, which alone would not establish within-Neuron Chrna9 downregulation."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Chrna9>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": -0.021936211524184797,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer Neuron cells have detectable Chrna9 expression near plaques, complementing the expression-level comparison without an arbitrary high-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.08328003070231547,
+     "CES": 1.079459123388926,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Chrna9 is associated with Astro cells and is downregulated within Astro cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9324951774318525,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Chrna9 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.004916588078677016,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Chrna9 expression is higher in Astro than in the remaining cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Chrna9 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.002230829072546973,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro enrichment persists against nearby non-Astro cells, addressing spatially shared signal or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Chrna9 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.49360658722162787,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Astro by Chrna9 rather than relying solely on average expression differences."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Chrna9 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.83,
+         "stat": -0.037722542363527164,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Chrna9 covaries with the Astro identity program within Astro cells, distinguishing identity-linked expression from unrelated state expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9324951774318525,
+     "CES": 0.030353405546246215,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Chrna9 is associated with OPCs and is downregulated within OPCs in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4261435271730886,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Chrna9 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.865,
+         "stat": -0.0019233135956994735,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Chrna9 is elevated in OPCs relative to the remaining cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Chrna9 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.87,
+         "stat": -0.0015482823283966519,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare OPCs with nearby non-OPCs to assess whether expression is intrinsic rather than attributable to the local neighborhood."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Chrna9 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.165,
+         "stat": 0.5027896557175411,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess whether Chrna9 distinguishes OPCs from mature oligodendrocytes rather than marking the lineage generally."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Chrna9 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": -0.06742802859818806,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Chrna9 covaries with the OPC identity program within OPCs despite the lack of between-cell-type enrichment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4261435271730886,
+     "CES": 0.37044410380558856,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Chrna9 marks a mature oligodendrocyte cholinergic-response state that is reduced in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.805156922649632,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Chrna9 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.004761293099127759,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Chrna9 is enriched in MOL compared with the remaining cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Chrna9 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.715,
+         "stat": -0.0007235941385799828,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL expression exceeds that of nearby non-MOL cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Chrna9 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.795,
+         "stat": 0.4972103442824589,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Assess whether Chrna9 distinguishes mature oligodendrocytes from their precursor population rather than marking the lineage indiscriminately."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.805156922649632,
+     "CES": 0.09411946870143281,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.079459123388926,
+   "p_best": 0.08328003070231547,
+   "CES_iter1": 0.009583399329128056,
+   "n_chains": 5,
+   "best_chain": "Neuron->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "For this 2-unit/2-section dataset, Neuron-versus-all_other specificity, AUROC and local contrast were informative screens; program coexpression added little.",
+    "Keep regional abundance separate from gene-dependent niche tests: cell enrichment near plaques does not establish a gene-specific regional association.",
+    "Prioritize testing both chain links: Astro, OPC and MOL had only gene-to-cell results, so their plaque-adjacent links remained untested."
+   ],
+   "cost_usd": 0.122514,
+   "secs": 288.9
+  }
+ },
+ "CES": 1.079459123388926,
+ "best_chain": "Neuron->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

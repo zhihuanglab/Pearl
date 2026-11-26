@@ -1,0 +1,878 @@
+{
+ "run_id": "benchmark_AD07",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Itgax",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD07"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Itgax",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Itgax is upregulated in plaque-associated Micro, linking an activated microglial state to the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgax in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.019081957341926283,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Itgax is elevated in Micro relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgax in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.017935157541009463,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Itgax expression than adjacent non-Micro cells sharing the local environment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Itgax ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.10593951108608422,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Itgax tracks the Micro identity program within Micro, helping distinguish identity-linked expression from a restricted activation state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01422801302931596,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Itgax in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.033674579603133456,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Itgax is elevated within plaque-adjacent Micro relative to the matched distal population."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether Micro enrichment accompanies the expression change or instead offers an abundance-only explanation."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Itgax in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.39,
+         "stat": 0.011474984679310709,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Itgax expression within Micro declines with increasing distance from the plaque-adjacent niche."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Itgax>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": 0.030707841776544068,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "A higher fraction of Itgax-expressing Micro would support a niche-associated state change beyond increased Micro abundance alone."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.01422801302931596,
+     "CES": 1.8468557457805057,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Itgax-expressing non-microglial myeloid cells within Other contribute to increased Itgax in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.46004212613059103,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgax in Other vs all_other (spin null, gene map rotated)",
+         "p": 0.79,
+         "stat": -0.002164795956840623,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Itgax is enriched in Other relative to the remaining cell population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Itgax ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.235,
+         "stat": 0.007191472507256003,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Determine whether Itgax tracks the Other identity program rather than appearing as an isolated state-associated signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgax in Other vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.013272982394900186,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the neighbourhood-bleed explanation by comparing Itgax in Other with spatially adjacent Micro cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.46004212613059103,
+     "CES": 0.3372023980827969,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Itgax marks a phagocytic reactive Astro state that is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9556324875871179,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgax in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.925,
+         "stat": -0.00454626746503391,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Itgax is enriched in Astro rather than broadly attributable to other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgax in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.02080761709446764,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare Astro with spatially adjacent Micro to challenge the alternative of local Micro-associated signal bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Itgax ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.945,
+         "stat": -0.04318732722321019,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Itgax expression within Astro coheres with the Astro identity program, providing evidence complementary to between-cell comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9556324875871179,
+     "CES": 0.01970909443912727,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated inflammatory MOL state expresses increased Itgax and is enriched in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7999081589064502,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgax in MOL vs adjacent ['Astro', 'Micro'] (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.009644101170230967,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": [
+           "Astro",
+           "Micro"
+          ],
+          "k": 10
+         },
+         "why": "Compare MOL with nearby Astro and Micro cells to challenge the alternative that apparent MOL Itgax expression reflects neighbourhood bleed."
+        },
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgax in MOL vs OPC (spin null, gene map rotated)",
+         "p": 0.585,
+         "stat": -0.0013194786644932918,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Test whether elevated Itgax distinguishes mature oligodendrocytes from the related progenitor population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Itgax ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": -0.04211119886408638,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Assess whether Itgax tracks the MOL identity program within annotated MOL cells, providing an independent check on its cellular attribution."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7999081589064502,
+     "CES": 0.09695987347031158,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A reactive OPC subset expresses Itgax at higher levels in plaque_adjacent than in plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8824120813522401,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgax in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.93,
+         "stat": -0.003523960746431243,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Itgax is preferentially expressed in OPC rather than broadly attributable to other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgax in OPC vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.01951786503605924,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare OPC with spatially adjacent Micro to challenge the alternative of a nearby microglial source."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Itgax ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.755,
+         "stat": -0.026662046946991723,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Itgax tracks the OPC identity program within OPC, while distinguishing identity-linked expression from a potentially restricted reactive state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8824120813522401,
+     "CES": 0.05432855447913792,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8468557457805057,
+   "p_best": 0.01422801302931596,
+   "CES_iter1": 1.8468557457805057,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, specificity, local contrast and program coexpression were informative for selecting the Micro chain; alternative cell-type chains added little here.",
+    "Within Micro, plaque-adjacent versus plaque-distant state and gene-high-fraction comparisons were more informative than the distance-gradient test.",
+    "Abundance-in-region measures cell distribution, not gene-specific localization; with only 2 units and 2 sections, check unit-level consistency before generalizing."
+   ],
+   "cost_usd": 0.09865000000000002,
+   "secs": 264.4
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Itgax",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Itgax marks a plaque-associated Micro state with elevated expression in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.041407096528042725,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgax in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.085,
+         "stat": 0.0057129471427998894,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Itgax expression is elevated in Micro relative to the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgax in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.005606076067297582,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Itgax expression than nearby non-Micro cells sharing the local environment."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Itgax separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.06,
+         "stat": 0.503659092831092,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit distributional discrimination of Micro by Itgax rather than relying solely on expression averages."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Itgax ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.665,
+         "stat": -0.011845165269039726,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Itgax tracks the Micro identity program within Micro cells, complementing the existing between-cell-type comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014811062105137681,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Itgax in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.875,
+         "stat": -0.02092094167433303,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Itgax expression is elevated within Micro near plaques rather than merely reflecting more Micro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether Micro compositional enrichment accompanies or provides an alternative to the proposed expression-state difference."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Itgax in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.71,
+         "stat": -0.025840490666604626,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Micro Itgax expression declines with distance from the plaque-adjacent niche without selecting an arbitrary distance cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.041407096528042725,
+     "CES": 1.3829252212256535,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Itgax marks non-microglial myeloid cells within Other that preferentially localize to plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7793946463168717,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgax in Other vs Micro (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.008883504785527591,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro"
+         },
+         "why": "Tests whether Itgax is elevated in Other relative to the principal competing myeloid cell label."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgax in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.635,
+         "stat": -0.00027972815634960614,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Other cells retain higher Itgax expression than their spatial neighbors, addressing neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Itgax ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.83,
+         "stat": -0.03423557444724984,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 10,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Tests whether Itgax tracks the Other identity program rather than an isolated activation state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7793946463168717,
+     "CES": 0.1082425817137493,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Itgax marks an inflammatory Astro subset preferentially associated with plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.11762010600102582,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgax in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.045,
+         "stat": 0.008699458348457204,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Itgax is preferentially expressed in Astro rather than broadly attributable to other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgax in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.52,
+         "stat": -0.00010646346659707695,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the neighbourhood-bleed explanation by comparing Astro Itgax with spatially adjacent Micro."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Itgax ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.735,
+         "stat": -0.021460982380787228,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Itgax tracks the Astro identity program within Astro, providing complementary evidence about intrinsic expression versus questionable cell assignment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.11762010600102582,
+     "CES": 0.9295184335410221,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "An inflammatory endothelial subset expresses Itgax and is preferentially associated with the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.18900546640804092,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgax in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.325,
+         "stat": 0.0013752289612226458,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Itgax is enriched in Endo relative to the full alternative-cell background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgax in Endo vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": -0.0068251334013050575,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge endothelial attribution against nearby Micro, a plausible competing source of Itgax signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Itgax ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.085,
+         "stat": 0.03930949037160857,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 10,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Itgax tracks the endothelial identity program within Endo rather than appearing independently of endothelial identity."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.18900546640804092,
+     "CES": 0.7235256349986243,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-responsive OPC subset expresses Itgax as part of an inflammatory or phagocytic state enriched in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8032851771225015,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Itgax in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.82,
+         "stat": -0.00264331581387482,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Itgax is enriched in OPC overall rather than broadly attributable to other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Itgax in OPC vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.011367942642627174,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Directly challenge the competing explanation that nearby Micro account for the OPC-assigned Itgax signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Itgax ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.66,
+         "stat": -0.011487033569634575,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Itgax expression within OPC tracks the OPC identity program, providing evidence complementary to between-cell-type contrasts."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8032851771225015,
+     "CES": 0.0951302469209451,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.3829252212256535,
+   "p_best": 0.041407096528042725,
+   "CES_iter1": 1.3829252212256535,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, local contrast against all_other helped distinguish cell-type chains; comparisons against Micro and program coexpression added little here.",
+    "Micro \u2192 plaque_adjacent was the most informative complete chain; other chains lacked a tested cell-to-niche link and cannot establish niche association.",
+    "Plaque-adjacent abundance supplied gene-independent niche context, not gene localization; state and distance tests added little here, with only 2 units and 2 sections limiting replication."
+   ],
+   "cost_usd": 0.096252,
+   "secs": 251.5
+  }
+ },
+ "CES": 1.8468557457805057,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 1.3829252212256535
+ },
+ "margin": 0.4639305245548522
+}

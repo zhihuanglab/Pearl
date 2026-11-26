@@ -1,0 +1,908 @@
+{
+ "run_id": "benchmark_AD18",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Vim",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD18"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Vim",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Vim is elevated in plaque-adjacent astrocytes as part of a reactive cytoskeletal program.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Vim in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.14863853119826642,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Compare astrocytes against all alternative cell types without selecting only low-Vim references."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Vim in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.09076132576148224,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether astrocytic Vim exceeds nearby non-astrocyte expression, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Vim ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.10504823364108369,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Vim tracks the astrocyte identity program within astrocytes or behaves more like a variable reactive-state gene."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.006666666666666667,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Vim in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.21301141022594064,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Vim is elevated within plaque-adjacent astrocytes relative to plaque-distant astrocytes."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Using the same regional comparator distinguishes astrocyte population enrichment from a within-astrocyte Vim state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Vim in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.07865479049040863,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether astrocytic Vim declines with distance from the target niche, supporting spatial localization beyond a categorical regional contrast."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.006666666666666667,
+     "CES": 2.1760912590556813,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Vim is upregulated in plaque-adjacent Micro as part of a reactive cytoskeletal remodeling state relative to plaque-distant Micro.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2977588046958378,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Vim in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.93,
+         "stat": -0.014092682869080289,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Vim is elevated in Micro relative to the full set of alternative cellular sources without selecting a favorable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Vim in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.06736569875867508,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to challenge a shared local signal or neighbourhood bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Vim ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.125,
+         "stat": 0.03624964696109062,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Determine whether Vim tracks the Micro identity program within Micro or behaves as a more independent state gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2977588046958378,
+     "CES": 0.5261353876141807,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Vim is associated with a reactive OPC state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5817998621201675,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Vim in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.795,
+         "stat": -0.013011620746109662,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Vim is elevated in OPCs relative to mature oligodendrocytes rather than broadly shared across the oligodendrocyte lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Vim in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.025178123360592403,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Vim expression exceeds that of nearby non-OPC cells, challenging a neighbourhood-driven assignment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Vim ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.345,
+         "stat": 0.005301017636091771,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 10,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Vim tracks the OPC identity program within OPCs or behaves as a state-associated gene decoupled from identity."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5817998621201675,
+     "CES": 0.2352263860117123,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Vim is elevated in plaque-adjacent endothelial cells relative to plaque-distant endothelial cells, consistent with localized vascular cytoskeletal remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Vim in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.16840791452186954,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Vim is elevated in Endo relative to the full set of alternative cell assignments."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Vim in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.1559681925785753,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Endo with nearby non-Endo cells to challenge shared local expression or neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Vim ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.2901675547959762,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Vim tracks the endothelial identity program within Endo rather than only a broadly shared remodeling state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.009948186528497409,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Vim in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.23766064583542965,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Vim is elevated within endothelial cells near plaques relative to the explicitly claimed distant comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.01,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether endothelial enrichment accompanies or substitutes for a within-cell Vim state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Vim in Endo vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.64,
+         "stat": -0.009648092718098852,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether endothelial Vim declines with distance from the plaque-adjacent niche, as expected for a localized response."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.009948186528497409,
+     "CES": 2.002256080304224,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Vim is elevated in plaque-adjacent pericytes relative to plaque-distant pericytes, reflecting a local vascular remodeling state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.0112079701120797,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Vim in Pericyte vs Endo (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.1428053990549506,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Tests whether Vim is elevated in pericytes relative to the competing endothelial vascular assignment."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Vim in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.016026016097704533,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether pericyte Vim exceeds nearby non-pericyte expression rather than reflecting neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Vim ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.10779946734907514,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 10,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Assesses whether Vim tracks the intrinsic pericyte identity program rather than an identity-independent remodeling state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.0112079701120797,
+     "CES": 1.950473035839356,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.1760912590556813,
+   "p_best": 0.006666666666666667,
+   "CES_iter1": 2.1760912590556813,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, pair local contrast and program coexpression with specificity; Pericyte-versus-Endo tests a distinction that all-other comparisons do not.",
+    "Keep regional state, abundance, and distance-gradient tests separate: they probe different patterns, and abundance is not gene-specific evidence.",
+    "Chains without cell-to-niche tests cannot establish niche linkage; with only 2 units and 2 sections, many cells do not replace biological replication."
+   ],
+   "cost_usd": 0.10122,
+   "secs": 231.2
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Vim",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Vim is upregulated in reactive Astro in plaque_adjacent regions relative to Astro in plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.12999223406774438,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Vim in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.62,
+         "stat": 0.0033147812551029554,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Vim is enriched in Astro rather than broadly expressed across non-Astro cells."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Vim in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.705,
+         "stat": -0.004166842504697287,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro retain higher Vim expression than neighbouring non-Astro cells sharing their spatial environment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Vim ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.04,
+         "stat": 0.0349877313717892,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 10,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Determine whether Vim tracks the Astro identity program within Astro or instead behaves as an identity-independent state gene."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Vim separates Astro from Micro (spin null, gene map rotated)",
+         "p": 0.365,
+         "stat": 0.5037326108765853,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro"
+         },
+         "why": "Assess per-unit discrimination of Astro from Micro, directly testing a competing plaque-associated cellular source of Vim."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01453416149068323,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Vim in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.195,
+         "stat": 0.033887343660049155,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Vim expression within Astro is higher in the claimed niche than in the specified reference region."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Astro enrichment accompanies or provides an abundance-only alternative to the proposed gene-state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Vim in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.78,
+         "stat": -0.03046711997021162,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Vim expression within Astro declines away from plaque-adjacent regions, as expected for a spatially localized reactive state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.12999223406774438,
+     "CES": 0.8860825923259985,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Vim participates in an activated microglial remodeling program that is elevated in plaque_adjacent microglia relative to plaque_distant microglia.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.33603112840466925,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Vim in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.68,
+         "stat": -0.0011779922966742296,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Vim is elevated in Micro relative to the full non-Micro population without selecting an artificially weak reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Vim in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.635,
+         "stat": -0.0017157112839116721,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Vim expression than nearby non-Micro cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Vim ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.17,
+         "stat": 0.04177420299455919,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Determine whether Vim tracks the microglial identity program within Micro or behaves more like a variable state gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.33603112840466925,
+     "CES": 0.4736204896691013,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Vim is associated with endothelial cytoskeletal remodeling that is elevated in Endo cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3048233940004316,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Vim in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.53,
+         "stat": 0.0010358438184662477,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Vim is elevated in Endo relative to the overall non-Endo population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Vim in Endo vs adjacent Pericyte (spin null, gene map rotated)",
+         "p": 0.325,
+         "stat": 0.005488518644371941,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte",
+          "k": 10
+         },
+         "why": "Test whether endothelial Vim exceeds expression in neighbouring vascular support cells, challenging neighbourhood bleed and shared vascular expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Vim ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.205,
+         "stat": 0.04633754404606823,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Vim tracks the endothelial identity program within Endo rather than merely marking a shared cytoskeletal state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3048233940004316,
+     "CES": 0.5159517056545453,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Vim marks a remodeling OPC state that is upregulated in plaque_adjacent relative to plaque_distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.601468788249694,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Vim in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.9,
+         "stat": -0.02710401897618342,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Vim is elevated in OPCs relative to mature oligodendroglial cells rather than shared uniformly across the lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Vim in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.91,
+         "stat": -0.007278428822279459,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Vim expression exceeds that of nearby non-OPC cells, challenging neighborhood bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Vim ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.36,
+         "stat": 0.011984936303918316,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 10,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Vim tracks the OPC identity program within OPCs, distinguishing identity-linked expression from a potentially restricted remodeling state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.601468788249694,
+     "CES": 0.22078690438835338,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Vim is associated with a remodeling Pericyte state that is increased in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.28753331817148053,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Vim in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.865,
+         "stat": -0.006086836688224087,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Test whether Vim is elevated in Pericytes rather than broadly expressed across other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Vim in Pericyte vs adjacent Endo (spin null, gene map rotated)",
+         "p": 0.42,
+         "stat": 0.0014095767245438518,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo",
+          "k": 10
+         },
+         "why": "Compare Pericytes with nearby endothelial cells to challenge vascular-neighborhood bleed as the source of Vim signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Vim ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.145,
+         "stat": 0.006078650413973515,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 10,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Assess whether Vim tracks the Pericyte identity program within Pericytes, distinguishing identity-linked expression from a potentially independent state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.28753331817148053,
+     "CES": 0.5413118238104107,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.8860825923259985,
+   "p_best": 0.12999223406774438,
+   "CES_iter1": 0.8860825923259985,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "For this 2-unit, 2-section cell dataset, program coexpression was more informative than specificity or local contrast; Astro was the strongest chain to prioritize.",
+    "Astro abundance near plaques informed cell-to-niche context, but this gene-independent tool cannot establish a gene-specific spatial association.",
+    "State-in-region and distance-gradient tests added little here; Micro, Endo, OPC, and Pericyte chains also showed limited support for further expansion."
+   ],
+   "cost_usd": 0.09845399999999999,
+   "secs": 190.6
+  }
+ },
+ "CES": 2.1760912590556813,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.8860825923259985
+ },
+ "margin": 1.2900086667296828
+}

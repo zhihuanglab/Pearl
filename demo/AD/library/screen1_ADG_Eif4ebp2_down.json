@@ -1,0 +1,507 @@
+{
+ "run_id": "screen1_ADG_Eif4ebp2_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Eif4ebp2",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Eif4ebp2 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Eif4ebp2_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Eif4ebp2",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Eif4ebp2 expression is lower in Neuron cells in plaque_adjacent than in plaque_distant, reflecting a plaque-associated change in neuronal translational regulation.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.17340507828668483,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Eif4ebp2 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.295,
+         "stat": 0.001659718566965545,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test whether Eif4ebp2 expression is higher in Neuron cells than across the remaining cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Eif4ebp2 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.065,
+         "stat": 0.5040533265110332,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Eif4ebp2 consistently discriminates Neuron cells from other cells rather than showing enrichment driven by a few high-expressing cells."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Eif4ebp2 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.36,
+         "stat": 0.0009558651250893497,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Neuron cells with nearby non-neuronal cells to test neuronal enrichment against shared local environment or neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Eif4ebp2 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.66,
+         "stat": -0.014118285605927318,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Eif4ebp2 covaries with the neuronal identity program within Neuron cells rather than merely reflecting a broadly expressed or state-associated signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.17770034843205573,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Eif4ebp2 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.17,
+         "stat": -0.015000371273849518,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test the predicted reduction of Eif4ebp2 expression within neurons adjacent to plaques."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether neuronal representation changes between niches, a gene-independent alternative to a within-neuron state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Eif4ebp2>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.1,
+         "stat": -0.021600708126320596,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether the fraction of neurons with detectable Eif4ebp2 is lower adjacent to plaques, distinguishing expression prevalence from average expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.17770034843205573,
+     "CES": 0.750311720636056,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Eif4ebp2 is associated with MOL identity and is downregulated within MOL in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8578572510986514,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Eif4ebp2 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.925,
+         "stat": 0.49431768419742245,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Assess whether higher Eif4ebp2 expression discriminates mature oligodendrocytes from their closely related precursor population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Eif4ebp2 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.68,
+         "stat": -0.007414523459631207,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Eif4ebp2 positively tracks the MOL identity program within MOL rather than merely marking a variable state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Eif4ebp2 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.007944537677929856,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Eif4ebp2 is elevated in MOL relative to nearby non-MOL cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "specificity",
+         "test": "specificity: Eif4ebp2 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.9,
+         "stat": -0.007803145422008599,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Test whether Eif4ebp2 is globally elevated in MOL relative to the remaining cell population, complementing the existing local and OPC-specific comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8578572510986514,
+     "CES": 0.06658497347752873,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Eif4ebp2 is associated with OPCs and is reduced within plaque-adjacent OPCs relative to plaque-distant OPCs.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7450208300749314,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Eif4ebp2 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.62,
+         "stat": -0.00043637765398381323,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Eif4ebp2 is enriched in OPCs relative to the full non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Eif4ebp2 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.715,
+         "stat": -0.001535868288473922,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether OPC enrichment persists against nearby non-OPC cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Eif4ebp2 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.07535698168501101,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Eif4ebp2 tracks the OPC identity program within OPCs rather than reflecting only a variable cell state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7450208300749314,
+     "CES": 0.1278315846206535,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Eif4ebp2 is reduced within plaque-adjacent astrocytes, potentially relieving eIF4E-dependent translational repression during reactive remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.30567685589519655,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Eif4ebp2 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.4,
+         "stat": 0.0015478668401093555,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Eif4ebp2 is enriched in Astro cells relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Eif4ebp2 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.625,
+         "stat": -0.0009940020871607512,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds that of nearby non-Astro cells, addressing neighbourhood bleed and shared spatial context."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Eif4ebp2 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.175,
+         "stat": 0.015561158691036489,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Eif4ebp2 tracks the Astro identity program within Astro cells rather than merely reflecting a broadly shared expression state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.30567685589519655,
+     "CES": 0.5147374423256311,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Eif4ebp2 is associated with a microglial translational state that is reduced within Micro cells in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.13448135593220337,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Eif4ebp2 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.29,
+         "stat": 0.002209737000724986,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Eif4ebp2 expression is elevated in Micro relative to the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Eif4ebp2 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.12,
+         "stat": 0.0028369730021030487,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher expression than nearby non-Micro cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Eif4ebp2 separates Micro from ['Astro', 'MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.095,
+         "stat": 0.5036217574894652,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": [
+           "Astro",
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess whether Eif4ebp2 distinguishes Micro from other glial populations rather than merely separating glia from neurons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01483464857063899,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Eif4ebp2 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.915,
+         "stat": 0.015617447904965016,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether Eif4ebp2 expression within Micro cells is lower adjacent to plaques than in the matched distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether microglial representation differs between the same niches, separating composition changes from gene-state evidence."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Eif4ebp2>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.88,
+         "stat": 0.015556326625028916,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether the fraction of Micro cells with detectable Eif4ebp2 expression is reduced adjacent to plaques, complementing the expression-level comparison."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.13448135593220337,
+     "CES": 0.8713379206951095,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.8713379206951095,
+   "p_best": 0.13448135593220337,
+   "CES_iter1": 0.750311720636056,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 5,
+   "lessons": [
+    "For this 2-unit, 2-section shape, separate niche abundance from gene-linked effects: Micro abundance was informative, but its gene-linked niche tests were weak.",
+    "Targeted marker-AUROC comparisons were more informative here than broad all-other specificity or program coexpression; retain explicit reference choices for future genes.",
+    "Neuron and Micro had both chain stages tested; MOL, OPC and Astro had only gene-to-cell tests, so their plaque-adjacent links remain unassessed."
+   ],
+   "cost_usd": 0.11880199999999999,
+   "secs": 248.6
+  }
+ },
+ "CES": 0.8713379206951095,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

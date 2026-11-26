@@ -1,0 +1,894 @@
+{
+ "run_id": "benchmark_AD01",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Cst7",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD01"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Cst7",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cst7 is upregulated in plaque-adjacent Micro as part of a plaque-associated phagocytic and lysosomal activation program.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cst7 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.3247794627818526,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Cst7 expression is enriched in Micro relative to the other measured cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cst7 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.3035594289842271,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to test whether enrichment persists after controlling for the local spatial environment."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cst7 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.6223202063506889,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cst7 consistently discriminates Micro from other cells within units rather than reflecting only extreme expression in a few cells."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.006,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cst7 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.6391431596545678,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cst7 is elevated within plaque-adjacent Micro rather than merely reflecting more Micro."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Micro accumulation accompanies or provides an alternative to the proposed cell-state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cst7 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.19610609980005828,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Cst7 expression in Micro declines away from the plaque-adjacent niche, supporting spatially localized activation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.006,
+     "CES": 2.221848749616356,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cst7 is elevated in a disease-associated MOL state preferentially localized to plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8951612903225806,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cst7 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.04331089008734625,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Cst7 enrichment supports MOL attribution relative to the full non-MOL population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cst7 in MOL vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.3586130641813516,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the alternative that apparent MOL expression reflects nearby Cst7-expressing Micro rather than intrinsic MOL signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cst7 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.74,
+         "stat": -0.013232480608486577,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Determine whether Cst7 tracks the MOL identity program within MOL cells, distinguishing identity-linked expression from a restricted state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8951612903225806,
+     "CES": 0.0480987063755776,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cst7-expressing non-microglial immune cells within Other are enriched or activated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3717146433041302,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cst7 in Other vs ['Astro', 'Endo', 'MOL', 'Neuron', 'OPC', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.66,
+         "stat": -0.00461029285205589,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": [
+           "Astro",
+           "Endo",
+           "MOL",
+           "Neuron",
+           "OPC",
+           "Pericyte"
+          ]
+         },
+         "why": "Test whether Cst7 is elevated in Other relative to the labeled non-Micro populations."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cst7 in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.019751332766817647,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Challenge spatial bleed by comparing Other cells with nearby reference cells, including nearby Micro."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cst7 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.18,
+         "stat": 0.009950682916837766,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Assess whether Cst7 tracks a coherent Other identity program rather than only a restricted state or incidental signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3717146433041302,
+     "CES": 0.4297903299967791,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated reactive astrocyte state expresses elevated Cst7 and contributes to its enrichment in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.07547169811320754,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cst7 in Astro vs ['MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.019951608264077905,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Tests whether Cst7 is elevated in Astro relative to other macroglial populations."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cst7 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4871135363544144,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Measures broad astrocyte discrimination per unit and exposes expression dominated by other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cst7 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.3011121107223382,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Directly challenges whether astrocyte-assigned Cst7 exceeds nearby microglial expression rather than reflecting neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cst7 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.08390375393549372,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test within-Astro coupling to an identity-marker program as complementary evidence for intrinsic expression rather than relying on favorable reference-cell selection."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.07547169811320754,
+     "CES": 1.1222158782728267,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A reactive OPC subset upregulates Cst7 as part of an inflammatory lysosomal program in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6972245347180088,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cst7 in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.455,
+         "stat": 0.002722258533140693,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Cst7 is elevated in OPCs relative to mature oligodendroglial cells rather than being a shared lineage property."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cst7 in OPC vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.2691931640817772,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge microglial neighbourhood bleed by comparing OPC expression with spatially adjacent Micro."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cst7 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.905,
+         "stat": -0.05033712255628534,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Cst7 tracks OPC identity within OPCs or instead behaves as a variable state-associated gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6972245347180088,
+     "CES": 0.15662733885239313,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.221848749616356,
+   "p_best": 0.006,
+   "CES_iter1": 2.221848749616356,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, the Micro chain provided informative coverage across specificity, local contrast, marker AUROC, regional state, and distance-gradient tests.",
+    "Reference choice mattered: Astro specificity against MOL/OPC was not corroborated by all-other AUROC or Micro-local contrast; retain broader comparisons.",
+    "Abundance enrichment is gene-independent niche context, not gene-level support; chains tested only at gene-to-cell cannot establish plaque adjacency."
+   ],
+   "cost_usd": 0.091114,
+   "secs": 270.3
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Cst7",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cst7 is elevated in Micro cells in plaque_adjacent relative to plaque_distant as part of a plaque-associated lysosomal activation state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2882217090069284,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cst7 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.2,
+         "stat": 0.009933848748450935,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cst7 expression is elevated in Micro relative to the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cst7 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.64,
+         "stat": -0.0020604308953732883,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Cst7 expression than nearby non-Micro cells, challenging neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cst7 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.26,
+         "stat": 0.5037818500933734,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Micro from other cells rather than relying solely on average expression enrichment."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.012524682651622002,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cst7 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.08308110699007554,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cst7 is elevated within Micro cells near plaques rather than merely reflecting more Micro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures Micro enrichment independently of Cst7 so abundance and cell-state effects can be distinguished."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cst7 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.37,
+         "stat": 0.017786907634891058,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Micro Cst7 expression declines with distance from plaque-adjacent regions, supporting a spatially localized activation state."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Cst7>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.08805227851029379,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Compare the fraction of Cst7-expressing Micro cells between matched niches, independently of total Micro abundance."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2882217090069284,
+     "CES": 0.5402733110069603,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cst7-expressing immune cells within Other show increased Cst7 expression in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6763306762663923,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cst7 in Other vs all_other (spin null, gene map rotated)",
+         "p": 0.75,
+         "stat": -0.012431809354011954,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cst7 is elevated in Other against the full set of alternative cell types rather than a selectively weak comparator."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cst7 separates Other from all_other (spin null, gene map rotated)",
+         "p": 0.835,
+         "stat": 0.4927869528582278,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cst7 consistently discriminates Other cells rather than showing only a mean increase driven by a small subset."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cst7 in Other vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.525,
+         "stat": 0.00014757544640160722,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the intrinsic Other-cell interpretation by comparing Cst7 with spatially adjacent Micro cells, a plausible competing source."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6763306762663923,
+     "CES": 0.16984091387425718,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cst7 is associated with a reactive Astro state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5724270487506552,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cst7 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.5,
+         "stat": 0.003530912164128333,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cst7 is elevated in Astro against the full non-Astro population rather than a favorable subset."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cst7 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.4,
+         "stat": 0.5024080334813984,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Astro by Cst7 beyond a difference in average expression."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cst7 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.72,
+         "stat": -0.004867026680062633,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds nearby Micro expression, directly challenging a local Micro-associated signal or neighborhood bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cst7 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.91,
+         "stat": -0.04514302785851995,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Cst7 covaries with the Astro identity program within Astro cells, adding evidence distinct from between-cell-type enrichment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5724270487506552,
+     "CES": 0.24227985282000825,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cst7 marks a disease-associated MOL state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2035417967704523,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cst7 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.125,
+         "stat": 0.02205727381536564,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess Cst7 enrichment in MOL without selecting a narrow, potentially favorable reference population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cst7 in MOL vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.845,
+         "stat": -0.012201765277159965,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Test whether MOL expression exceeds nearby Micro expression, challenging microglial neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cst7 separates MOL from all_other (spin null, gene map rotated)",
+         "p": 0.18,
+         "stat": 0.5055506124463128,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cst7 distinguishes MOL across units rather than showing only a mean shift driven by a few high-expressing cells."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.09930232558139536,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cst7 in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.07,
+         "stat": 0.06930435929978353,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cst7 is elevated within MOL in plaque-adjacent versus plaque-distant regions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.61,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether altered MOL representation accompanies or offers an abundance-only alternative to the proposed state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cst7 in MOL vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.07,
+         "stat": 0.07166072163179989,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Cst7 expression within MOL declines with distance from plaque-adjacent regions, supporting spatially localized state modulation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2035417967704523,
+     "CES": 0.6913463960559718,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cst7 marks an injury-responsive OPC state that is elevated in plaque_adjacent relative to plaque_distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2615874855156431,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cst7 in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.875,
+         "stat": -0.013119977108962094,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Cst7 is elevated in OPC relative to mature oligodendrocytes rather than shared broadly across oligodendroglial cells."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cst7 separates OPC from all_other (spin null, gene map rotated)",
+         "p": 0.125,
+         "stat": 0.5046908647921912,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Check whether OPC association survives a broad comparison that includes alternative Cst7-expressing cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cst7 in OPC vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.43,
+         "stat": 0.001964997778493236,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the alternative that apparent OPC Cst7 expression reflects spatially adjacent Micro signal rather than intrinsic OPC expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2615874855156431,
+     "CES": 0.5823830367296662,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.6913463960559718,
+   "p_best": 0.2035417967704523,
+   "CES_iter1": 0.5402733110069603,
+   "n_chains": 5,
+   "best_chain": "MOL->plaque_adjacent",
+   "best_iteration": 4,
+   "lessons": [
+    "For this 2-unit, 2-section shape, plaque-adjacent versus plaque-distant state and gene-high-fraction contrasts were more informative for Micro than the distance gradient.",
+    "Cell-type specificity, marker AUROC, and local contrasts gave weak separation across candidate chains; neither all-other nor targeted Micro/MOL references clearly resolved cell identity.",
+    "Strong Micro niche evidence did not remove the gene-to-cell bottleneck; keep abundance evidence separate because it is not gene-specific, and treat chain rankings cautiously with this replication."
+   ],
+   "cost_usd": 0.113962,
+   "secs": 250.6
+  }
+ },
+ "CES": 2.221848749616356,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.6913463960559718
+ },
+ "margin": 1.5305023535603843
+}

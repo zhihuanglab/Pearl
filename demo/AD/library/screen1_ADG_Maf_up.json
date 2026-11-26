@@ -1,0 +1,478 @@
+{
+ "run_id": "screen1_ADG_Maf_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Maf",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Maf is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Maf_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Maf",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Maf is elevated in plaque-adjacent microglia relative to microglia in more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Maf in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.04215170534852143,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess broad Maf enrichment in Micro without selecting a potentially favourable reference cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Maf in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.04126465639957939,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to distinguish cell-associated Maf expression from shared local signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Maf separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5182065399214633,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Micro by Maf beyond a difference in average expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Maf ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.08860042011632478,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Maf covaries with the Micro identity program, distinguishing identity-linked expression from a more independent state-associated signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014180559117722492,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Maf in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.095,
+         "stat": 0.012178382511192881,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the claimed Maf increase using distant microglia as the matched cellular comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Identifies microglial enrichment independently of Maf, allowing abundance changes to be distinguished from within-cell-type expression changes."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Maf in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": -0.06700771582164634,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Maf expression in microglia declines with distance from the plaque-adjacent niche without imposing an arbitrary distance cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014180559117722492,
+     "CES": 1.8483066452492496,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Maf is associated with a mature oligodendrocyte program that is upregulated in MOL cells in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9781713539907487,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Maf ~ MOL identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.11470522031357967,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Assess whether Maf covaries with the MOL identity program within MOL cells rather than acting only as a state-associated gene."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Maf separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": 0.49566734436563353,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Test whether Maf distinguishes mature MOL cells from the oligodendrocyte precursor alternative."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Maf in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": -0.00698307668691189,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Maf is elevated in MOL relative to adjacent non-MOL cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "specificity",
+         "test": "specificity: Maf in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.01075046551383197,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Test whether Maf is globally enriched in MOL despite the lack of local enrichment and mature-program coexpression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9781713539907487,
+     "CES": 0.00958505975835817,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Maf is associated with a reactive astrocyte state enriched in plaque_adjacent tissue.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9827586206896552,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Maf in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.007506158877179866,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Maf is elevated in Astro relative to the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Maf in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.013845584501565764,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro Maf expression exceeds nearby non-Astro expression rather than reflecting a shared local signal or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Maf separates Astro from Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.47696880988916185,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro"
+         },
+         "why": "Assess whether Maf distinguishes Astro from Micro, a plausible alternative cellular source, without treating restricted discrimination as broad specificity."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9827586206896552,
+     "CES": 0.007553137890445812,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Maf marks a macrophage-like subset within Other whose Maf-associated state is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8007858905236224,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Maf in Other vs all_other (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": -0.0039242916319765404,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Test whether Maf is enriched in Other rather than broadly expressed across the remaining cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Maf in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.635,
+         "stat": -0.0006658006867975173,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Maf enrichment persists against spatially adjacent reference cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Maf separates Other from Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.48333335097340563,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro"
+         },
+         "why": "Determine whether Maf distinguishes Other from Micro, the principal alternative cellular source of a macrophage-like signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Maf ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.75,
+         "stat": -0.006354503787314397,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Test whether Maf covaries with the Other identity program within Other cells, providing an orthogonal check of intrinsic expression despite weak cell-type discrimination."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8007858905236224,
+     "CES": 0.09648358752888306,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Maf marks a neuronal subset whose within-cell-type expression is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.049524188366329054,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Maf in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.25,
+         "stat": 0.0007136150845223344,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Compare Maf expression in neurons against all non-neuronal cells to test broad neuronal enrichment."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Maf in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.13,
+         "stat": 0.0026724095675482486,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare neurons with nearby non-neuronal reference cells to assess whether Maf enrichment persists beyond shared spatial exposure or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Maf separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.5057901385860725,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Measure per-unit neuronal discrimination by Maf without assuming that every neuron expresses it."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Maf ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.415,
+         "stat": 0.003843695635228025,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Maf covaries with a neuronal identity program within neurons, complementing the weak between-cell-type discrimination."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.049524188366329054,
+     "CES": 1.3051826332232972,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8483066452492496,
+   "p_best": 0.014180559117722492,
+   "CES_iter1": 1.8483066452492496,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Cell-level specificity, local contrast, AUROC and program coexpression gave concordant Micro identity evidence; use agreement across tools rather than AUROC alone, as illustrated by the mixed Neuron r",
+    "Separate cell identity from niche localization: Micro abundance enrichment is gene-independent, while state-in-region and distance-gradient tests added little gene-specific localization evidence here.",
+    "With only 2 units and 2 sections, prioritize replication-aware checks of the Micro \u2192 plaque_adjacent chain; MOL, Astro and Other identity tests offered little support for extending those chains here."
+   ],
+   "cost_usd": 0.111318,
+   "secs": 234.8
+  }
+ },
+ "CES": 1.8483066452492496,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

@@ -1,0 +1,505 @@
+{
+ "run_id": "screen1_ADG_Nfkbia_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Nfkbia",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Nfkbia is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Nfkbia_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Nfkbia",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nfkbia is reduced within plaque_adjacent Micro relative to Micro in other niches, consistent with diminished inhibitory restraint on local NF-\u03baB signaling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5075589297686766,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nfkbia in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.885,
+         "stat": -0.00400982421382497,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Nfkbia is enriched in Micro relative to the full non-Micro population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nfkbia separates Micro from Astro (spin null, gene map rotated)",
+         "p": 0.215,
+         "stat": 0.5018789967268824,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro"
+         },
+         "why": "Determine whether Nfkbia distinguishes Micro from another potentially reactive glial population rather than merely separating glia from neurons."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nfkbia in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": -0.004592053878023135,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro expression exceeds that of nearby non-Micro cells, addressing shared local signals and neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Nfkbia ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.03852045261333213,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Nfkbia tracks the Micro identity program within Micro cells, distinguishing identity linkage from a broadly shared signaling state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01481081620435043,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Nfkbia in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.865,
+         "stat": 0.0111786415726074,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether Nfkbia expression is lower within plaque-adjacent Micro than within plaque-distant Micro."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether Micro abundance changes across the same regions, separately from gene-specific state."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Nfkbia>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.715,
+         "stat": 0.006766134628730051,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether the fraction of Micro with detectable Nfkbia is reduced, distinguishing expression prevalence from mean expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5075589297686766,
+     "CES": 0.29451352703528666,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nfkbia is associated with an astrocytic NF-\u03baB regulatory state whose expression is lower in plaque_adjacent than in plaque_distant astrocytes.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9755244755244755,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nfkbia in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.93,
+         "stat": -0.0052590659780620205,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Nfkbia is enriched in astrocytes relative to the full non-astrocytic population without selecting a favorable reference."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nfkbia separates Astro from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4926938030792454,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Nfkbia consistently discriminates astrocytes from other cells rather than showing mean enrichment driven by a small expressing subset."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nfkbia in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.009078517482776617,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether astrocytic Nfkbia exceeds expression in nearby non-astrocytic cells, addressing shared local activation and neighborhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9755244755244755,
+     "CES": 0.01076182985544541,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nfkbia is associated with Endo cells and is reduced within Endo cells in plaque_adjacent relative to plaque_distant, consistent with altered endothelial NF-\u03baB feedback.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.006638655462184875,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nfkbia in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.0189524571186224,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Nfkbia is enriched in Endo relative to the full non-endothelial population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nfkbia in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.017924266310676094,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 15
+         },
+         "why": "Test whether endothelial expression exceeds nearby non-endothelial expression rather than reflecting a shared local inflammatory environment."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nfkbia separates Endo from Pericyte (spin null, gene map rotated)",
+         "p": 0.395,
+         "stat": 0.5005847408561028,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Assess whether Nfkbia discriminates Endo from another vascular-associated cell type."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Nfkbia ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.07167045968995223,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Nfkbia positively tracks the endothelial identity program within Endo cells, distinguishing identity-associated expression from a potentially shared state response."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014765351818906815,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Nfkbia in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.71,
+         "stat": 0.007015163498609825,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Nfkbia within Endo cells in plaque_adjacent relative to plaque_distant."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether altered Endo representation accompanies or provides a compositional alternative to the proposed state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Endo with Nfkbia>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.565,
+         "stat": 0.003409933817757581,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the predicted reduction includes fewer Nfkbia-expressing Endo cells rather than only lower expression levels."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014765351818906815,
+     "CES": 1.830756200497784,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nfkbia is associated with pericytes, and reduced pericyte Nfkbia near plaques links altered vascular inflammatory regulation to the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.019597532611993124,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nfkbia in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.011527949669326309,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Test whether Nfkbia is enriched in pericytes rather than broadly expressed across other cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nfkbia separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.57,
+         "stat": 0.4994152591438971,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Assess whether Nfkbia distinguishes pericytes from endothelial cells rather than merely marking a shared vascular inflammatory state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nfkbia in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.00879391268981754,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether pericyte Nfkbia exceeds expression in nearby non-pericyte cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Nfkbia ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.425,
+         "stat": -0.001721255508490291,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Nfkbia tracks the pericyte identity program within Pericyte cells, distinguishing intrinsic identity association from shared vascular inflammatory expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.019597532611993124,
+     "CES": 1.7077986041767073,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Nfkbia is associated with an OPC stress-response state that is reduced in plaque-adjacent OPCs relative to plaque-distant OPCs.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.026032689450222884,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Nfkbia in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.08,
+         "stat": 0.006619469561680611,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Nfkbia expression is elevated in OPCs relative to mature oligodendrocytes rather than merely shared across the lineage."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Nfkbia separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.508161994473017,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess whether Nfkbia consistently discriminates OPCs from MOL rather than showing an expression difference driven by a small subset of cells."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Nfkbia in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.365,
+         "stat": 0.001223360324533162,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds that of nearby non-OPC cells, challenging a neighbourhood-associated or bleed-through explanation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.026032689450222884,
+     "CES": 1.584480962391915,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.830756200497784,
+   "p_best": 0.014765351818906815,
+   "CES_iter1": 0.29451352703528666,
+   "n_chains": 5,
+   "best_chain": "Endo->plaque_adjacent",
+   "best_iteration": 3,
+   "lessons": [
+    "Keep abundance_in_region separate from gene-specific niche evidence: cell enrichment can dominate N2 even when state and gene-high-fraction tests are uninformative.",
+    "Use both all-other and close-cell-type comparisons; specificity, local contrast, AUROC and program coexpression can provide different information.",
+    "With only 2 units and 2 sections, treat chain rankings cautiously; chains lacking N2 tests do not directly assess plaque adjacency."
+   ],
+   "cost_usd": 0.125856,
+   "secs": 276.7
+  }
+ },
+ "CES": 1.830756200497784,
+ "best_chain": "Endo->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

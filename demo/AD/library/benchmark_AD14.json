@@ -1,0 +1,1055 @@
+{
+ "run_id": "benchmark_AD14",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "P2ry12",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD14"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "P2ry12",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "P2ry12 expression is lower in Micro within plaque_adjacent than in Micro within plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: P2ry12 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.2063662928852563,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether P2ry12 expression is higher in Micro than in the other measured cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: P2ry12 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.2067933707108307,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher P2ry12 expression than nearby non-Micro cells, arguing against neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: P2ry12 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.11721692527127898,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 10,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether P2ry12 tracks the Micro identity program within Micro rather than behaving solely as a variable state marker."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.009130434782608696,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: P2ry12 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": -0.048862131975467626,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether P2ry12 expression within Micro is lower near plaques than in the matched distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether Micro abundance also differs between niches, independently of the within-Micro gene-state contrast."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with P2ry12>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": -0.022912329400879033,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether plaque-adjacent Micro have a lower fraction with detectable P2ry12 expression, using zero as the non-data-selected expression threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.009130434782608696,
+     "CES": 2.0395085412836735,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "P2ry12 expression is reduced in mature oligodendrocytes in plaque_adjacent relative to plaque_distant, reflecting disruption of their homeostatic state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9932432432432433,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: P2ry12 in MOL vs Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.20614941744336027,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Micro"
+         },
+         "why": "Directly tests MOL enrichment against the principal alternative cellular source of P2ry12."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: P2ry12 in MOL vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.20753389592215568,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Tests whether MOL expression exceeds that in neighboring Micro rather than reflecting neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: P2ry12 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": -0.044268253786361254,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Tests whether P2ry12 tracks the MOL identity program within MOL, providing complementary evidence for intrinsic expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9932432432432433,
+     "CES": 0.0029443806467812916,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Astro cells show a reproducible P2ry12-associated state that is reduced in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9642857142857143,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: P2ry12 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.021506379696993462,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether P2ry12 is enriched in Astro cells relative to the overall non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: P2ry12 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.22303472390292275,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the alternative that apparent Astro expression reflects proximity to P2ry12-expressing Micro cells rather than Astro-intrinsic expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: P2ry12 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.9,
+         "stat": -0.0402680524341513,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether P2ry12 tracks the Astro identity program within Astro cells, providing evidence distinct from between-cell-type enrichment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9642857142857143,
+     "CES": 0.015794267183231885,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "If Other contains platelet-associated cells, their P2ry12 expression is lower in plaque_adjacent than in plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.04368932038834951,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: P2ry12 in Other vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.03327016704575493,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Test whether P2ry12 is enriched in Other relative to the remaining annotated cells without excluding competing sources."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: P2ry12 in Other vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.16435266763512832,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Test whether Other has higher P2ry12 expression than spatially adjacent Micro cells, directly challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: P2ry12 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.03134135436640015,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 10,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Assess whether P2ry12 tracks the Other identity program rather than appearing as isolated expression unrelated to target-cell identity."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.04368932038834951,
+     "CES": 1.3596247109298285,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "If P2ry12 is detectably expressed in OPCs, plaque-associated OPC state changes reduce its expression in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9880546075085324,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: P2ry12 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.019610626552017483,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether P2ry12 is enriched in OPCs relative to the overall non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: P2ry12 in OPC vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.1933376528422408,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the neighborhood-bleed explanation by comparing OPC signal with spatially adjacent Micro signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: P2ry12 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.965,
+         "stat": -0.05456959828385066,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 10,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether P2ry12 tracks the OPC identity program within OPCs rather than appearing as isolated or contaminating signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9880546075085324,
+     "CES": 0.005219052290654504,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.0395085412836735,
+   "p_best": 0.009130434782608696,
+   "CES_iter1": 2.0395085412836735,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, pair specificity and local contrast with program coexpression; coexpression alone can support a cell type despite uninformative direct contrasts.",
+    "For plaque-adjacent chains, distinguish gene-dependent state and gene-high-fraction tests from abundance enrichment, which is contextual rather than gene-specific evidence.",
+    "With only 2 units and 2 sections, prioritize unit/section consistency checks; cell-level significance and untested downstream links do not establish a replicated full chain."
+   ],
+   "cost_usd": 0.092566,
+   "secs": 287.7
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "P2ry12",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "P2ry12 expression is lower in Micro in plaque_adjacent than in plaque_distant, consistent with loss of the homeostatic microglial state near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5942350154203727,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: P2ry12 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.77,
+         "stat": -0.0014253980476019376,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether P2ry12 expression is higher in Micro than in other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: P2ry12 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.445,
+         "stat": 7.464410778128323e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher P2ry12 expression than nearby non-Micro cells, arguing against neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: P2ry12 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.485,
+         "stat": 0.00899944833510939,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether P2ry12 tracks the Micro identity program within Micro rather than relying solely on between-cell-type enrichment."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: P2ry12 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.89,
+         "stat": 0.4983457391642539,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether higher P2ry12 expression discriminates Micro from all other cell types using per-unit ranks rather than mean-expression differences."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01482749398234822,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: P2ry12 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.88,
+         "stat": 0.022647173895375086,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether P2ry12 expression is lower within Micro near plaques than in the matched distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures gene-independent Micro enrichment or depletion so niche composition is not mistaken for a P2ry12 state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with P2ry12>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.84,
+         "stat": 0.021466574138329864,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer plaque-adjacent Micro express detectable P2ry12, distinguishing loss of expressing cells from a change only in expression magnitude."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5942350154203727,
+     "CES": 0.22604176088677638,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "P2ry12 is associated with MOL cells and is downregulated within that population in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.39753643303261627,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: P2ry12 in MOL vs Micro (spin null, gene map rotated)",
+         "p": 0.335,
+         "stat": 0.003683806506788144,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Micro"
+         },
+         "why": "Directly tests whether P2ry12 is elevated in MOL relative to the strongest alternative cellular source."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: P2ry12 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.285,
+         "stat": 0.0024456541291702303,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether MOL expression exceeds nearby non-MOL expression rather than reflecting neighbourhood signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: P2ry12 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.026403012213498264,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Tests whether P2ry12 tracks an intrinsic MOL identity program within the target population."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.5110778835239675,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: P2ry12 in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.605,
+         "stat": 0.005959470070346327,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether P2ry12 expression within MOL cells is lower near plaques than in the specified distant comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.645,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the gene-independent abundance alternative rather than attributing a regional composition change to within-MOL downregulation."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of MOL with P2ry12>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.375,
+         "stat": -0.003372345394104234,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer MOL cells have detectable P2ry12 near plaques using a prespecified nonzero-expression threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5110778835239675,
+     "CES": 0.2915129123754668,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "P2ry12 marks an OPC-associated purinergic state that is reduced in plaque-adjacent OPCs relative to plaque-distant OPCs.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.09389457120377655,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: P2ry12 in OPC vs Micro (spin null, gene map rotated)",
+         "p": 0.17,
+         "stat": 0.005746248831365368,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Micro"
+         },
+         "why": "Micro is the critical alternative cellular source of P2ry12, making this a stringent test of OPC specificity."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: P2ry12 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.26,
+         "stat": 0.002963465274307791,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare OPC expression with nearby non-OPC cells to assess whether the signal is distinguishable from the local neighbourhood."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: P2ry12 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.045,
+         "stat": 0.06299772881212218,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether P2ry12 tracks the OPC identity program rather than appearing as an unrelated or potentially contaminating signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8408141962421712,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: P2ry12 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.895,
+         "stat": 0.035518670355017004,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether P2ry12 expression is lower in plaque-adjacent OPCs than in plaque-distant OPCs."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.895,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether altered OPC representation accompanies or substitutes for the hypothesized gene-state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with P2ry12>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.75,
+         "stat": 0.019260466712422784,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the share of OPCs with detectable P2ry12 decreases near plaques, complementing the expression-level contrast without selecting an arbitrary high-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8408141962421712,
+     "CES": 0.07529996432330752,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "If Other contains P2ry12-expressing platelet-like cells, reduced P2ry12 expression in those cells near plaques contributes to the claimed plaque_adjacent decrease.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4818189183058427,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: P2ry12 in Other vs Micro (spin null, gene map rotated)",
+         "p": 0.37,
+         "stat": -0.0023941883499158795,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro"
+         },
+         "why": "Directly tests whether P2ry12 enrichment supports Other rather than the principal alternative cellular source, Micro."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: P2ry12 in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.705,
+         "stat": -0.00111010132662305,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Other cells express more P2ry12 than neighboring non-Other cells, challenging neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: P2ry12 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.475,
+         "stat": -0.008442340176365146,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 10,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Tests whether P2ry12 tracks the within-Other identity program rather than isolated or contaminating expression."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8196305686345527,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: P2ry12 in Other, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.73,
+         "stat": 0.013676211327107744,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether P2ry12 expression within Other cells is lower near plaques than in the distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Other fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.18895970892138664,
+         "gene_involving": false,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Test whether a change in Other-cell fraction provides a gene-independent compositional alternative to within-cell downregulation."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Other with P2ry12>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.775,
+         "stat": 0.02355102355102355,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether the fraction of Other cells with detectable P2ry12 decreases near plaques, complementing the expression-level contrast."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8196305686345527,
+     "CES": 0.08638185268453459,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "P2ry12 is reduced within plaque-adjacent Astro cells relative to plaque-distant Astro cells as part of a reactive-state shift.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.15747479596735478,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: P2ry12 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.14,
+         "stat": 0.010704128727436223,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether P2ry12 is enriched in Astro rather than broadly attributable to other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: P2ry12 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.11,
+         "stat": 0.009827554427453027,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare Astro with spatially adjacent Micro to challenge the alternative that apparent Astro expression reflects a nearby Micro source."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: P2ry12 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.355,
+         "stat": 0.008692182144978845,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether P2ry12 tracks the Astro identity program within Astro cells, supporting an intrinsic cell-type association."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014748411962029834,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: P2ry12 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.615,
+         "stat": 0.00818179580695784,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of P2ry12 within Astro cells in the claimed niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Astro abundance changes between the same regions, providing a gene-independent alternative to a state shift."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Astro with P2ry12>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.56,
+         "stat": 0.0035437430786268015,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the predicted reduction includes fewer Astro cells with detectable P2ry12 rather than only lower expression levels."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.15747479596735478,
+     "CES": 0.8027889456725451,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.8027889456725451,
+   "p_best": 0.15747479596735478,
+   "CES_iter1": 0.22604176088677638,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 5,
+   "lessons": [
+    "Abundance-in-region can identify plaque-associated cell populations, but it is gene-independent; pair it with gene-specific regional tests rather than treating it as gene localization evidence.",
+    "Evaluate both chain links: strong cell-to-niche evidence cannot compensate for weak gene-to-cell evidence, and program coexpression alone cannot establish niche association.",
+    "With only 2 units and 2 sections, prioritize replicate-aware comparisons and consistent reference groups; Micro-only and all-other contrasts answer different questions."
+   ],
+   "cost_usd": 0.14998,
+   "secs": 374.4
+  }
+ },
+ "CES": 2.0395085412836735,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.8027889456725451
+ },
+ "margin": 1.2367195956111283
+}

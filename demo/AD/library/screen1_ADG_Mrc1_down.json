@@ -1,0 +1,537 @@
+{
+ "run_id": "screen1_ADG_Mrc1_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Mrc1",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Mrc1 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Mrc1_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Mrc1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mrc1 is associated with Micro cells and is downregulated within this population in plaque_adjacent compared with plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.11277743654443131,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mrc1 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.055,
+         "stat": 0.005767130070335523,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Mrc1 expression is higher in Micro than in the other labeled cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mrc1 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.1,
+         "stat": 0.003816020330704521,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Mrc1 expression than nearby non-Micro cells, arguing against neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mrc1 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.16,
+         "stat": 0.5028313452871667,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Mrc1 consistently discriminates Micro from other cells within each unit rather than relying solely on mean enrichment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mrc1 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.965,
+         "stat": -0.04764975700417797,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Mrc1 tracks the Micro identity program within Micro cells rather than merely occurring in those cells."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.013496143958868894,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Mrc1 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.125,
+         "stat": -0.00908366526316523,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the claimed reduction of Mrc1 within Micro cells near plaques against the specified distant comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separates a gene-independent change in Micro abundance from the proposed within-cell-type expression change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Mrc1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.07,
+         "stat": -0.012988665278741617,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the fraction of Micro cells with detectable Mrc1 is lower near plaques, distinguishing expression prevalence from expression magnitude."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.11277743654443131,
+     "CES": 0.9477777812431498,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mrc1 marks border-associated macrophages classified as Other, with reduced Mrc1 expression in this population in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8837438423645321,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mrc1 in Other vs all_other (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": -0.006212653984594179,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Mrc1 is elevated in Other cells relative to all remaining cell types rather than a selectively favorable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mrc1 in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.78,
+         "stat": -0.0012286254172118771,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Other cells retain higher Mrc1 expression than nearby non-Other cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mrc1 separates Other from all_other (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": 0.49630925448786045,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Mrc1 discriminates Other cells from all other labels consistently across units."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8837438423645321,
+     "CES": 0.05367359920513963,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mrc1 marks an endothelial-associated scavenging state that is reduced in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7008575859323342,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mrc1 in Endo vs ['Micro', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.875,
+         "stat": -0.00470413719957102,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": [
+           "Micro",
+           "Pericyte"
+          ]
+         },
+         "why": "Tests endothelial enrichment against plausible myeloid and vascular alternatives rather than relying on low-expression background cells."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mrc1 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": -0.004152520303969549,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Mrc1 is elevated in endothelial cells relative to their immediate cellular neighborhood, addressing spatial bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mrc1 separates Endo from all_other (spin null, gene map rotated)",
+         "p": 0.88,
+         "stat": 0.4976582437252973,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Assesses whether Mrc1 consistently discriminates Endo from the broader cell population rather than reflecting a few high-expression cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mrc1 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.42,
+         "stat": 0.014523615699675873,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Mrc1 tracks the endothelial identity program within Endo cells, complementing the unsupported between-cell-type comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7008575859323342,
+     "CES": 0.1543702215871535,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mrc1 expression is associated with the Pericyte-labeled compartment and is lower within that compartment in plaque_adjacent than in plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.49112271143985414,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mrc1 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.465,
+         "stat": 0.0008765749491108626,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Mrc1 is elevated in Pericyte-labeled cells relative to the rest of the dataset."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mrc1 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.67,
+         "stat": -0.0009606271318422601,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Pericyte-labeled cells retain higher Mrc1 expression than nearby non-Pericyte cells, challenging neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mrc1 separates Pericyte from ['Endo', 'Micro'] (spin null, gene map rotated)",
+         "p": 0.375,
+         "stat": 0.5010336756420235,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": [
+           "Endo",
+           "Micro"
+          ]
+         },
+         "why": "Assess whether Mrc1 distinguishes Pericyte-labeled cells from plausible myeloid and endothelial alternative sources rather than merely from low-expressing neural cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mrc1 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.545,
+         "stat": -0.019852684953592124,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 10,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Mrc1 covaries with the Pericyte identity program within Pericyte-labeled cells, distinguishing intrinsic identity association from unrelated state expression or neighborhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.49112271143985414,
+     "CES": 0.3088099819243138,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "An Mrc1-associated astrocyte clearance state is reduced in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.02328348778433024,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mrc1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.009449261272316219,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Mrc1 is elevated in Astro relative to the overall non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mrc1 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.006558523692066805,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Determine whether Astro-associated Mrc1 exceeds expression in neighbouring non-Astro cells rather than reflecting neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mrc1 separates Astro from ['Endo', 'Micro', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.275,
+         "stat": 0.5019725051424536,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "Endo",
+           "Micro",
+           "Pericyte"
+          ]
+         },
+         "why": "Challenge astrocyte attribution against plausible myeloid and vascular sources of Mrc1 signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mrc1 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.67,
+         "stat": -0.016545324769173822,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Mrc1 tracks the astrocyte identity program within Astro cells, complementing the existing between-cell-type and spatial comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014788700734302414,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Mrc1 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.645,
+         "stat": 0.005241570685951977,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Mrc1 within Astro cells using the hypothesis's matched regional comparison."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether regional Astro representation changes independently of Mrc1 expression."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Astro with Mrc1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.765,
+         "stat": 0.009578496916998209,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer Astro cells have detectable Mrc1 near plaques, complementing the expression-level comparison without choosing an arbitrary high-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.02328348778433024,
+     "CES": 1.632951963367821,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.632951963367821,
+   "p_best": 0.02328348778433024,
+   "CES_iter1": 0.9477777812431498,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 5,
+   "lessons": [
+    "Specificity and local contrast were more informative for prioritizing Astro/Micro chains than program coexpression; restricted-reference AUROC did not strengthen those choices.",
+    "Plaque-adjacent abundance was informative about cell localization but gene-independent; gene-specific niche tests added little, so abundance alone should not support a gene-to-niche link.",
+    "With only 2 units and 2 sections, treat chain rankings as exploratory and check unit/section consistency before extending weakly supported Other, Endo, or Pericyte chains."
+   ],
+   "cost_usd": 0.127318,
+   "secs": 281.9
+  }
+ },
+ "CES": 1.632951963367821,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

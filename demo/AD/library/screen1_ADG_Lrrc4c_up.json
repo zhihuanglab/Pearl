@@ -1,0 +1,493 @@
+{
+ "run_id": "screen1_ADG_Lrrc4c_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Lrrc4c",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Lrrc4c is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Lrrc4c_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Lrrc4c",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Lrrc4c is neuron-associated and is upregulated within neurons in plaque_adjacent regions relative to more distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.0075,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lrrc4c in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.032586685285617756,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Lrrc4c is elevated in neurons relative to the full non-neuronal population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Lrrc4c ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.07615737928787537,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Lrrc4c tracks neuronal identity within neurons rather than only a restricted state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lrrc4c in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.013816967151179414,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare neurons with nearby non-neuronal cells to assess whether enrichment persists under shared spatial context."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Lrrc4c separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.538525019032988,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Lrrc4c reliably discriminates neurons from the full non-neuronal population across units."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.6200417536534447,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Lrrc4c in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.495,
+         "stat": -0.00491499119785016,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Lrrc4c expression is higher within plaque-adjacent neurons than within plaque-distant neurons."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Lrrc4c>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.55,
+         "stat": -0.0011064473759351268,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether a larger share of plaque-adjacent neurons express Lrrc4c, distinguishing expression prevalence from a level change confined to expressing cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Checks whether regional neuronal composition changes, allowing abundance effects to be separated from gene-specific neuronal state effects."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6200417536534447,
+     "CES": 0.20757906409735083,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent OPCs upregulate Lrrc4c as part of altered neuron\u2013OPC synaptic interactions relative to plaque-distant OPCs.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.007241379310344828,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lrrc4c in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.03306815232199631,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Lrrc4c is enriched in OPCs relative to the overall non-OPC population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Lrrc4c separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5425749549562452,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Lrrc4c distinguishes OPCs from mature cells of the same oligodendrocyte lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lrrc4c in OPC vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 0.07,
+         "stat": 0.016718213457823566,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds that of adjacent neurons, challenging neuronal neighborhood bleed as an alternative explanation."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8702629272567922,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Lrrc4c in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.765,
+         "stat": -0.027205515724914975,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Lrrc4c is elevated within plaque-adjacent OPCs relative to plaque-distant OPCs."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Lrrc4c>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.08796614047128806,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the fraction of Lrrc4c-expressing OPCs increases, distinguishing broader expression prevalence from a level shift confined to expressing cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.885,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Checks whether OPC representation changes near plaques, providing a gene-independent contrast against the proposed within-OPC state change."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8702629272567922,
+     "CES": 0.06034951680024662,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Lrrc4c is elevated within plaque-adjacent astrocytes relative to plaque-distant astrocytes, consistent with altered astrocyte\u2013synapse interactions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lrrc4c in Astro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.03915809624329353,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Lrrc4c is enriched in Astro rather than broadly expressed across other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lrrc4c in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.018780761400835073,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds nearby non-Astro expression, challenging neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Lrrc4c separates Astro from Neuron (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4316892956645143,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Neuron"
+         },
+         "why": "Directly test whether Lrrc4c distinguishes Astro from Neuron in the claimed upward direction."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Lrrc4c is expressed in a mature oligodendrocyte state that is preferentially elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9861824125865195,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lrrc4c in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": -0.030665502228969757,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Lrrc4c is elevated in MOL relative to the other cell types overall."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Lrrc4c separates MOL from OPC (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4574250450437548,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Test whether Lrrc4c distinguishes mature oligodendrocytes from their precursor population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lrrc4c in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.015287372933704026,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether MOL expression exceeds nearby non-MOL expression, arguing against neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Lrrc4c ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": -0.060680923264166894,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Lrrc4c covaries with the MOL identity program within target cells, providing a distinct check of intrinsic expression despite the negative between-cell comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9861824125865195,
+     "CES": 0.006042746871534443,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent Micro carry increased Lrrc4c signal through uptake of Lrrc4c-containing neuronal material.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lrrc4c in Micro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.04690377013250702,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Lrrc4c is enriched in Micro against the full cellular background rather than only a favorable restricted comparator."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lrrc4c in Micro vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.067062805681388,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Compare Micro with spatially adjacent neuronal sources to challenge apparent Micro enrichment attributable to neighborhood signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Lrrc4c ~ Micro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.1809259098085515,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Lrrc4c tracks the Micro identity program, distinguishing intrinsic identity-associated expression from a potentially acquired signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.20757906409735083,
+   "p_best": 0.6200417536534447,
+   "CES_iter1": 0.20757906409735083,
+   "n_chains": 5,
+   "best_chain": "Neuron->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, specificity and marker AUROC were informative for cell-type discrimination; local contrast depended on the chosen reference, and program coexpression added a cross-check.",
+    "Plaque-adjacent chains required separate niche tests: strong gene-to-cell evidence did not guarantee informative state or gene-high-fraction regional comparisons.",
+    "Regional abundance supplied cell-composition context, not gene-specific evidence; with only 2 units and 2 sections, cells should not be treated as independent biological replicates."
+   ],
+   "cost_usd": 0.1154,
+   "secs": 247.0
+  }
+ },
+ "CES": 0.20757906409735083,
+ "best_chain": "Neuron->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

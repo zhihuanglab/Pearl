@@ -1,0 +1,584 @@
+{
+ "run_id": "screen1_ADG_Gria4_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Gria4",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Gria4 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Gria4_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Gria4",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Gria4 is associated with Neuron, and neurons in plaque_adjacent show lower Gria4 expression than neurons in plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.04128395061728395,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gria4 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.095,
+         "stat": 0.0046865675941455825,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test whether Gria4 expression is elevated in neurons compared with the overall non-neuronal population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gria4 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.003914276291994282,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal enrichment persists relative to nearby non-neuronal cells, addressing spatial neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gria4 separates Neuron from ['MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.5074669206939861,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": [
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess whether Gria4 discriminates neurons from oligodendroglial alternatives rather than merely from low-expressing vascular or immune cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gria4 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.33,
+         "stat": 0.005581779722367019,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Compare Gria4 expression with the neuronal identity program within Neuron cells to distinguish identity-linked expression from spatial bleed or identity-independent state variation."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.7442324124181146,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Gria4 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.65,
+         "stat": 0.0078055597719180365,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether neuronal Gria4 expression is lower adjacent to plaques than in the specified distant reference."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately assesses neuronal representation so a gene-independent abundance difference is not mistaken for reduced expression within neurons."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Gria4>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.67,
+         "stat": 0.01311318599737308,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent neurons have a lower fraction with detectable Gria4 expression using a prespecified zero-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7442324124181146,
+     "CES": 0.12829141973802552,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Gria4 expression is reduced within OPCs in plaque_adjacent relative to plaque_distant, consistent with altered glutamatergic responsiveness near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.023611859838274928,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gria4 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.007869268249815434,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Gria4 is enriched in OPCs relative to the full non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gria4 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.007805059169349644,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Gria4 expression exceeds that of nearby non-OPC cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gria4 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.5077035699551132,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess whether Gria4 distinguishes OPCs from mature oligodendrocytes rather than merely marking their shared lineage."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gria4 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.365,
+         "stat": 0.008607455482458719,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Gria4 covaries positively with the OPC identity program, complementing the already executed between-cell and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.031122215876641917,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Gria4 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": -0.02196150517219388,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Gria4 expression within OPCs near plaques."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.865,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether OPC abundance also differs between niches, without treating abundance as gene-specific evidence."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Gria4>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": -0.04037262640128118,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the fraction of OPCs with detectable Gria4 expression is lower near plaques, complementing the expression-level comparison."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.031122215876641917,
+     "CES": 1.5069294891650502,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Gria4 is downregulated in plaque-adjacent MOL relative to plaque-distant MOL, reflecting altered oligodendroglial glutamatergic signaling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8437660181964447,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gria4 in MOL vs OPC (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.006213482857101545,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Determine whether Gria4 is enriched in mature oligodendrocytes relative to their lineage-matched precursor population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gria4 in MOL vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 0.695,
+         "stat": -0.002965476687767322,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Test whether MOL Gria4 expression exceeds that of nearby neurons rather than reflecting neuronal neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gria4 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": -0.032702269016714074,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Assess whether Gria4 tracks the MOL identity program within MOL, supporting an intrinsic identity-associated signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8437660181964447,
+     "CES": 0.07377796936294205,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Gria4 is downregulated within plaque-adjacent astrocytes relative to plaque-distant astrocytes, consistent with altered astrocytic AMPA-receptor signaling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gria4 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4883604189675607,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Gria4 discriminates Astro from the full set of alternative cell types without excluding potentially stronger expressers."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gria4 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.012519763969728601,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds nearby non-Astro expression, directly challenging neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gria4 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.09010702166730993,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Determine whether Gria4 tracks the Astro identity program within Astro rather than merely reflecting a shared local state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Gria4 is expressed in a neural-lineage subset within Other and is downregulated in those cells in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.028915662650602407,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gria4 in Other vs ['Endo', 'Micro', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.005795090127545033,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": [
+           "Endo",
+           "Micro",
+           "Pericyte"
+          ]
+         },
+         "why": "Tests enrichment over non-neural populations without requiring Other to out-express established neural cell types."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gria4 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.04,
+         "stat": 0.020457233983735848,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Tests whether Gria4 tracks a coherent target-cell expression program rather than isolated signal, while recognizing that Other may lack a unified identity."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gria4 in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.002826585529776883,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Gria4 is enriched within Other relative to nearby cells, directly challenging spatial bleed from neural neighbors."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gria4 separates Other from ['Astro', 'MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.5061233937013294,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": [
+           "Astro",
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess per-unit discrimination from glial alternatives, complementing the existing vascular/immune specificity and neural-program evidence."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.9157646132651054,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Gria4 in Other, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.825,
+         "stat": 0.013968682110125013,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether Gria4 expression in Other is lower plaque-adjacent than plaque-distant."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Other with Gria4>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": 0.03605253605253605,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Determine whether the fraction of Other cells with detectable Gria4 is reduced near plaques, complementing the expression-level comparison."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Other fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.18895970892138664,
+         "gene_involving": false,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measure overall Other abundance independently of Gria4 to distinguish cell-type abundance changes from gene-state evidence."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9157646132651054,
+     "CES": 0.038216142377028264,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N2_cell_to_niche"
+    }
+   ],
+   "CES": 1.5069294891650502,
+   "p_best": 0.031122215876641917,
+   "CES_iter1": 0.12829141973802552,
+   "n_chains": 5,
+   "best_chain": "OPC->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "At cell resolution, local contrast (k=10), specificity and marker AUROC were more informative than program coexpression; retain targeted comparisons such as OPC versus MOL.",
+    "Require both gene-to-cell and cell-to-niche evidence: state and gene-high-fraction contrasts separated chains that gene-to-cell scores alone could not.",
+    "With only 2 units and 2 sections, interpret regional evidence cautiously; abundance is a contextual, non-gene-specific check, not direct support for a gene\u2013niche link."
+   ],
+   "cost_usd": 0.135828,
+   "secs": 297.6
+  }
+ },
+ "CES": 1.5069294891650502,
+ "best_chain": "OPC->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

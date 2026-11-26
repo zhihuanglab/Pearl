@@ -1,0 +1,575 @@
+{
+ "run_id": "screen1_ADG_Mob3b_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Mob3b",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Mob3b is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Mob3b_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Mob3b",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mob3b is associated with a homeostatic Micro state that is reduced in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6025343344383498,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mob3b in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.965,
+         "stat": -0.005127802528702024,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Mob3b is enriched in Micro rather than broadly expressed across other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mob3b in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.006475307753417455,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to distinguish intrinsic enrichment from shared spatial signal or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mob3b separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": 0.4960851701327951,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Micro by Mob3b rather than relying only on differences in average expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mob3b ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.28,
+         "stat": 0.018249790789637628,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Mob3b covaries with the Micro identity program within Micro cells rather than relying on between-cell-type enrichment."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014733359904344361,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Mob3b in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.61,
+         "stat": 0.0034283999017033244,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Mob3b expression is lower in plaque-adjacent Micro cells than in distant Micro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures changes in Micro representation independently of Mob3b, separating abundance effects from within-cell-type state effects."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Mob3b>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.505,
+         "stat": 0.0017927365255609538,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer plaque-adjacent Micro cells have detectable Mob3b expression without selecting an arbitrary high-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6025343344383498,
+     "CES": 0.22001820048378337,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mob3b is preferentially associated with Neuron cells and is downregulated within neurons in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7574147357823053,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mob3b in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": -0.003172348927284267,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test whether Mob3b expression is higher in Neuron cells than in the full non-neuronal population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mob3b separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.625,
+         "stat": 0.49950838024703176,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Mob3b consistently discriminates Neuron from other cells within individual units."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mob3b in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.785,
+         "stat": -0.0011443922877055039,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal enrichment persists relative to adjacent non-neuronal cells, challenging a shared-neighborhood or bleed explanation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7574147357823053,
+     "CES": 0.1206662497740949,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mob3b is associated with mature oligodendrocytes and is downregulated within MOL in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.014426523297491039,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mob3b in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.011072193125360102,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Mob3b is enriched in MOL relative to the other cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mob3b separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": 0.5058540356505277,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Determine whether Mob3b discriminates mature oligodendrocytes from their precursor population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mob3b in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.009383069583832334,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL enrichment persists against nearby non-MOL cells, challenging neighborhood bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mob3b ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.115,
+         "stat": 0.03860509048120327,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Mob3b covaries with the MOL identity program within MOL cells, complementing the existing between-cell-type and spatial comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.6998817807201243,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Mob3b in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.77,
+         "stat": 0.007224868986471861,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Mob3b expression within MOL in plaque-adjacent versus plaque-distant regions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.65,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures MOL composition changes, which cannot by themselves establish within-MOL Mob3b downregulation."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of MOL with Mob3b>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.69,
+         "stat": 0.006600456056485071,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent MOL contain a smaller fraction of Mob3b-expressing cells using a prespecified zero-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6998817807201243,
+     "CES": 0.1549753118669288,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mob3b is associated with OPC identity and is downregulated within OPCs in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.053306972072976855,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mob3b in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.305,
+         "stat": 0.0015893682507247923,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Mob3b is enriched in OPCs relative to the broader cellular population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mob3b separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": 0.49414596434947233,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess whether Mob3b distinguishes OPCs from mature oligodendrocytes rather than merely marking their shared lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mob3b in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.245,
+         "stat": 0.0014985213960077273,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds that of nearby non-OPC cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mob3b ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.05547627458871498,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Mob3b covaries with the OPC identity program within OPCs, providing evidence distinct from between-cell-type enrichment."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.09824897400820794,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Mob3b in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.14,
+         "stat": -0.013604950382653061,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted decrease in Mob3b within OPCs rather than a change driven by OPC abundance."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.855,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether plaque proximity changes OPC representation, a gene-independent alternative to the proposed state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Mob3b>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.045,
+         "stat": -0.02127659574468085,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the predicted downregulation includes fewer OPCs with detectable Mob3b rather than only lower expression among expressing cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.09824897400820794,
+     "CES": 1.0076719761678061,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mob3b is downregulated within plaque-adjacent Astro cells relative to plaque-distant Astro cells as part of a plaque-associated reactive-state transition.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5172742160873607,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mob3b in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.38,
+         "stat": 0.0011845111736094541,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Mob3b expression is higher in Astro cells than in the remaining cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mob3b in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.46,
+         "stat": 0.0002063257787056364,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro cells retain higher Mob3b expression than nearby non-Astro cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mob3b separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.72,
+         "stat": 0.49927030643580983,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Mob3b consistently discriminates Astro from non-Astro cells rather than showing only a mean-expression difference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mob3b ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.65,
+         "stat": -0.018584931670438933,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Mob3b positively tracks the Astro identity program within Astro cells despite lacking between-cell-type specificity."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5172742160873607,
+     "CES": 0.2862791687783484,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.0076719761678061,
+   "p_best": 0.09824897400820794,
+   "CES_iter1": 0.22001820048378337,
+   "n_chains": 5,
+   "best_chain": "OPC->plaque_adjacent",
+   "best_iteration": 4,
+   "lessons": [
+    "At cell resolution, combine local contrast with lineage-matched AUROC (MOL versus OPC); broad all-other comparisons and program coexpression capture different signals.",
+    "Evaluate both chain links: strong cell identity evidence need not imply niche association, and cell abundance alone is not gene-specific niche evidence.",
+    "With only 2 units and 2 sections, prioritize cross-unit consistency and treat isolated low p-values as exploratory rather than broadly generalizable."
+   ],
+   "cost_usd": 0.136794,
+   "secs": 287.5
+  }
+ },
+ "CES": 1.0076719761678061,
+ "best_chain": "OPC->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

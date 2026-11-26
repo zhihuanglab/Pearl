@@ -1,0 +1,452 @@
+{
+ "run_id": "screen1_ADG_Fam20c_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Fam20c",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Fam20c is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Fam20c_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Fam20c",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fam20c is upregulated in plaque-adjacent Micro cells as part of a reactive secretory and extracellular-remodeling program.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fam20c in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.04022004544609008,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Fam20c is elevated in Micro rather than broadly expressed across other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fam20c in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.037486249987381697,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to test whether local tissue expression or neighborhood bleed explains the signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Fam20c separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5166736568897636,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Measure per-unit discrimination of Micro from other cells without selecting a potentially favorable narrow reference."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.006638297872340426,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Fam20c in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.11795386200178419,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Fam20c is elevated within plaque-adjacent Micro rather than merely reflecting more Micro cells."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Fam20c in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.39,
+         "stat": 0.010274186949741165,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Fam20c expression in Micro declines with distance from the plaque-adjacent niche, supporting spatially localized reactivity."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures Micro enrichment independently of Fam20c so abundance changes can be distinguished from within-Micro state changes."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Fam20c>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.10083275503122831,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Comparing the fraction of Micro cells with detectable Fam20c distinguishes broadly distributed expression from a mean shift driven by a small high-expressing subset, independently of Micro abundance."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.006638297872340426,
+     "CES": 2.1779432639172747,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fam20c is elevated in plaque-adjacent astrocytes as part of a reactive secretory and extracellular-matrix remodeling state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.08287645600411658,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fam20c in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.012091431779632345,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Fam20c expression is higher in astrocytes than in the overall non-astrocyte population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fam20c in Astro vs adjacent ['Endo', 'Micro', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.775,
+         "stat": -0.00442254758663883,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "Endo",
+           "Micro",
+           "Pericyte"
+          ],
+          "k": 10
+         },
+         "why": "Test whether astrocyte expression exceeds nearby inflammatory and vascular competitors, challenging neighborhood bleed as an explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Fam20c separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.635,
+         "stat": 0.49913160363803805,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Fam20c consistently discriminates astrocytes within units rather than showing only an outlier-driven expression increase."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.08287645600411658,
+     "CES": 1.081568828674665,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fam20c is elevated in plaque-adjacent MOL as part of a secretory-pathway response to local myelin and extracellular-matrix injury.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9924433249370277,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fam20c in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.019245719367864907,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Fam20c is elevated in MOL rather than broadly expressed across other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fam20c in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0162794591257485,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL expression exceeds that of nearby non-MOL cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Fam20c separates MOL from OPC (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4815859037146019,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Determine whether Fam20c preferentially identifies mature oligodendrocytes over their precursor population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Fam20c ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.051446045916530854,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Compare Fam20c expression with the MOL identity program within MOL cells to distinguish identity coupling from a broadly shared or state-dependent signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9924433249370277,
+     "CES": 0.003294284937540929,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fam20c is enriched in Endo and increases within plaque-adjacent endothelial cells as part of a secretory and extracellular-matrix remodeling response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9827586206896552,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fam20c in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.011569572368025444,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Fam20c is enriched in Endo relative to the overall non-endothelial population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fam20c in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.013727848547580208,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether endothelial Fam20c expression exceeds that of nearby non-endothelial cells, challenging neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Fam20c separates Endo from Pericyte (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.48058097060581006,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Assess whether Fam20c distinguishes Endo from Pericyte rather than merely marking a shared vascular-associated compartment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9827586206896552,
+     "CES": 0.007553137890445812,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fam20c is associated with Pericyte cells and is upregulated within them in plaque_adjacent relative to plaque_distant regions, consistent with a plaque-associated extracellular-matrix remodeling state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.01903587198481918,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fam20c in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.405,
+         "stat": 0.0026839787038507174,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Fam20c is elevated in Pericytes relative to the overall non-Pericyte population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fam20c in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.345,
+         "stat": 0.0020693984349617403,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Pericytes retain elevated Fam20c relative to adjacent non-Pericyte cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Fam20c separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5194190293941899,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Determine whether Fam20c distinguishes Pericytes from a closely associated vascular cell type rather than reflecting shared vascular expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Fam20c ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.21,
+         "stat": 0.012824525440764376,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Determine whether Fam20c tracks the Pericyte identity program within Pericytes, beyond its weak discrimination from Endo."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.01903587198481918,
+     "CES": 1.7204272244697063,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.1779432639172747,
+   "p_best": 0.006638297872340426,
+   "CES_iter1": 2.1779432639172747,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Use complementary cell-assignment tests: pairwise AUROC can be informative when all-other specificity and local contrast are weak, but does not establish broad specificity.",
+    "Test niche association separately: region-based state and gene-high-fraction tests were informative where distance gradient was not; abundance is contextual, not gene-specific.",
+    "Require both cell-assignment and niche evidence for a complete chain; with only 2 units and 2 sections, prioritize replication checks over aggregate evidence scores."
+   ],
+   "cost_usd": 0.111592,
+   "secs": 247.6
+  }
+ },
+ "CES": 2.1779432639172747,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

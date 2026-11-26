@@ -1,0 +1,537 @@
+{
+ "run_id": "screen1_ADG_Foxo1_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Foxo1",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Foxo1 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Foxo1_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Foxo1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Foxo1 is associated with a quiescent endothelial program whose expression is reduced within Endo cells in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.32313590836273426,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Foxo1 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.34,
+         "stat": 0.0018148359135523873,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Foxo1 is enriched in endothelial cells rather than broadly expressed across the tissue."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Foxo1 in Endo vs adjacent Pericyte (spin null, gene map rotated)",
+         "p": 0.155,
+         "stat": 0.0054405125709624785,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte",
+          "k": 15
+         },
+         "why": "Compare Endo with spatially adjacent pericytes to challenge a vascular-neighborhood bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Foxo1 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.715,
+         "stat": -0.0006392737575084269,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Determine whether Foxo1 tracks the endothelial identity program within Endo cells rather than merely differing between cell populations."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Foxo1 separates Endo from all_other (spin null, gene map rotated)",
+         "p": 0.63,
+         "stat": 0.4987523763351634,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Foxo1 consistently discriminates Endo from the full non-Endo population despite weak mean-expression and coexpression evidence."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01248,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Foxo1 in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.04,
+         "stat": -0.018976350855383857,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Foxo1 within Endo cells in plaque-adjacent versus plaque-distant regions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether regional differences involve Endo abundance rather than, or alongside, a within-Endo expression change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Endo with Foxo1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.065,
+         "stat": -0.02436644365867535,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer plaque-adjacent Endo cells have detectable Foxo1, using a zero threshold rather than an unsupported high-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.32313590836273426,
+     "CES": 0.4906147784810435,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Foxo1 is associated with Pericyte identity or state and is downregulated within Pericyte cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4510044807390763,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Foxo1 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.705,
+         "stat": -0.0009575257627917819,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Foxo1 is enriched in Pericyte cells relative to the broader cellular population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Foxo1 separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.2,
+         "stat": 0.5033466572314392,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Test whether Foxo1 distinguishes Pericyte from Endo rather than merely marking a shared vascular compartment."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Foxo1 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.75,
+         "stat": -0.0015863613307828134,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Pericyte Foxo1 enrichment persists against nearby non-Pericyte cells, challenging neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Foxo1 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.895,
+         "stat": -0.05653384334470237,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Foxo1 positively covaries with the Pericyte identity program within Pericyte cells, a relationship not assessed by the existing between-cell-type contrasts."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4510044807390763,
+     "CES": 0.3458191433757222,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated microglial state remodeling is accompanied by lower Foxo1 expression within Micro cells in plaque_adjacent than in plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.992430441898527,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Foxo1 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": -0.009633838824541857,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Foxo1 expression is enriched in Micro relative to the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Foxo1 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.010949237695057835,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Foxo1 expression than nearby non-Micro cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Foxo1 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.49199722551743336,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Evaluate per-unit discrimination of Micro by Foxo1 rather than relying solely on mean-expression enrichment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Foxo1 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.06018933520495359,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Foxo1 positively tracks the Micro identity program rather than merely showing nonspecific expression across cell types."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.992430441898527,
+     "CES": 0.003299922608434252,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Foxo1 is reduced in plaque-adjacent Neuron cells relative to plaque-distant Neuron cells, consistent with altered neuronal metabolic and stress-response regulation.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5245961217072976,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Foxo1 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.645,
+         "stat": -0.001151453094139096,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Foxo1 is enriched in neurons relative to the full non-neuronal population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Foxo1 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.365,
+         "stat": 0.0009097056576125801,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare neurons with nearby non-neuronal cells to test whether enrichment persists after controlling for the local spatial environment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Foxo1 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.7,
+         "stat": -0.020647008944870645,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Foxo1 tracks neuronal identity within neurons rather than merely varying with a metabolic or stress state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5245961217072976,
+     "CES": 0.28017492443446784,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Foxo1 is associated with an OPC progenitor-state program whose transcript abundance is reduced in plaque_adjacent OPCs relative to plaque_distant OPCs.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.14285642691236425,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Foxo1 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.18,
+         "stat": 0.004141225863113569,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Foxo1 is enriched in OPCs relative to the broader cellular population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Foxo1 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.105,
+         "stat": 0.506286571370184,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Foxo1 distinguishes progenitor OPCs from mature oligodendrocytes rather than reflecting a shared lineage signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Foxo1 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.865,
+         "stat": -0.03890124011261178,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Foxo1 tracks the OPC identity program within OPCs, supporting an intrinsic progenitor-program association."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Foxo1 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.085,
+         "stat": 0.003984637529298133,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Foxo1 is elevated in OPCs relative to nearby non-OPC cells, distinguishing intrinsic expression from neighbourhood-associated signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.15095406360424027,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Foxo1 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.16,
+         "stat": -0.014987161347789118,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Foxo1 transcript abundance within OPCs is lower near plaques than in the matched distant niche."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Foxo1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.08,
+         "stat": -0.025151567147105928,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether reduced Foxo1 abundance is accompanied by a smaller fraction of OPCs with detectable expression, rather than only a shift in expression intensity."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.89,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Distinguishes a change in OPC representation from the hypothesized within-OPC gene-state change without treating abundance as gene-specific evidence."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.15095406360424027,
+     "CES": 0.8211551915037902,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N2_cell_to_niche"
+    }
+   ],
+   "CES": 0.8211551915037902,
+   "p_best": 0.15095406360424027,
+   "CES_iter1": 0.4906147784810435,
+   "n_chains": 5,
+   "best_chain": "OPC->plaque_adjacent",
+   "best_iteration": 5,
+   "lessons": [
+    "For this 2-unit, 2-section cell-level design, pair plaque-adjacent versus plaque-distant state tests with abundance tests; abundance informs niche composition, not gene-specific localization.",
+    "Matched cell-type comparisons and local contrasts were more informative than broad specificity or program coexpression here; retain Endo\u2013Pericyte and OPC\u2013MOL comparisons for similar data.",
+    "Evaluate both links of each cell-to-niche chain: strong niche evidence cannot rescue weak gene-to-cell evidence, and chains lacking niche tests remain incomplete."
+   ],
+   "cost_usd": 0.126586,
+   "secs": 288.5
+  }
+ },
+ "CES": 0.8211551915037902,
+ "best_chain": "OPC->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

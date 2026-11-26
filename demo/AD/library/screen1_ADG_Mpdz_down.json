@@ -1,0 +1,537 @@
+{
+ "run_id": "screen1_ADG_Mpdz_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Mpdz",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Mpdz is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Mpdz_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Mpdz",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mpdz is reduced in plaque-adjacent Endo, consistent with impaired endothelial junctional organization near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mpdz separates Endo from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.48379412228034907,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Mpdz distinguishes Endo from the full set of alternative cell types rather than a selectively favorable comparator."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mpdz ~ Endo identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.11320082005234064,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Mpdz tracks the endothelial identity program within Endo, supporting intrinsic identity association rather than isolated state-dependent expression."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mpdz in Endo vs adjacent Pericyte (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.019235401370309952,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte",
+          "k": 10
+         },
+         "why": "Compare Endo with nearby Pericyte to challenge shared vascular-neighborhood expression or spatial bleed as an explanation."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014755402359803793,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Mpdz in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.7,
+         "stat": 0.008195322289913175,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Mpdz expression is lower within plaque-adjacent Endo rather than reflecting different cell-type proportions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the alternative that plaque association reflects a change in endothelial abundance rather than Mpdz state."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Endo with Mpdz>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.53,
+         "stat": 0.003046255554195257,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether reduced Mpdz extends to fewer Endo with detectable expression, using zero as a non-data-selected detection threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mpdz is associated with Neuron identity and is reduced within neurons in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.006582278481012659,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mpdz in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.015300842044263366,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Mpdz expression is higher in neurons than in the remaining cell types."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mpdz ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.13,
+         "stat": 0.024812013161578186,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Mpdz tracks the neuronal identity program within neurons rather than behaving solely as a state-associated gene."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mpdz in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.01047805253288063,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Mpdz enrichment persists against nearby non-neuronal cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mpdz separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5228621202499362,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess replicate-aware neuronal discrimination across the full non-neuronal reference population without selecting a potentially favorable comparator."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.06615532118887824,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Mpdz in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.23,
+         "stat": -0.019040385384783337,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether neuronal Mpdz expression is lower in plaque-adjacent than plaque-distant regions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether neuronal fraction changes across the same regions, separating compositional effects from within-neuron expression changes."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Mpdz>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": -0.06123293929530009,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent regions contain a smaller fraction of neurons with detectable Mpdz expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.06615532118887824,
+     "CES": 1.1794352176892755,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mpdz is associated with astrocyte structural organization and is downregulated within Astro cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9091116274561684,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mpdz separates Astro from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.48523971421020623,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether higher Mpdz expression consistently discriminates Astro from other cell types at the unit level."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mpdz in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.79,
+         "stat": -0.0035613443862212934,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Astro with nearby non-Astro cells to distinguish cell-intrinsic enrichment from shared spatial signal or neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mpdz ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": -0.03440671844950568,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Mpdz tracks the Astro identity program within Astro cells rather than merely marking a regional state."
+        },
+        {
+         "tool": "specificity",
+         "test": "specificity: Mpdz in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": -0.009190835992286879,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Mpdz expression is elevated in Astro versus all other cells, despite the absence of rank-based discrimination or identity-program coexpression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9091116274561684,
+     "CES": 0.041382787612131364,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mpdz is associated with mature oligodendrocyte junctional organization and is downregulated within MOL cells in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9330100030312216,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mpdz in MOL vs OPC (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.010563797202192068,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Test whether Mpdz is elevated in mature oligodendrocytes relative to their precursor alternative."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mpdz in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.81,
+         "stat": -0.0041510073956372955,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL expression exceeds adjacent non-MOL expression, addressing neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mpdz ~ MOL identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.07646996196662303,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Mpdz tracks the MOL identity program within MOL cells rather than merely marking a spatially restricted state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mpdz separates MOL from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4854624494017883,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Mpdz consistently ranks higher in MOL than across the remaining cell types using per-unit discrimination."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9330100030312216,
+     "CES": 0.03011370004988396,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mpdz is expressed in OPCs and decreases within plaque-adjacent OPCs relative to plaque-distant OPCs as their synaptic signaling state changes.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.0840748555178424,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mpdz in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.375,
+         "stat": 0.0016516009723483022,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Mpdz is enriched in OPCs against the overall cellular background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mpdz in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.26,
+         "stat": 0.002917935488087572,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds nearby non-OPC expression, addressing neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mpdz separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.5107309068735861,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess whether Mpdz distinguishes OPCs from a closely related mature lineage rather than merely marking oligodendroglial cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mpdz ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": -0.03977919122049511,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Mpdz positively tracks a multi-marker OPC identity program within OPCs, complementing the existing between-cell-type comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.0840748555178424,
+     "CES": 1.0753338703452648,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.1794352176892755,
+   "p_best": 0.06615532118887824,
+   "CES_iter1": 0.0,
+   "n_chains": 5,
+   "best_chain": "Neuron->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "At cell resolution, concordant specificity, AUROC and local contrast were more informative than program coexpression; assess replication across the 2 units/2 sections.",
+    "Comparator choice mattered: OPC-versus-MOL AUROC was informative where OPC-versus-all-other tests were weak; narrow contrasts do not establish broad specificity.",
+    "For plaque-adjacent chains, separate gene-dependent regional tests from cell abundance: abundance alone cannot support a gene-to-niche link, and N1-only chains lack that link."
+   ],
+   "cost_usd": 0.129892,
+   "secs": 279.0
+  }
+ },
+ "CES": 1.1794352176892755,
+ "best_chain": "Neuron->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

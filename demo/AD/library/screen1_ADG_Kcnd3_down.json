@@ -1,0 +1,564 @@
+{
+ "run_id": "screen1_ADG_Kcnd3_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Kcnd3",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Kcnd3 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Kcnd3_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Kcnd3",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Kcnd3 is neuron-associated and is downregulated within neurons in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.22634117803761383,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Kcnd3 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.785,
+         "stat": -0.0023216240088689936,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Compare neuronal Kcnd3 expression with all non-neuronal cells to test the broad neuron-association claim."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Kcnd3 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.007968960671908507,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal enrichment persists against nearby non-neuronal cells rather than reflecting shared spatial signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Kcnd3 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.08,
+         "stat": 0.5049625338415,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit neuronal discrimination to check that enrichment is not driven solely by a small number of high-expression cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Kcnd3 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.345,
+         "stat": 0.0008564898587967606,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Kcnd3 positively tracks the neuronal identity program within neurons rather than reflecting neighbourhood signal or an unrelated state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.552506066437955,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Kcnd3 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.62,
+         "stat": 0.005219348524857233,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether neuronal Kcnd3 expression is lower adjacent to plaques than in the explicitly hypothesized distant comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests neuronal composition separately so an abundance shift is not mistaken for within-neuron Kcnd3 downregulation."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Kcnd3>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.355,
+         "stat": -0.009865227571240934,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer neurons have detectable Kcnd3 near plaques, distinguishing reduced expression prevalence from a change limited to expression magnitude."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.552506066437955,
+     "CES": 0.2576629491250875,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent OPCs downregulate Kcnd3 relative to plaque-distant OPCs as part of a local change in their excitability and differentiation state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.009311497326203209,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Kcnd3 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": 0.009111559583005288,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess broad OPC enrichment without excluding potentially higher-expressing cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Kcnd3 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.010994936457179652,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds nearby non-OPC expression, challenging neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Kcnd3 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5161462100176429,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess per-unit discrimination of OPCs from mature oligodendrocytes rather than merely shared lineage expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Kcnd3 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.07204816080034239,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Kcnd3 tracks the OPC identity program within OPCs, complementing the existing between-cell-type and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.9103740568309521,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Kcnd3 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.96,
+         "stat": 0.035855878167517,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Kcnd3 expression is lower in plaque-adjacent OPCs than in plaque-distant OPCs."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Kcnd3>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.88,
+         "stat": 0.03827785403797758,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether downregulation includes a reduced fraction of Kcnd3-expressing OPCs using a fixed expression-positive threshold."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.895,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Checks altered OPC representation as an alternative or accompanying regional change, without treating abundance as direct evidence of Kcnd3 regulation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9103740568309521,
+     "CES": 0.04078012697679185,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Kcnd3 is reduced within mature oligodendrocytes in plaque_adjacent relative to plaque_distant regions, consistent with plaque-associated oligodendroglial dysfunction.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8832135477686656,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Kcnd3 in MOL vs ['Neuron', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": -0.011137209205739948,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": [
+           "Neuron",
+           "OPC"
+          ]
+         },
+         "why": "Test MOL enrichment against neuronal expression and the oligodendrocyte precursor alternative."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Kcnd3 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.845,
+         "stat": -0.0027416896899059022,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL expression exceeds nearby non-MOL expression rather than reflecting neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Kcnd3 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.87,
+         "stat": -0.025828660246032153,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Assess whether Kcnd3 positively tracks the MOL identity program within MOL cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8832135477686656,
+     "CES": 0.05393427784398904,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated astrocyte remodeling reduces Kcnd3 expression within Astro cells in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6677523409587348,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Kcnd3 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.685,
+         "stat": -0.0009039473239416465,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Kcnd3 is enriched in Astro relative to the full non-Astro population rather than relying on a favorable restricted comparator."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Kcnd3 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.05166559702026114,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Kcnd3 tracks the Astro identity program within Astro cells, supporting an intrinsic association rather than isolated signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Kcnd3 in Astro vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 0.505,
+         "stat": 2.9840454070980606e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Compare Astro with spatially adjacent Neuron cells to challenge neuronal signal bleed as an alternative explanation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6677523409587348,
+     "CES": 0.1753845807851686,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Kcnd3 is expressed in Pericyte cells and is downregulated within those cells in plaque_adjacent relative to plaque_distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.27362656949340514,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Kcnd3 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.61,
+         "stat": -2.2471580808362812e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assess broad Pericyte enrichment without excluding potentially stronger expression in other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Kcnd3 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.755,
+         "stat": -0.0026724827981165398,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Pericyte expression exceeds nearby non-Pericyte expression, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Kcnd3 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.125,
+         "stat": 0.02140446096794861,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Determine whether Kcnd3 tracks the Pericyte identity program within Pericyte cells rather than an unrelated state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8877375575117123,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Kcnd3 in Pericyte, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.965,
+         "stat": 0.03671819247228547,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Kcnd3 within Pericytes in plaque-adjacent versus plaque-distant niches."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Pericyte fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.82,
+         "stat": -0.0027150512661412857,
+         "gene_involving": false,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Pericyte representation changes between the same niches, separating composition from gene-specific state."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Pericyte with Kcnd3>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.89,
+         "stat": 0.03681549844323673,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer plaque-adjacent Pericytes express detectable Kcnd3, complementing the expression-level comparison without an arbitrary positive cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8877375575117123,
+     "CES": 0.05171540603493414,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N2_cell_to_niche"
+    }
+   ],
+   "CES": 0.2576629491250875,
+   "p_best": 0.552506066437955,
+   "CES_iter1": 0.2576629491250875,
+   "n_chains": 5,
+   "best_chain": "Neuron->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, local contrast and a close-lineage comparison (OPC versus MOL) were more informative than program coexpression; retain complementary tests rather than relying on one tool.",
+    "For chains with niche tests, cell-to-niche evidence was the bottleneck; abundance is contextual, not gene-specific, and 2 units across 2 sections warrant cautious interpretation.",
+    "MOL and Astro lacked cell-to-niche tests, so their gene-to-cell results alone cannot evaluate a complete plaque-adjacent chain."
+   ],
+   "cost_usd": 0.13264399999999998,
+   "secs": 293.0
+  }
+ },
+ "CES": 0.2576629491250875,
+ "best_chain": "Neuron->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

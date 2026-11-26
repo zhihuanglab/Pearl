@@ -1,0 +1,523 @@
+{
+ "run_id": "screen1_ADG_Pde3a_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Pde3a",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Pde3a is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Pde3a_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Pde3a",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Pde3a is preferentially expressed in Pericyte cells and is upregulated within those cells in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.557673586742433,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Pde3a in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.805,
+         "stat": -0.0018584764632893006,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Pde3a is preferentially expressed in Pericyte cells across the full cell-type background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Pde3a in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.68,
+         "stat": -0.0018872186709829309,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Pericyte expression exceeds that of nearby non-Pericyte cells, arguing against neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Pde3a separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.375,
+         "stat": 0.5041075884768604,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Determine whether Pde3a distinguishes Pericyte from Endo rather than merely marking a shared vascular compartment."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.5914285714285714,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Pde3a in Pericyte, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.575,
+         "stat": 0.005926094595633841,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Pde3a is higher within plaque-adjacent pericytes than within distant pericytes."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Pericyte fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.8,
+         "stat": -0.0027150512661412857,
+         "gene_involving": false,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether pericyte enrichment accompanies or substitutes for the proposed expression-state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Pde3a in Pericyte vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.48,
+         "stat": 0.008311892842365998,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether pericyte Pde3a expression declines with distance from the plaque-adjacent region without selecting a favorable distance cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5914285714285714,
+     "CES": 0.22809769889335788,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Pde3a is associated with Endo cells and is upregulated within Endo cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.13323083879719647,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Pde3a in Endo vs Pericyte (spin null, gene map rotated)",
+         "p": 0.08,
+         "stat": 0.007992164590388547,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Directly distinguish endothelial expression from the plausible alternative of mural-cell expression."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Pde3a separates Endo from all_other (spin null, gene map rotated)",
+         "p": 0.635,
+         "stat": 0.4984805193720647,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Measure whether Pde3a consistently discriminates Endo from the full non-Endo population within units."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Pde3a in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.29,
+         "stat": 0.0036926347672648174,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Endo expression exceeds that of spatially adjacent non-Endo cells rather than reflecting neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Pde3a ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.08,
+         "stat": 0.057561533372872196,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Compare Pde3a expression with the Endo identity program within Endo cells to test intrinsic identity association beyond the existing between-cell comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.018903233447826604,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Pde3a in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.15,
+         "stat": 0.02905452198208848,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Pde3a is upregulated within Endo cells in the claimed region relative to the specified control."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Endo with Pde3a>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.285,
+         "stat": 0.028384908432294617,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the state difference extends to a larger fraction of Pde3a-expressing Endo cells rather than only elevated expression in a few cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether Endo enrichment provides a compositional alternative to, or accompanies, a within-Endo expression change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Pde3a in Endo vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.7,
+         "stat": -0.00604172102184506,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Test whether Pde3a expression within Endo declines with distance from plaque-adjacent regions without selecting an arbitrary distance cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.13323083879719647,
+     "CES": 0.875395237858766,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Pde3a marks a vascular smooth-muscle-like population within Other whose Pde3a expression is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6251463707472807,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Pde3a in Other vs all_other (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.012569093922220671,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Pde3a is elevated in Other relative to the full cellular background."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Pde3a separates Other from ['Endo', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.455,
+         "stat": 0.4966558350021323,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": [
+           "Endo",
+           "Pericyte"
+          ]
+         },
+         "why": "Test whether Pde3a distinguishes Other from related vascular populations rather than marking vascular cells generally."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Pde3a in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.47,
+         "stat": 0.0003219156208689813,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Assess whether Pde3a remains elevated in Other compared with spatially adjacent reference cells, challenging neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Pde3a ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": -0.05239399189510182,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Test whether Pde3a covaries with the Other identity program within Other cells, providing evidence distinct from between-cell-type and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6251463707472807,
+     "CES": 0.20401828575125183,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Pde3a is expressed in an astrocytic signaling state that is increased in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5877113021487237,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Pde3a in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.315,
+         "stat": 0.008075971664632663,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess broad Astro enrichment rather than relying solely on a favourable narrow comparator."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Pde3a separates Astro from ['MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": 0.49451936351164216,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Determine whether Pde3a distinguishes Astro from other macroglial populations using per-unit discrimination."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Pde3a in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.885,
+         "stat": -0.006773838098121086,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds nearby non-Astro expression, addressing shared local exposure and neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Pde3a ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.68,
+         "stat": -0.02504659275316078,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Pde3a covaries with the Astro identity program within Astro cells, complementing the unsuccessful between-cell-type and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5877113021487237,
+     "CES": 0.23083595738220272,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Pde3a is elevated in plaque-adjacent OPCs relative to plaque-distant OPCs, consistent with altered cyclic-nucleotide regulation in a plaque-associated progenitor state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.15689655172413794,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Pde3a in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.105,
+         "stat": 0.009384191923185285,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Pde3a is elevated in OPCs relative to other cellular sources rather than broadly expressed outside OPCs."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Pde3a separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.525,
+         "stat": 0.49991200562723326,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Measure per-unit discrimination of OPCs from mature oligodendrocytes to test progenitor-associated rather than shared oligodendroglial expression."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Pde3a in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.13,
+         "stat": 0.005956720300225373,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 8
+         },
+         "why": "Test whether OPC expression exceeds nearby non-OPC expression, addressing local cellular sources and neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.15689655172413794,
+     "CES": 0.8043866012418437,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.875395237858766,
+   "p_best": 0.13323083879719647,
+   "CES_iter1": 0.22809769889335788,
+   "n_chains": 5,
+   "best_chain": "Endo->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "Targeted comparisons mattered: Endo-versus-Pericyte specificity and OPC all-other specificity/local contrast were more informative than their marker-AUROC tests.",
+    "Endo niche abundance was informative but gene-independent; gene-dependent state, high-fraction, and distance tests added little niche evidence here.",
+    "With only 2 units and 2 sections, avoid overgeneralizing tool rankings; Other, Astro, and OPC lacked N2 tests, leaving their niche links unassessed."
+   ],
+   "cost_usd": 0.132204,
+   "secs": 269.5
+  }
+ },
+ "CES": 0.875395237858766,
+ "best_chain": "Endo->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

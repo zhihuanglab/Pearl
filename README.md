@@ -1,0 +1,132 @@
+# Pearl
+
+Pearl verifies hierarchical biological hypotheses on spatial and single-cell omics data.
+
+A hypothesis is often stated coarsely: *a gene is associated with a niche, a phenotype, age or a species difference*. The
+mechanism behind it is hierarchical: the gene acts in a particular cell type, the cell type changes in a particular niche, and the
+niche tracks the endpoint. Pearl searches the data for these hidden levels, tests every link with published statistics, and
+returns a **chain evidence score (CES)** together with the full evidence chain.
+
+```
+gene ──N1──> cell type ──N2──> niche ──N3──> phenotype / time / species
+```
+
+- Over *T* iterations an LLM agent proposes one chain per iteration. It sees only the gene, the endpoint, the label names in the
+  dataset, its own earlier test results and the skill memory. It never sees expression values.
+- Inside each node, the agent chooses 3–6 tests and their comparison objects over up to 3 rounds. Every executed test counts,
+  failures included.
+- Scoring:
+  - **node *P*** = harmonic mean *P* of all tests at the node.
+  - **chain *P*** = the largest node *P* (intersection–union: the weakest link decides).
+  - **CES** = −log10 of the best chain *P*.
+  - A chain is abandoned as soon as one node is weaker than the best chain so far.
+- Optional **negative controls** run the same search on data with one link broken (the gene map rotated or permuted, or the
+  phenotype, time or compartment labels permuted). The **margin** is CES on the real data minus the best control CES.
+- A **skill memory**, stored under a key you choose, carries each test's track record and short lessons from one hypothesis to
+  the next.
+- The **investigator** answers follow-up questions from the stored evidence chains of a dataset. It never re-runs a test.
+
+## Install
+
+```bash
+conda create -n pearl python=3.11 -y && conda activate pearl
+pip install -e ".[all]"          # core + Anthropic SDK + web app
+```
+
+## Quick start (Python)
+
+```python
+import pearl
+
+ds  = pearl.load_demo("AD")                         # STARmap PLUS, 13-month AD mouse brain; endpoint: plaque-adjacent niche
+llm = pearl.PearlLLM("openai", api_key="sk-...")     # or pearl.PearlLLM("anthropic", api_key="sk-ant-...")
+p   = pearl.Pearl(ds, llm=llm, skill="my_ad_study")  # the skill memory key
+
+res = p.verify(pearl.PearlHypothesis("Trem2", direction="up", niche="plaque_adjacent"), controls=True)
+print(res["CES"], res["best_chain"], res["margin"])
+
+# a free-text hypothesis is parsed into gene + direction (+ niche) by the same model
+res = p.verify("Apoe is induced in plaque-associated microglia")
+
+# live progress: every proposal, plan, test result and chain score is an event
+res = p.verify("Gfap", on_event=lambda e: print(e["event"], e.get("tool", ""), e.get("p", "")))
+
+# follow-up questions over the stored evidence (your runs plus the AD demo library of 87 genes)
+inv = pearl.PearlInvestigator(ds, llm, library_dirs=[pearl.library_dir("AD")], skill="my_ad_study")
+print(inv.ask("Which microglial genes have the strongest evidence near plaques, and how large are their control margins?")["answer"])
+```
+
+`pearl.chain_table(res)` flattens a result into one row per executed test.
+
+## Your own data
+
+```python
+ds = pearl.PearlDataset.from_h5ad(
+    "lung_xenium.h5ad",
+    cell_type="final_CT", niche="CNiche",          # labels
+    unit="patient", section="sample",               # biological replicate and tissue section
+    group="condition", phenotype_up="fibrosis", phenotype_down="unaffected",   # -> phenotype endpoint
+    counts_layer="counts", spatial_key="spatial")
+```
+
+| You map | Task | Chain |
+|---|---|---|
+| `niche` only | A, niche endpoint | gene → cell type → niche |
+| `group` + `phenotype_up/down` | B, phenotype endpoint | gene → cell type → niche → phenotype |
+| `time` | C, time endpoint | gene → cell type → niche → time |
+| `species` + `time` | S, cross-species | gene → cell type → developmental trajectory → conserved or divergent |
+
+- Data with coordinates (`obsm["spatial"]`, or `x`/`y` columns) uses the **spatial** test library. Its nulls are unit-level rank
+  tests when there are 4 or more units, otherwise spin (rotation) nulls within each section.
+- Without coordinates, Pearl uses the **single-cell** library. There the compartment is an organ or region, inference is at the
+  unit level, and pseudobulk DE uses pydeseq2 when raw counts are available.
+- Spot data with deconvolved proportions is supported through `proportions_key`.
+
+## Web app
+
+```bash
+pearl serve --port 8765     # open http://127.0.0.1:8765
+```
+
+- **Verify**
+  - Pick a reference dataset (the AD demo, or add your own .h5ad by path or upload and map its columns).
+  - Type a hypothesis, then watch the agent's optimisation live: chain score per iteration, each chain drawn node by node and
+    coloured by node *P*, every test with the agent's reasoning, and the log.
+- **Results**: every run is saved under `~/.pearl/runs/<run_id>/` (`result.json` and `events.jsonl`). Reopen or download any of them.
+- **Follow-up**: ask questions over the stored evidence chains of a dataset. Optionally compare with the same model answering
+  without Pearl's evidence.
+- **Skill memory**: create, inspect, reset or delete skill keys.
+
+The API key is entered under Settings (top right). It stays in the server's memory and is never written to disk;
+`OPENAI_API_KEY` / `ANTHROPIC_API_KEY` from the environment are used when set. The default models are `gpt-6.1-sol` (OpenAI,
+the model used in the paper) and `claude-opus-5-5` (Anthropic). Any OpenAI-compatible server works through Base URL.
+
+## Command line
+
+```bash
+pearl verify --dataset AD --gene Trem2 --niche plaque_adjacent --iterations 5 --controls --skill my_ad_study
+pearl verify --dataset data.h5ad --mapping '{"cell_type":"celltype","niche":"domain","unit":"sample"}' --text "Spp1 rises in macrophages in the tumour core"
+pearl ask --dataset AD "Is Ctsb supported in plaque-adjacent microglia?" --compare-prior
+pearl skills list | pearl skills show my_ad_study | pearl skills reset my_ad_study
+pearl runs --dataset AD
+```
+
+## Layout
+
+```
+pearl/
+  data.py          PearlDataset, .h5ad loader, shared statistics (spin nulls, one-sided p)
+  tools/           spatial.py (spatial test library), singlecell.py (single-cell + cross-species), resources/ (LIANA, CollecTRI)
+  controls.py      negative controls (NC_gene, NC_pheno, NC_time, NC_organ, NC_species)
+  agent.py         PearlAgent: chain proposal, node loop, HMP/IUT scoring, early abandonment, reflection
+  core.py          Pearl: verify(), parse_hypothesis(), result storage
+  skill.py         PearlSkillMemory: keyed skill memory
+  evidence.py      PearlEvidenceStore: queryable library of stored results
+  investigator.py  PearlInvestigator: follow-up questions
+  llm.py           PearlLLM: OpenAI-compatible and Anthropic providers, token and cost accounting
+  web/             FastAPI server + static front end (no build step)
+demo/AD/           demo dataset, the 19 literature hypotheses, and the stored evidence library (87 genes)
+tests/             offline tests with a scripted LLM (no API calls)
+```
+
+Run the tests with `cd tests && pytest -q`.

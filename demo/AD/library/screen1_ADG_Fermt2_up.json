@@ -1,0 +1,445 @@
+{
+ "run_id": "screen1_ADG_Fermt2_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Fermt2",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Fermt2 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Fermt2_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Fermt2",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fermt2 is elevated in plaque-adjacent Astro cells as part of an integrin-dependent adhesion and cytoskeletal remodeling state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005714285714285714,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fermt2 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.02961943419912846,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Fermt2 is elevated in Astro relative to the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fermt2 in Astro vs adjacent ['Endo', 'Micro', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.021110113515657617,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "Endo",
+           "Micro",
+           "Pericyte"
+          ],
+          "k": 10
+         },
+         "why": "Challenge neighbourhood bleed by comparing Astro expression with nearby microglial and vascular cells that could contribute adhesion-associated signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Fermt2 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.0818244785153731,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Fermt2 tracks the Astro identity program within Astro cells, distinguishing identity-linked expression from a more independent state signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Fermt2 separates Astro from ['MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.5107003797103642,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess whether Fermt2 consistently discriminates Astro from other nonimmune glial cell types rather than reflecting a broadly shared glial program."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01481523853106052,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Fermt2 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.875,
+         "stat": -0.01927628296521082,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "The matched cell-type contrast directly tests whether Fermt2 is elevated in plaque-adjacent Astro cells relative to a distant baseline."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Fermt2 in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.74,
+         "stat": -0.014105396930571713,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "A decline in Astro Fermt2 expression with distance would support spatial localization rather than a region-independent Astro state."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "The same regional comparison tests whether Astro enrichment accompanies, or could explain a composition-only alternative to, the proposed expression state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.01481523853106052,
+     "CES": 1.8292913518188,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fermt2 is upregulated in plaque-adjacent Micro as part of an integrin-associated adhesion and phagocytic response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9915254237288136,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fermt2 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": -0.010785462447521342,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Fermt2 expression is elevated in Micro relative to the overall non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fermt2 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.015403812180336488,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Fermt2 expression than nearby non-Micro cells, addressing neighborhood bleed and shared local exposure."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Fermt2 separates Micro from ['Astro', 'MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.48418842373965065,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": [
+           "Astro",
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess whether Fermt2 consistently distinguishes Micro from other glial populations within individual units."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9915254237288136,
+     "CES": 0.0036961455599637287,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fermt2-associated integrin adhesion in Pericyte is increased in plaque_adjacent relative to plaque_distant, linking vascular\u2013matrix remodeling to the claimed regional elevation.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.05482914770738535,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fermt2 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.275,
+         "stat": 0.004056357224046431,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Test whether Fermt2 expression is elevated in Pericyte relative to the overall non-Pericyte population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fermt2 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.007215769064743966,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Pericyte expression exceeds that of adjacent non-Pericyte cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Fermt2 separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.735,
+         "stat": 0.49874842412819365,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Assess whether Fermt2 distinguishes Pericyte from Endo rather than merely reflecting a shared vascular expression pattern."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Fermt2 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.775,
+         "stat": -0.0322702851464678,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Within-Pericyte coexpression with an identity-marker program provides a complementary test of intrinsic cell-type association without repeating the existing between-cell comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.05482914770738535,
+     "CES": 1.2609885049619753,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent endothelial cells increase Fermt2 as part of an integrin-dependent adhesion and vascular-remodeling response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.019384615384615386,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fermt2 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.013991551557220032,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Fermt2 is broadly enriched in endothelial cells relative to the other measured cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fermt2 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.008831102260467643,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether endothelial Fermt2 exceeds expression in nearby non-endothelial cells rather than reflecting neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Fermt2 separates Endo from Pericyte (spin null, gene map rotated)",
+         "p": 0.21,
+         "stat": 0.5012515758718064,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Determine whether Fermt2 distinguishes Endo from a closely associated vascular cell type that could share the adhesion response."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.019384615384615386,
+     "CES": 1.7125428115252925,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fermt2-associated integrin adhesion in OPC is elevated in plaque_adjacent relative to plaque_distant, linking this cell state to the plaque-adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.18150113722517058,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fermt2 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.12,
+         "stat": 0.005508617745441521,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Fermt2 is elevated in OPC relative to the broader cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fermt2 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.14,
+         "stat": 0.0039093576651641985,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare OPC with nearby non-OPC cells to challenge neighborhood bleed as an explanation for Fermt2 expression."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Fermt2 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": 0.49388721407337105,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Fermt2 distinguishes OPC from mature oligodendrocytes rather than merely marking their shared lineage."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.18150113722517058,
+     "CES": 0.7411206494759734,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8292913518188,
+   "p_best": 0.01481523853106052,
+   "CES_iter1": 1.8292913518188,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Pair broad specificity/local contrast with close-lineage AUROC or program coexpression; these comparisons provide complementary, not interchangeable, evidence.",
+    "For plaque-adjacent chains, use gene-dependent state and distance tests; gene-independent abundance and N1-only chains cannot establish gene\u2013niche linkage.",
+    "With only 2 units and 2 sections, check unit/section consistency and avoid treating many cells or concordant tools as independent replication."
+   ],
+   "cost_usd": 0.108294,
+   "secs": 237.5
+  }
+ },
+ "CES": 1.8292913518188,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

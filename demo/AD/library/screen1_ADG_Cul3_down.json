@@ -1,0 +1,480 @@
+{
+ "run_id": "screen1_ADG_Cul3_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Cul3",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Cul3 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Cul3_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Cul3",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cul3 is reduced within Micro cells in plaque_adjacent relative to more distant niches, potentially altering CUL3-dependent stress-response regulation.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2075415871628267,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cul3 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.215,
+         "stat": 0.002096520133154601,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cul3 is enriched in Micro relative to the full set of alternative cell types without selecting a favourable comparator."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cul3 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.09,
+         "stat": 0.003638960567823344,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro enrichment persists against nearby non-Micro cells, addressing neighbourhood bleed and shared local exposure."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cul3 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.825,
+         "stat": -0.026036467972753552,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Cul3 tracks the Micro identity program within Micro cells rather than merely marking a shared cellular state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cul3 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.435,
+         "stat": 0.5001584489290293,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cul3 consistently discriminates Micro from alternative cell types despite weak average enrichment and identity-program association."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014752500477798304,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cul3 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.83,
+         "stat": 0.006902646326113015,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cul3 is lower within Micro cells near plaques than in the distant reference niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Distinguishes altered Micro occupancy from the proposed within-Micro Cul3 state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Cul3>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.465,
+         "stat": -0.0016886421466574125,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent Micro cells have a lower fraction of detectable Cul3 expression, complementing the expression-level comparison."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2075415871628267,
+     "CES": 0.6828948663462282,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cul3 is reduced in plaque-adjacent Neuron cells relative to plaque-distant Neuron cells, consistent with altered neuronal proteostasis near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.26524490919097415,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cul3 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.595,
+         "stat": -0.0012728955557225405,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cul3 is enriched in Neuron cells relative to the full non-neuronal population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cul3 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.45,
+         "stat": 6.845573195139386e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare neuronal Cul3 expression with nearby non-neuronal cells to assess whether enrichment persists against local neighbourhood expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cul3 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.135,
+         "stat": 0.02698597519869436,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Cul3 tracks neuronal identity within Neuron cells rather than behaving solely as a broadly shared state gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.26524490919097415,
+     "CES": 0.5763529427008349,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cul3 is linked to an astrocyte stress-remodeling program and is reduced within Astro cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3118708561545114,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cul3 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.255,
+         "stat": 0.0017999180877876914,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Cul3 is enriched in Astro compared with the overall non-Astro cellular background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cul3 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.37,
+         "stat": 0.0008073602860125263,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds nearby non-Astro expression rather than reflecting a shared local environment or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cul3 separates Astro from ['MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.215,
+         "stat": 0.5013208308451225,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess whether Cul3 distinguishes Astro from other macroglial populations rather than merely separating glia from the remaining cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cul3 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.645,
+         "stat": -0.005472417776719314,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Cul3 tracks the Astro identity program within Astro cells rather than merely reflecting expression shared across neighboring cell types."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3118708561545114,
+     "CES": 0.506025207489242,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cul3 is reduced within plaque-adjacent OPCs relative to plaque-distant OPCs, consistent with altered ubiquitin-dependent progenitor-state regulation.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7274631483863693,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cul3 in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.645,
+         "stat": -0.002381715334965246,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Cul3 is enriched in progenitors relative to mature oligodendrocytes rather than shared across the lineage."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cul3 separates OPC from all_other (spin null, gene map rotated)",
+         "p": 0.765,
+         "stat": 0.4983418656520356,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cul3 expression discriminates OPCs from the broader cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cul3 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.77,
+         "stat": -0.0019495070270444293,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Cul3 expression exceeds that of nearby non-OPC cells, addressing a shared local signal or neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cul3 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.745,
+         "stat": -0.017359136791122196,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Cul3 positively tracks the OPC identity program within OPCs rather than merely reflecting broadly shared expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7274631483863693,
+     "CES": 0.138189002146614,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cul3 is reduced within plaque-adjacent Pericyte cells relative to plaque-distant Pericyte cells, potentially altering CUL3\u2013RhoA-dependent vascular support.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7095019100064492,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cul3 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.73,
+         "stat": -0.002528501659883154,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cul3 expression is enriched in Pericyte cells relative to the broader cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cul3 in Pericyte vs adjacent Endo (spin null, gene map rotated)",
+         "p": 0.685,
+         "stat": -0.0019736669611536196,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo",
+          "k": 10
+         },
+         "why": "Test whether Pericyte Cul3 enrichment persists against nearby endothelial cells rather than reflecting a shared vascular neighbourhood."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cul3 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.715,
+         "stat": -0.016885824463140985,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Determine whether Cul3 tracks the Pericyte identity program within Pericyte cells, complementing between-cell-type contrasts."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7095019100064492,
+     "CES": 0.14904643106747298,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.6828948663462282,
+   "p_best": 0.2075415871628267,
+   "CES_iter1": 0.6828948663462282,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "For cell-resolution data with 2 units and 2 sections, use unit-aware comparisons; cell counts do not substitute for independent replication.",
+    "Micro abundance near plaques provided niche context, but this gene-independent tool cannot replace within-Micro state or gene-high-fraction comparisons.",
+    "Neuron, Astro, OPC and Pericyte chains stopped at gene-to-cell tests; without cell-to-niche tests, they cannot assess plaque adjacency."
+   ],
+   "cost_usd": 0.108918,
+   "secs": 237.0
+  }
+ },
+ "CES": 0.6828948663462282,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

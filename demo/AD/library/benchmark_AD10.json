@@ -1,0 +1,958 @@
+{
+ "run_id": "benchmark_AD10",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Cd68",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD10"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Cd68",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd68 is elevated in plaque_adjacent Micro as part of a plaque-associated phagolysosomal activation state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd68 in Micro vs Astro (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.17094619080866422,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro"
+         },
+         "why": "Compare Micro with a plausible alternative plaque-responsive glial source of Cd68."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd68 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.33841521102922495,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Cd68 tracks the Micro identity program, recognizing that a state-associated gene may show limited identity coexpression."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd68 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.17620192615983174,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro have higher Cd68 than nearby non-Micro cells, addressing neighborhood signal bleed."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.006666666666666667,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cd68 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.23161305205957453,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the claimed Cd68 increase within Micro without conflating expression with cell-type abundance."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether Micro enrichment accompanies the expression change or could explain a niche-level signal without a state shift."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cd68 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.09060395944572469,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Cd68 expression within Micro declines away from plaque-adjacent regions, supporting spatially localized activation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.006666666666666667,
+     "CES": 2.1760912590556813,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent astrocytes upregulate Cd68 as part of a reactive phagolysosomal program relative to plaque-distant astrocytes.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8549969310950069,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd68 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.665,
+         "stat": -0.00366173166084216,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cd68 is enriched in Astro rather than broadly expressed or predominantly attributable to other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd68 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.1742415774347599,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge Astro attribution against nearby Micro, the most relevant alternative source of Cd68 signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd68 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.0553146772883176,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Cd68 tracks the Astro identity program within Astro cells, providing complementary evidence about intrinsic expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8549969310950069,
+     "CES": 0.0680354441149806,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd68-expressing phagocytic myeloid cells within Other show increased Cd68-associated state in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8023255813953488,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd68 in Other vs Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.191628953356306,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro"
+         },
+         "why": "Micro is the key alternative source of a phagocytic Cd68 signal, making this a stringent test of specificity to Other."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd68 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.575,
+         "stat": -0.009799053256162486,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Test whether Cd68 tracks the expression program within Other rather than acting as an isolated signal in this heterogeneous category."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd68 in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.01529674658916289,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Other cells with nearby non-Other cells to assess whether Cd68 is cell-associated rather than explained by the surrounding neighborhood."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8023255813953488,
+     "CES": 0.0956493605063124,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated endothelial activation increases lysosomal Cd68 expression in Endo cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5307377049180328,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd68 in Endo vs Pericyte (spin null, gene map rotated)",
+         "p": 0.28,
+         "stat": 0.004047653692233637,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Tests whether Cd68 is elevated in Endo relative to another vascular-associated cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd68 in Endo vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.1616406686432844,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Directly challenges whether endothelial Cd68 signal is distinguishable from nearby Micro expression, a plausible source of neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd68 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.925,
+         "stat": -0.03171793877277815,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Tests whether Cd68 tracks the endothelial identity program within Endo, while recognizing that genuine activation-state expression need not behave as an identity marker."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5307377049180328,
+     "CES": 0.2751200579214587,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated injury induces a Cd68-linked phagolysosomal state in OPC cells that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5295823562055817,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd68 in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.285,
+         "stat": 0.005088931898141899,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Tests whether Cd68 is elevated in OPC relative to mature oligodendrocytes rather than shared broadly across the oligodendrocyte lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd68 in OPC vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.14460830356471346,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenges the OPC assignment against nearby microglia, a plausible source of Cd68 neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd68 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.865,
+         "stat": -0.032968595281578715,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 10,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Tests whether Cd68 tracks the OPC identity program within OPC-labelled cells, providing evidence complementary to between-cell-type contrasts."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5295823562055817,
+     "CES": 0.2760664924697907,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.1760912590556813,
+   "p_best": 0.006666666666666667,
+   "CES_iter1": 2.1760912590556813,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, combine specificity, local contrast and program coexpression; pairwise references distinguish nearby alternatives, while all_other provides a broader comparison.",
+    "Use gene-to-cell support to prioritize niche testing: the Micro chain was informative here, whereas weak Astro/Other/Endo/OPC first nodes made further niche testing low priority.",
+    "Separate gene-linked state and distance-gradient tests from abundance-only context; with just 2 units and 2 sections, assess consistency rather than treating cells as independent replicates."
+   ],
+   "cost_usd": 0.09459200000000001,
+   "secs": 232.9
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Cd68",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd68 is elevated in plaque_adjacent through a lysosome-rich, phagocytic Micro state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4127880994482574,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd68 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.505,
+         "stat": 0.001925926302966556,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cd68 expression is elevated in Micro relative to the full non-Micro cellular background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd68 in Micro vs adjacent ['Astro', 'MOL'] (spin null, gene map rotated)",
+         "p": 0.675,
+         "stat": -0.0032253254032597266,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": [
+           "Astro",
+           "MOL"
+          ],
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Cd68 than nearby alternative glial cells, addressing shared spatial exposure and neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cd68 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.485,
+         "stat": 0.5006664380541357,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination to distinguish broadly Micro-associated expression from an elevation driven by a small high-expressing subset."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd68 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.24,
+         "stat": 0.0288597378469903,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Cd68 covaries with the Micro identity program within Micro cells rather than relying on between-cell-type expression differences."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014827187799161522,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cd68 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.04004877401739567,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Cd68 is elevated within plaque-adjacent Micro rather than merely reflecting more Micro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the competing explanation that the niche signal arises from Micro enrichment without a Cd68 state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cd68 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.76,
+         "stat": -0.04026380306195973,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Cd68 expression within Micro decreases with distance from the plaque-adjacent niche, supporting spatial localization of the proposed state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4127880994482574,
+     "CES": 0.38427283177438565,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd68 is elevated in plaque_adjacent through phagocytic macrophage-like cells represented within Other.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3274116847826087,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd68 in Other vs all_other (spin null, gene map rotated)",
+         "p": 0.7,
+         "stat": -0.007835446440974073,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cd68 is elevated in Other relative to the full alternative cell population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd68 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.17,
+         "stat": 0.01711961515350336,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Assess whether Cd68 tracks an intrinsic Other identity program rather than an isolated phagocytic state or contamination signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd68 in Other vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.54,
+         "stat": -0.000774673873007885,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the proposed Other attribution against spatially adjacent Micro cells, a plausible competing source of Cd68 signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.5466056982061203,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cd68 in Other, plaque_adjacent vs plaque_intermediate (spin null, gene map rotated)",
+         "p": 0.37,
+         "stat": 0.008857077719834662,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_intermediate"
+         },
+         "why": "Tests whether Cd68 is elevated within Other cells relative to the neighbouring plaque-associated region."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Other fraction, plaque_adjacent vs plaque_intermediate (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0870844253512483,
+         "gene_involving": false,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_intermediate"
+         },
+         "why": "Uses the same regional contrast to distinguish Other-cell enrichment from a Cd68 expression-state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cd68 in Other vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.56,
+         "stat": -0.026184014787030946,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Cd68 in Other cells declines with distance from plaque_adjacent, supporting spatial localization rather than uniform expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5466056982061203,
+     "CES": 0.2623258452255467,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd68 increases in plaque-adjacent Astro cells as part of a reactive phagolysosomal response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2562967094255438,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd68 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.18,
+         "stat": 0.011436605973673734,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cd68 is elevated in Astro cells relative to the broader cellular background without excluding competing Cd68-expressing populations."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd68 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.23,
+         "stat": 0.006593706277139876,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare Astro Cd68 with nearby Micro expression to challenge the alternative of neighbourhood bleed from phagolysosomal cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd68 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.555,
+         "stat": -0.012851773579444316,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Cd68 tracks the Astro identity program within Astro cells, distinguishing identity-linked expression from a restricted state or misassigned signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014787154592979836,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cd68 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.825,
+         "stat": -0.023942096632444683,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Cd68 is elevated within Astro cells near plaques rather than merely reflecting more Astro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures the gene-independent compositional alternative using the same regional contrast as the state test."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cd68 in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.6,
+         "stat": -0.021493081502774562,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Astro Cd68 declines away from the plaque-adjacent niche, as expected for a spatially localized response."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2562967094255438,
+     "CES": 0.5912569696546265,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd68 marks an endothelial endolysosomal response that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4266197274077902,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd68 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.74,
+         "stat": -0.005071617487221229,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cd68 is elevated in Endo relative to the full alternative cell population rather than merely detectable there."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd68 in Endo vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.595,
+         "stat": -0.0022766891789015773,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the endothelial assignment against nearby Micro cells, a plausible source of Cd68-associated neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd68 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.25,
+         "stat": 0.027953847881944112,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Cd68 tracks the endothelial identity program within Endo cells, providing complementary evidence about intrinsic expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4266197274077902,
+     "CES": 0.36995906612461954,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent pericytes increase Cd68-associated lysosomal activity while internalizing and processing local amyloid material.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2650137136588042,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd68 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.24,
+         "stat": 0.005079099134167889,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assess whether elevated Cd68 is genuinely associated with Pericyte cells relative to the broader cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd68 in Pericyte vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.165,
+         "stat": 0.008083789504414362,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Test the claimed upward signal against adjacent Micro cells, the principal competing source of Cd68-associated signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd68 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.915,
+         "stat": -0.0483977117942349,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Check whether Cd68 tracks the Pericyte identity program within assigned Pericyte cells rather than appearing independently of their identity."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2650137136588042,
+     "CES": 0.5767316520547157,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.5912569696546265,
+   "p_best": 0.2562967094255438,
+   "CES_iter1": 0.38427283177438565,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 3,
+   "lessons": [
+    "Plaque-adjacent versus distant abundance contrasts were informative for Micro/Astro niche enrichment, but abundance is gene-independent and cannot establish gene-to-niche linkage.",
+    "Specificity, local contrast, AUROC, coexpression, and gene-dependent spatial tests added little separation here; with only 2 units and 2 sections, prioritize unit-level consistency over cell counts.",
+    "Endo/Pericyte chains lacked cell-to-niche tests, so their gene-to-cell scores alone cannot support complete plaque-adjacent chains."
+   ],
+   "cost_usd": 0.12123599999999998,
+   "secs": 303.4
+  }
+ },
+ "CES": 2.1760912590556813,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.5912569696546265
+ },
+ "margin": 1.584834289401055
+}

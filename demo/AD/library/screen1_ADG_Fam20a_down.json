@@ -1,0 +1,621 @@
+{
+ "run_id": "screen1_ADG_Fam20a_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Fam20a",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Fam20a is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Fam20a_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Fam20a",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fam20a is associated with an astrocytic secretory maintenance program that is reduced within Astro cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8891678218923855,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fam20a in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.81,
+         "stat": -0.0009764654687141874,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Fam20a expression is elevated in Astro cells rather than broadly shared across other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fam20a in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.885,
+         "stat": -0.0015459905574112733,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Astro cells with nearby non-Astro cells to distinguish intrinsic expression from shared neighborhood signal or bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Fam20a separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": 0.49872661743474694,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit distributional separation of Astro from non-Astro cells without relying only on expression magnitude."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Fam20a ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": -0.044629549497713354,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Fam20a positively tracks the Astro identity program within Astro cells, rather than merely showing nonspecific expression across cell types."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.013523489932885907,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Fam20a in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.155,
+         "stat": -0.003809090024390243,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Fam20a within Astro cells near plaques."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separates a change in Astro representation from a gene-dependent change within Astro cells."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Astro with Fam20a>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.065,
+         "stat": -0.008818342151675485,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether a smaller fraction of Astro cells has detectable Fam20a near plaques, complementing the expression-level comparison."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8891678218923855,
+     "CES": 0.05101626237817371,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fam20a is associated with a mature oligodendrocyte secretory/homeostatic program that is reduced in plaque-adjacent relative to plaque-distant tissue.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6012731950795974,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fam20a in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.715,
+         "stat": -0.0007971887591321771,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Fam20a is enriched in MOL relative to the remaining cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fam20a in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.615,
+         "stat": -0.0004160578665526095,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL enrichment persists against spatially adjacent non-MOL cells rather than reflecting a shared neighborhood signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Fam20a ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.39,
+         "stat": 0.010155017105429768,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Determine whether Fam20a tracks the MOL identity program within MOL cells, supporting an intrinsic mature oligodendrocyte association."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Fam20a separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": 0.4969893255527396,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Test whether Fam20a consistently distinguishes mature oligodendrocytes from oligodendrocyte precursors across units, as predicted by the proposed mature-cell program."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.27946097387735774,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Fam20a in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.225,
+         "stat": -0.004440060095238095,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Fam20a expression within MOL is lower near plaques than in the explicitly hypothesized distant comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.61,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separates a change in MOL representation from a gene-dependent change within MOL."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of MOL with Fam20a>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.215,
+         "stat": -0.007252946509519492,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the predicted reduction includes fewer Fam20a-expressing MOL rather than only lower expression concentrated in a subset."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6012731950795974,
+     "CES": 0.2209281566875117,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fam20a is associated with Pericyte cells and is downregulated within this cell type in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.019411519409623938,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fam20a in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.385,
+         "stat": 0.0005848882961354343,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Fam20a is enriched in Pericyte cells relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Fam20a separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.504539823028676,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Test whether Fam20a distinguishes Pericyte from Endo cells rather than reflecting a shared vascular association."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fam20a in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.475,
+         "stat": -4.5586760447322124e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Assess whether Fam20a enrichment persists against nearby non-Pericyte cells, challenging neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Fam20a ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.735,
+         "stat": -0.029434969579147173,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 10,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Fam20a covaries with the Pericyte identity program within target cells, providing an intrinsic-identity check distinct from between-cell comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.04207650273224044,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Fam20a in Pericyte, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.05,
+         "stat": -0.006036533728813559,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Fam20a expression is lower within Pericytes in plaque_adjacent than in plaque_distant."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Pericyte fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.77,
+         "stat": -0.0027150512661412857,
+         "gene_involving": false,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether regional differences involve Pericyte abundance, which alone would not establish Fam20a downregulation within this cell type."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Pericyte with Fam20a>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": -0.013240857503152586,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether downregulation includes a smaller fraction of Pericytes with detectable Fam20a expression, using zero as a non-fitted detection threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.04207650273224044,
+     "CES": 1.3759603645579477,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fam20a is associated with an OPC secretory-matrix program that is reduced in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.026865671641791045,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fam20a in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.0033281542264653905,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Fam20a is enriched in OPC relative to the overall non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fam20a in OPC vs adjacent MOL (spin null, gene map rotated)",
+         "p": 0.05,
+         "stat": 0.003093081070830651,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds that of spatially adjacent MOL, distinguishing OPC association from shared lineage expression or neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Fam20a ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.04,
+         "stat": 0.05648391349561481,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Determine whether Fam20a tracks the OPC identity program within OPC rather than merely appearing enriched through cell classification or a restricted state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8032227141482194,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Fam20a in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.735,
+         "stat": 0.0038225116879251706,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Fam20a expression within OPCs is lower near plaques, independently of OPC abundance."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.855,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the alternative that the niche association reflects altered OPC representation rather than a within-OPC state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Fam20a>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.83,
+         "stat": 0.00847918096545413,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent OPCs have a lower fraction with detectable Fam20a, complementing the expression-level contrast without an arbitrary high-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8032227141482194,
+     "CES": 0.09516401871281119,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Fam20a is reduced within plaque-adjacent Endo cells, potentially reflecting altered vascular extracellular-matrix regulation near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7462311557788943,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Fam20a in Endo vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0037400443813327224,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Fam20a is enriched in Endo relative to the other measured cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Fam20a in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0035917302822185975,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Endo expression exceeds that of nearby non-Endo cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Fam20a ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.495,
+         "stat": 0.003019526792904776,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Fam20a tracks the Endo identity program within Endo cells rather than behaving solely as a variable state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7462311557788943,
+     "CES": 0.1271266227564756,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.3759603645579477,
+   "p_best": 0.04207650273224044,
+   "CES_iter1": 0.05101626237817371,
+   "n_chains": 5,
+   "best_chain": "Pericyte->plaque_adjacent",
+   "best_iteration": 3,
+   "lessons": [
+    "Include biologically close pairwise references alongside all-other comparisons; Pericyte-vs-Endo AUROC was informative when broad specificity and coexpression were weak.",
+    "Evaluate both chain links: OPC cell-association evidence did not extend to the niche, while Astro abundance enrichment was not gene-specific evidence.",
+    "For this 2-unit, 2-section shape, prioritize complete chains with convergent gene-dependent evidence; the Endo chain lacked a tested niche link."
+   ],
+   "cost_usd": 0.152114,
+   "secs": 317.7
+  }
+ },
+ "CES": 1.3759603645579477,
+ "best_chain": "Pericyte->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

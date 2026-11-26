@@ -1,0 +1,513 @@
+{
+ "run_id": "screen1_ADG_Anxa1_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Anxa1",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Anxa1 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Anxa1_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Anxa1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Anxa1 is downregulated in Micro within the plaque_adjacent niche, potentially weakening annexin A1-mediated inflammatory resolution.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5129076545900298,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Anxa1 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.41,
+         "stat": 0.0008145781590435767,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Anxa1 is enriched in Micro relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Anxa1 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.445,
+         "stat": 0.000722004679810726,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Anxa1 expression than nearby non-Micro cells, challenging neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Anxa1 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": -0.03398187890305323,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Anxa1 tracks the Micro identity program within Micro rather than behaving solely as a state-associated gene."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.011170212765957447,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Anxa1 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": -0.013705671199297482,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Anxa1 is lower within plaque-adjacent Micro than within plaque-distant Micro."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Micro representation changes across the same regions, separating an abundance explanation from a within-Micro state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Anxa1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": -0.01859819569743234,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent Micro have a lower fraction with detectable Anxa1, using a non-data-tuned expression threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5129076545900298,
+     "CES": 0.28996081951212727,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Anxa1 is downregulated in plaque-adjacent endothelial cells, reflecting impaired endothelial barrier-maintenance and inflammation-resolving activity.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.30333333333333334,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Anxa1 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.325,
+         "stat": 0.0015285264993653083,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Anxa1 is enriched in endothelial cells relative to the full non-endothelial population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Anxa1 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.175,
+         "stat": 0.0018195435638934205,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether endothelial Anxa1 exceeds expression in adjacent non-endothelial cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Anxa1 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.91,
+         "stat": -0.03492043388850823,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Determine whether Anxa1 tracks the endothelial identity program within endothelial cells rather than behaving solely as a state-associated gene."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014802243855589994,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Anxa1 in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.825,
+         "stat": 0.008296872810425376,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether Anxa1 expression is lower in plaque-adjacent endothelial cells than in plaque-distant endothelial cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether endothelial representation changes between regions, providing a gene-independent compositional alternative to the proposed state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Endo with Anxa1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.685,
+         "stat": 0.005566797974924206,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether fewer plaque-adjacent endothelial cells have detectable Anxa1 expression, distinguishing reduced expression prevalence from an intensity-only shift."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.30333333333333334,
+     "CES": 0.5180798623985688,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Anxa1 is linked to an astrocytic inflammation-regulating state that is reduced in plaque-adjacent astrocytes relative to plaque-distant astrocytes.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6052707745508307,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Anxa1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.52,
+         "stat": 0.00016668693558592913,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Anxa1 expression is enriched in Astro against the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Anxa1 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.71,
+         "stat": -0.0018088801706680588,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare Astro with nearby Micro to challenge a microglial or neighbourhood-bleed explanation for the signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Anxa1 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.87,
+         "stat": 0.49867490141498494,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Measure per-unit Astro discrimination to determine whether apparent enrichment extends beyond rare high-expressing cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Anxa1 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.47,
+         "stat": -0.003970260879252163,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 30,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Anxa1 tracks the Astro identity program within Astro cells despite its lack of between-cell-type enrichment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6052707745508307,
+     "CES": 0.21805029545425358,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Reduced Anxa1 in plaque-adjacent pericytes weakens vascular barrier-support and inflammation-resolving functions, contributing to the claimed local decrease.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.669705205937696,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Anxa1 in Pericyte vs Endo (spin null, gene map rotated)",
+         "p": 0.64,
+         "stat": -0.0013227012986687953,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Test whether Anxa1 is enriched in pericytes relative to the alternative vascular barrier cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Anxa1 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.55,
+         "stat": -0.0003843391259564448,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether pericyte Anxa1 exceeds expression in nearby non-pericytes, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Anxa1 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.91,
+         "stat": -0.04364079959250806,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 10,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Determine whether Anxa1 tracks the pericyte identity program within pericytes rather than behaving solely as a state-associated gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.669705205937696,
+     "CES": 0.17411632507273955,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Anxa1 is associated with an OPC state that is reduced in plaque_adjacent relative to plaque_distant, contributing to the claimed regional decrease.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.436905970713918,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Anxa1 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.44,
+         "stat": 0.00027089410361277357,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Anxa1 is preferentially expressed in OPC rather than broadly expressed across other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Anxa1 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.29,
+         "stat": 0.0010646984745653577,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC enrichment persists against nearby non-OPC cells, challenging a shared-neighbourhood or expression-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Anxa1 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.515,
+         "stat": 8.176483033711643e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Determine whether Anxa1 tracks the OPC identity program within OPC, distinguishing identity coupling from an isolated state-associated signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Anxa1 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.67,
+         "stat": 0.4991325875523353,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess whether Anxa1 consistently distinguishes OPC from the closely related MOL population across units."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.436905970713918,
+     "CES": 0.35961202022430805,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.5180798623985688,
+   "p_best": 0.30333333333333334,
+   "CES_iter1": 0.28996081951212727,
+   "n_chains": 5,
+   "best_chain": "Endo->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "Within-cell plaque-adjacent versus plaque-distant comparisons were informative for Micro here, but not Endo; niche abundance alone was gene-independent.",
+    "Specificity, local contrast, program coexpression and tested AUROC comparisons gave weak gene-to-cell evidence; strong niche nodes did not resolve that bottleneck.",
+    "Astro, Pericyte and OPC chains lacked tested niche links; with only 2 units and 2 sections, prioritize completing links and checking unit-level consistency."
+   ],
+   "cost_usd": 0.106698,
+   "secs": 262.2
+  }
+ },
+ "CES": 0.5180798623985688,
+ "best_chain": "Endo->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

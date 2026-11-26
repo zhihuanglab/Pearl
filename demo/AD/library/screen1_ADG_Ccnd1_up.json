@@ -1,0 +1,492 @@
+{
+ "run_id": "screen1_ADG_Ccnd1_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Ccnd1",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Ccnd1 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Ccnd1_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Ccnd1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ccnd1 is elevated in plaque_adjacent through a reactive, proliferative OPC state enriched near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ccnd1 in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.08371715100838796,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Tests whether Ccnd1 is elevated in OPCs relative to mature oligodendrocytes rather than being a shared lineage property."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ccnd1 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.0693299799742434,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether OPC expression exceeds nearby non-OPC expression, challenging a shared-neighbourhood or spatial-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ccnd1 separates OPC from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5320080332174021,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assesses how consistently Ccnd1 distinguishes OPCs from other cells rather than relying solely on a mean-expression difference."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.6573698630136986,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ccnd1 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.43,
+         "stat": -0.0009671451658163216,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Ccnd1 is elevated within plaque-adjacent OPCs rather than merely reflecting more OPCs."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.86,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the proposed OPC enrichment and separates gene-independent compositional change from within-OPC state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Ccnd1 in OPC vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.93,
+         "stat": -0.05707099334517575,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether OPC Ccnd1 declines with distance from the plaque-adjacent region, as predicted by a spatially localized state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6573698630136986,
+     "CES": 0.18219020993930946,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ccnd1 marks a proliferative Micro state enriched in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.010769230769230769,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ccnd1 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.020601356281375563,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Ccnd1 is elevated in Micro relative to the full alternative cell population without selecting a favorable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ccnd1 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.016133229494742378,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to assess whether elevated Ccnd1 is cell-associated rather than shared local signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ccnd1 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.21,
+         "stat": 0.02893945575887209,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Ccnd1 tracks the Micro identity program within Micro cells, distinguishing identity-linked expression from a potentially independent proliferative state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ccnd1 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.5095689678004826,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess distribution-level discrimination and unit-level consistency using the broad reference, without assuming Ccnd1 is a Micro identity gene."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014443695212407282,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ccnd1 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.34,
+         "stat": 0.00932537710557274,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether Ccnd1 expression within Micro cells is higher adjacent to plaques than in the claimed distant comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether increased Micro occupancy could explain regional enrichment without a within-Micro Ccnd1 state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Ccnd1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.21,
+         "stat": 0.016551006245662733,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether plaque-adjacent Micro contain a larger Ccnd1-expressing fraction rather than an expression increase confined to a few cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014443695212407282,
+     "CES": 1.8403216845325452,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ccnd1 is elevated in a reactive astrocyte state preferentially associated with plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ccnd1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.026471016000163883,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Ccnd1 is elevated in Astro relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ccnd1 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.030907801238517746,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds adjacent non-Astro expression, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ccnd1 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.07274762187455835,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Ccnd1 tracks the Astro identity program within Astro cells or instead behaves as a state-associated gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ccnd1-associated endothelial cell-cycle activation is enriched in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5873913922004445,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ccnd1 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.425,
+         "stat": 0.0011738140360649518,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Ccnd1 is elevated in Endo relative to the full non-endothelial background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ccnd1 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.57,
+         "stat": -0.0011741052001087533,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether endothelial Ccnd1 exceeds nearby non-endothelial expression, challenging neighborhood bleed as an explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ccnd1 separates Endo from Pericyte (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.48655928174491536,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Test whether Ccnd1 distinguishes Endo from a closely associated vascular cell type rather than merely marking the vascular neighborhood."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5873913922004445,
+     "CES": 0.23107242204072853,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ccnd1 marks a proliferative pericyte state that is enriched in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.016374269005847954,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ccnd1 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.2,
+         "stat": 0.004849500273088704,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Test whether Ccnd1 is elevated in Pericyte cells relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ccnd1 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.07,
+         "stat": 0.006685676826368452,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Pericyte Ccnd1 expression exceeds nearby non-Pericyte expression, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ccnd1 separates Pericyte from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5098272890852192,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Pericyte cells by Ccnd1 rather than relying solely on a mean-expression difference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ccnd1 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.04,
+         "stat": 0.04684762801739125,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Compare Ccnd1 with the Pericyte identity program within Pericyte cells to distinguish identity-linked expression from a potentially shared proliferative state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.016374269005847954,
+     "CES": 1.7858380790499346,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8403216845325452,
+   "p_best": 0.014443695212407282,
+   "CES_iter1": 0.18219020993930946,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "At cell resolution, combine specificity, local contrast and marker AUROC: reference choice matters, so all-other discrimination need not imply separation from a closely related cell type.",
+    "Separate niche abundance from gene-dependent spatial tests: Micro abundance was informative here, but state and gene-high-fraction tests added little; OPC spatial tests were also uninformative.",
+    "Require both gene-to-cell and cell-to-niche evidence: Pericyte, Endo and Astro paths lacked a tested niche link, so their scores cannot establish a complete plaque-adjacent chain."
+   ],
+   "cost_usd": 0.11748,
+   "secs": 260.6
+  }
+ },
+ "CES": 1.8403216845325452,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

@@ -1,0 +1,597 @@
+{
+ "run_id": "screen1_ADG_Cass4_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Cass4",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Cass4 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Cass4_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Cass4",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cass4 is reduced within plaque-adjacent Micro cells relative to plaque-distant Micro cells, linking the gene to plaque_adjacent through a microglial state change.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8331683168316832,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cass4 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.715,
+         "stat": -0.0015727172457603291,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cass4 expression is higher in Micro cells than in the other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cass4 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": -0.0018917024342797054,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro enrichment persists against spatially adjacent non-Micro cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cass4 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": -0.05114305582416119,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Cass4 tracks the Micro identity program within Micro cells, complementing between-cell-type enrichment."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014789028479903899,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cass4 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.735,
+         "stat": 0.005621645651361826,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Cass4 within Micro cells in the claimed niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the alternative that plaque proximity changes Micro abundance rather than Cass4 expression within Micro cells."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Cass4>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.67,
+         "stat": 0.004337265787647468,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent Micro cells have a lower Cass4-positive fraction using a fixed expression-detection threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8331683168316832,
+     "CES": 0.07926725347079985,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cass4-associated endothelial adhesion signaling is reduced in plaque-adjacent Endo cells relative to plaque-distant Endo cells.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6392919966424583,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cass4 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.57,
+         "stat": -0.0006505251376221818,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cass4 is enriched in Endo relative to the full non-Endo population without selecting a favourable reference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cass4 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.06607940170969498,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Cass4 tracks the endothelial identity program within Endo rather than merely reflecting a variable cell state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cass4 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.52,
+         "stat": -7.745714518760274e-06,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Endo Cass4 expression exceeds that of nearby non-Endo cells, addressing spatial neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014779302772440297,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cass4 in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.685,
+         "stat": 0.004342117534565261,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether Cass4 expression is lower within plaque-adjacent Endo than within plaque-distant Endo."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether endothelial representation differs independently of Cass4 expression, distinguishing composition from cell state."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Endo with Cass4>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.655,
+         "stat": 0.0049222592701949446,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether plaque-adjacent Endo have a lower fraction with detectable Cass4, using zero as a non-data-selected detection threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6392919966424583,
+     "CES": 0.19430073250618562,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cass4 is associated with an astrocyte adhesion/remodeling program that is reduced in plaque-adjacent astrocytes relative to plaque-distant astrocytes.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6208984901277584,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cass4 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": -0.005174500066702558,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "A broad reference tests Astro enrichment without selecting a favorable comparator."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cass4 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.0042829070767223375,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Comparison with nearby non-Astro cells tests whether Astro enrichment persists after accounting for the local cellular neighborhood."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cass4 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.365,
+         "stat": -0.007215839031235872,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Within-Astro identity-program coexpression tests whether Cass4 reflects an intrinsic astrocyte program rather than only a spatially restricted state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014829406189744763,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cass4 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.845,
+         "stat": 0.008012398058612213,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Cass4 expression within plaque-adjacent astrocytes relative to plaque-distant astrocytes."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures astrocyte occupancy to distinguish a gene-state association from a gene-independent abundance difference."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Astro with Cass4>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.895,
+         "stat": 0.01796480866248308,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the predicted reduction involves a smaller fraction of Cass4-detectable astrocytes, using zero as a non-data-selected detection threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6208984901277584,
+     "CES": 0.20697939624997455,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cass4 participates in an OPC adhesion/remodeling program that is reduced in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8151041794187499,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cass4 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.7,
+         "stat": -0.0009290055607045246,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Broad-reference enrichment tests whether Cass4 is preferentially associated with OPCs rather than generally expressed across cell types."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cass4 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": -0.054118248648072236,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 10,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Within-OPC coexpression tests whether Cass4 tracks OPC identity rather than only a variable state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cass4 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.83,
+         "stat": -0.0015911754262717326,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Comparison with nearby non-OPC cells tests whether OPC-associated Cass4 signal persists beyond shared spatial context or neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8151041794187499,
+     "CES": 0.08878688002666321,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cass4 is associated with Pericyte adhesion signaling and is reduced within Pericyte cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.10104408050615775,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cass4 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.225,
+         "stat": 0.0032024208163519887,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cass4 is enriched in Pericyte cells relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cass4 in Pericyte vs adjacent Endo (spin null, gene map rotated)",
+         "p": 0.165,
+         "stat": 0.002690077028251913,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo",
+          "k": 10
+         },
+         "why": "Test whether Pericyte Cass4 expression exceeds nearby endothelial expression, addressing vascular neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cass4 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.245,
+         "stat": 0.019984898445583463,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Assess whether Cass4 tracks the Pericyte identity program within Pericyte cells rather than merely marking a variable state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cass4 separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.04,
+         "stat": 0.5058077217158415,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Test whether Cass4 discriminates Pericytes from endothelial cells rather than reflecting shared vascular expression."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.5977953646127756,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cass4 in Pericyte, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.625,
+         "stat": 0.0009460768539754829,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cass4 is reduced within Pericytes near plaques relative to the specified distant reference."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Pericyte fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.705,
+         "stat": -0.0027150512661412857,
+         "gene_involving": false,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures Pericyte occupancy so a gene-independent abundance difference is not mistaken for Cass4 downregulation."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Pericyte with Cass4>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.5,
+         "stat": 0.0013279916079858047,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer Pericytes express detectable Cass4 near plaques, distinguishing reduced expression prevalence from a change confined to expression magnitude."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5977953646127756,
+     "CES": 0.22344745686264317,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N2_cell_to_niche"
+    }
+   ],
+   "CES": 0.22344745686264317,
+   "p_best": 0.5977953646127756,
+   "CES_iter1": 0.07926725347079985,
+   "n_chains": 5,
+   "best_chain": "Pericyte->plaque_adjacent",
+   "best_iteration": 5,
+   "lessons": [
+    "At cell resolution, compare Pericyte with Endo as well as all_other; the matched marker-AUROC contrast was more informative than broad specificity or program coexpression.",
+    "Separate gene-independent abundance from gene-specific niche tests: strong abundance evidence did not remove the gene-to-cell bottleneck in Micro, Endo or Astro chains.",
+    "OPC lacked a cell-to-niche node here; treat it as an incomplete niche chain rather than comparing its gene-to-cell score with complete chains."
+   ],
+   "cost_usd": 0.135934,
+   "secs": 290.1
+  }
+ },
+ "CES": 0.22344745686264317,
+ "best_chain": "Pericyte->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

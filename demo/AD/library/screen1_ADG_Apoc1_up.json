@@ -1,0 +1,595 @@
+{
+ "run_id": "screen1_ADG_Apoc1_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Apoc1",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Apoc1 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Apoc1_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Apoc1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Apoc1 is elevated in plaque-associated Micro cells, linking a microglial lipid-processing response to the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9521432765707575,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoc1 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": -0.006247554906319397,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Apoc1 expression is elevated in Micro cells compared with the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoc1 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": -0.0038492761934805467,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro cells with nearby non-Micro cells to distinguish cell-associated expression from shared local signal or neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Apoc1 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4919060070265827,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Micro cells by Apoc1 rather than relying only on an expression difference driven by a small high-expressing subset."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014635093167701863,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Apoc1 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.65,
+         "stat": -0.004143272069052996,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Apoc1 is elevated within Micro cells near plaques relative to the plaque-distant comparison niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Distinguishes Micro enrichment from a within-Micro gene-state change using the same regional comparison."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Apoc1 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.29,
+         "stat": 0.018455635325025792,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Micro Apoc1 expression declines with distance from the plaque-adjacent niche, as expected for a localized response."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9521432765707575,
+     "CES": 0.021297694953609465,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Apoc1 expression in plaque-associated reactive astrocytes links altered lipid handling to enrichment in the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7641528487719734,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoc1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.945,
+         "stat": -0.007461181763568494,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Apoc1 is enriched in Astro relative to the full competing cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoc1 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.69,
+         "stat": -0.002349996462943634,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the neighborhood-bleed explanation by comparing Astro expression with spatially adjacent Micro cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Apoc1 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.705,
+         "stat": -0.018387316630719144,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Apoc1 tracks astrocyte identity within Astro or instead behaves as a restricted reactive-state gene."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014680269007181125,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Apoc1 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.405,
+         "stat": 0.0005613848232179988,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Apoc1 is elevated within astrocytes near plaques rather than merely reflecting more astrocytes."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests astrocyte population enrichment using the same regional contrast, distinguishing abundance from gene-state changes."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Apoc1 in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.53,
+         "stat": 0.0051642630074546095,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether astrocyte Apoc1 expression declines with distance from the plaque-adjacent niche, as predicted by a localized reactive state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7641528487719734,
+     "CES": 0.11681976349386157,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Apoc1 is elevated in lipid-handling macrophage-like cells assigned to Other that preferentially occupy the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.009790832220738763,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoc1 in Other vs all_other (spin null, gene map rotated)",
+         "p": 0.25,
+         "stat": 0.003102071448382683,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Test whether Apoc1 is elevated in Other relative to the remaining cell population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Apoc1 separates Other from Micro (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5115672128209456,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro"
+         },
+         "why": "Assess whether Apoc1 distinguishes Other from Micro rather than merely marking a shared myeloid state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoc1 in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.22,
+         "stat": 0.0013392516666666666,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 6
+         },
+         "why": "Test whether Other cells retain higher Apoc1 expression than nearby reference cells, challenging neighborhood bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Apoc1 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.05149976932724745,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Test whether Apoc1 covaries with the Other identity program within target cells, distinguishing cell-intrinsic identity association from a state-restricted or extrinsic signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.6223025216325622,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Apoc1 in Other, plaque_adjacent vs plaque_intermediate (spin null, gene map rotated)",
+         "p": 0.455,
+         "stat": 0.0015588636889820005,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_intermediate"
+         },
+         "why": "Determine whether Apoc1 is elevated within Other cells specifically at the plaque-adjacent niche rather than merely across the broader plaque-associated environment."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Other fraction, plaque_adjacent vs plaque_intermediate (spin null, niche map rotated)",
+         "p": 0.99,
+         "stat": -0.0870844253512483,
+         "gene_involving": false,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_intermediate"
+         },
+         "why": "Test preferential occupancy independently of gene expression and distinguish abundance enrichment from an Apoc1 state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Apoc1 in Other vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.62,
+         "stat": -0.013940972885742534,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Test whether Apoc1 expression in Other cells decreases with distance from the plaque-adjacent niche, as expected for a spatially localized state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6223025216325622,
+     "CES": 0.205998439206935,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Apoc1 marks a neuronal state preferentially associated with plaque_adjacent, linking neuronal Apoc1 expression to the claimed regional increase.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.015179760319573903,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoc1 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.1,
+         "stat": 0.00613489871842942,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Apoc1 is preferentially expressed in Neuron rather than broadly or predominantly in other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoc1 in Neuron vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.009716648271265189,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Tests whether neuronal Apoc1 enrichment survives comparison with nearby Micro, a plausible alternative cellular source."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Apoc1 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5103190924878599,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Checks per-unit neuronal discrimination to distinguish reproducible enrichment from mean differences driven by a few high-expressing cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Apoc1 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.285,
+         "stat": 0.010990753803817022,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Apoc1 covaries with the neuronal identity program within neurons, providing complementary evidence for intrinsic neuronal expression."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.869151570441809,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Apoc1 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.855,
+         "stat": -0.017641353591115218,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Apoc1 expression is higher within plaque-adjacent neurons than within plaque-distant neurons."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the competing explanation that the regional signal reflects a change in neuronal fraction rather than neuronal Apoc1 state."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Apoc1 in Neuron vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.78,
+         "stat": -0.01593891154326938,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether neuronal Apoc1 declines with distance from the plaque-adjacent niche, as predicted by a spatially localized state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.869151570441809,
+     "CES": 0.06090448078207964,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Apoc1 is associated with a lipid-remodeling MOL state that is elevated in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6560897374883402,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Apoc1 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.725,
+         "stat": -0.0038279229954456054,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Test whether Apoc1 is elevated in MOL relative to the full non-MOL population without excluding competing cellular sources."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Apoc1 in MOL vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.57,
+         "stat": -0.00090339413473054,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge neighbourhood bleed by comparing MOL expression with spatially adjacent Micro, a plausible alternative source of Apoc1."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Apoc1 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.695,
+         "stat": -0.012722739257883193,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Assess whether Apoc1 tracks the MOL identity program within MOL cells rather than relying only on between-cell-type expression differences."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6560897374883402,
+     "CES": 0.18303675539472275,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.205998439206935,
+   "p_best": 0.6223025216325622,
+   "CES_iter1": 0.021297694953609465,
+   "n_chains": 5,
+   "best_chain": "Other->plaque_adjacent",
+   "best_iteration": 3,
+   "lessons": [
+    "At cell resolution, pairwise AUROC/local contrasts and program coexpression can complement all-other specificity; reference choice matters, so retain broad-reference checks.",
+    "Plaque-adjacent abundance tests describe cell composition, not gene-specific spatial effects; pair them with state-in-region or distance-gradient tests.",
+    "Evaluate both chain links separately: strong evidence at one link cannot rescue a weak other link, and MOL lacks a tested niche link here."
+   ],
+   "cost_usd": 0.127018,
+   "secs": 294.8
+  }
+ },
+ "CES": 0.205998439206935,
+ "best_chain": "Other->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

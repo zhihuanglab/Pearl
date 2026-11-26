@@ -1,0 +1,523 @@
+{
+ "run_id": "screen1_ADG_Adam10_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Adam10",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Adam10 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Adam10_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Adam10",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adam10 is upregulated in plaque_adjacent microglia, where altered surface-receptor shedding contributes to their plaque-associated state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.05125924393649481,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adam10 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": 0.009596475881879812,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Adam10 is enriched in Micro relative to the full non-Micro population without selecting a favourable comparator."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adam10 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.008297208724500528,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro have higher Adam10 expression than nearby non-Micro cells, addressing local environmental signal and neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Adam10 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.885,
+         "stat": -0.024476232758379703,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Adam10 tracks the Micro identity program within Micro rather than being supported solely by between-cell-type differences."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Adam10 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.12,
+         "stat": 0.5043461211144582,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Adam10 provides broad, per-unit discrimination of Micro from other cell types despite its weak mean enrichment and absent identity-program association."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014782102545933087,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Adam10 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.885,
+         "stat": -0.009382885307184084,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Adam10 is elevated within plaque-adjacent microglia rather than merely reflecting more microglia near plaques."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests microglial enrichment independently of Adam10 expression, allowing abundance and state changes to be distinguished."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Adam10 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.55,
+         "stat": 0.004337470032240467,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether microglial Adam10 expression declines with distance from the plaque-adjacent niche, supporting spatially localized upregulation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.05125924393649481,
+     "CES": 1.2902278038605115,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adam10 is elevated in plaque-adjacent neurons relative to plaque-distant neurons, consistent with a local APP-processing or synaptic-remodeling response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.21392052469470063,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adam10 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.825,
+         "stat": -0.0034429679053208165,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test whether Adam10 is enriched in neurons relative to the full non-neuronal population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adam10 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.58,
+         "stat": -0.0005158757115797,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare neurons with nearby non-neuronal cells to distinguish neuronal enrichment from shared local signal or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Adam10 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.09,
+         "stat": 0.5037064895593552,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Adam10 consistently discriminates neurons from other cells rather than showing enrichment driven by a few high-expressing neurons."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Adam10 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.215,
+         "stat": 0.012402026093283192,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Adam10 covaries with the neuronal identity program within neurons despite lacking enrichment against other cell types."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.21392052469470063,
+     "CES": 0.6697475448626924,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adam10 is elevated in plaque-adjacent astrocytes, linking astrocytic ADAM10-dependent signaling to the local plaque-reactive niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7261506024900252,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adam10 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.004259638484608388,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Adam10 is elevated in astrocytes relative to the full non-astrocyte population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Adam10 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.485,
+         "stat": -0.008961723632142185,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Tests whether Adam10 tracks astrocyte identity within astrocytes rather than behaving solely as an independent state-associated gene."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adam10 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.010536115683194153,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether astrocytic Adam10 enrichment persists against nearby non-astrocytes, challenging a shared neighbourhood or spatial-bleed explanation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7261506024900252,
+     "CES": 0.13897329796743133,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adam10 is elevated in plaque-adjacent OPCs as part of a Notch-linked progenitor response to local plaque-associated injury.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2107569970571661,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adam10 in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.75,
+         "stat": -0.004143446641873091,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Adam10 is elevated in progenitors relative to mature oligodendrocytes within the same lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adam10 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.88,
+         "stat": -0.004447157086284609,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Adam10 exceeds nearby non-OPC expression, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Adam10 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.085,
+         "stat": 0.044170765511204774,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Determine whether Adam10 tracks the OPC identity program rather than only a variable injury-associated state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2107569970571661,
+     "CES": 0.6762179980419011,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adam10 is elevated in plaque-adjacent endothelial cells as part of a local vascular remodeling state involving Notch signaling and adhesion turnover.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.0192,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adam10 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.011599700526763165,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Adam10 is elevated in endothelial cells rather than broadly expressed across other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adam10 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.01099124270038064,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether endothelial Adam10 enrichment persists relative to nearby non-endothelial cells, challenging neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Adam10 separates Endo from all_other (spin null, gene map rotated)",
+         "p": 0.14,
+         "stat": 0.5029482973702415,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Assesses per-unit endothelial discrimination beyond a mean-expression difference without requiring Adam10 to track a constitutive identity program."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Adam10 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.84,
+         "stat": -0.012347175773506129,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Adam10 covaries with the endothelial identity program within Endo cells, providing complementary evidence for cell-intrinsic association."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014773319437206877,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Adam10 in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.675,
+         "stat": -0.0018619164529704371,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether endothelial Adam10 is elevated near plaques relative to a matched plaque-distant endothelial population."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures endothelial representation so an abundance change is not mistaken for increased Adam10 within endothelial cells."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Adam10 in Endo vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.63,
+         "stat": -0.008487682016641851,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests the predicted decline in endothelial Adam10 with distance from the plaque-adjacent region without selecting a favorable distance cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.0192,
+     "CES": 1.7166987712964503,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.7166987712964503,
+   "p_best": 0.0192,
+   "CES_iter1": 1.2902278038605115,
+   "n_chains": 5,
+   "best_chain": "Endo->plaque_adjacent",
+   "best_iteration": 5,
+   "lessons": [
+    "At cell resolution, specificity and k=10 local contrast were informative for Micro and Endo; marker AUROC and program coexpression added little support in this run.",
+    "Micro/Endo plaque-adjacent chains had strong abundance evidence, but abundance is gene-independent; retain within-cell state and distance comparisons to assess gene-specific niche links.",
+    "With only 2 units and 2 sections, prioritize replication-aware comparisons and treat chain rankings cautiously; Neuron, Astro and OPC paths lacked tested niche links."
+   ],
+   "cost_usd": 0.108294,
+   "secs": 297.4
+  }
+ },
+ "CES": 1.7166987712964503,
+ "best_chain": "Endo->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

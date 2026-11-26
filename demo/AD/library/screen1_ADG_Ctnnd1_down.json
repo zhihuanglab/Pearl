@@ -1,0 +1,489 @@
+{
+ "run_id": "screen1_ADG_Ctnnd1_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Ctnnd1",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Ctnnd1 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Ctnnd1_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Ctnnd1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctnnd1 is reduced within Endo cells in plaque_adjacent regions, consistent with diminished endothelial junctional maintenance.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.06679316888045542,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctnnd1 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.06,
+         "stat": 0.014106058423720494,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Ctnnd1 is enriched in Endo relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctnnd1 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.010448003261011418,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Endo with nearby non-Endo cells to distinguish endothelial expression from shared local signal or neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctnnd1 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.275,
+         "stat": 0.021501816652793285,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Ctnnd1 tracks the endothelial identity program within Endo rather than merely marking a spatially shared state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctnnd1 separates Endo from all_other (spin null, gene map rotated)",
+         "p": 0.16,
+         "stat": 0.5036132357060782,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit endothelial discrimination against all alternative cell types as a complementary check on the modest expression contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014506497097041746,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ctnnd1 in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.33,
+         "stat": -0.017040696844583987,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Ctnnd1 expression within Endo is lower adjacent to plaques than in the plaque-distant comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether regional Endo abundance changes could explain a tissue-level signal without an endothelial state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Endo with Ctnnd1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.265,
+         "stat": -0.019116513873785643,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent Endo contain a smaller fraction of cells with detectable Ctnnd1, complementing the expression-level comparison."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.06679316888045542,
+     "CES": 1.1752679517344156,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctnnd1 is associated with an astrocyte adhesion program that is reduced in plaque-adjacent astrocytes relative to plaque-distant astrocytes.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.42684515288685976,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctnnd1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.19,
+         "stat": 0.007885324277792788,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Ctnnd1 expression is elevated in astrocytes rather than broadly shared across the sampled cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctnnd1 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.78,
+         "stat": -0.004551425124739041,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether astrocyte expression exceeds nearby non-astrocyte expression, addressing neighbourhood bleed and shared local conditions."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctnnd1 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.67,
+         "stat": 0.49925466901170323,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assesses per-unit discrimination of astrocytes by Ctnnd1, complementing average enrichment with an expression-distribution check."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctnnd1 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.75,
+         "stat": -0.027940216227273888,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Compare Ctnnd1 expression with the Astro identity program within Astro cells to assess intrinsic identity coupling rather than between-cell-type enrichment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.42684515288685976,
+     "CES": 0.36972964591957674,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctnnd1 is reduced in plaque-adjacent pericytes relative to plaque-distant pericytes, consistent with altered cadherin-dependent vascular adhesion.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7016758562091768,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctnnd1 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.755,
+         "stat": -0.003045240839889461,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Ctnnd1 is enriched in Pericyte compared with the overall non-pericyte population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctnnd1 separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.66,
+         "stat": 0.4986999357649207,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Determine whether Ctnnd1 discriminates Pericyte from Endo within individual units rather than merely marking vascular cells."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctnnd1 in Pericyte vs adjacent Endo (spin null, gene map rotated)",
+         "p": 0.93,
+         "stat": -0.012367998407886993,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo",
+          "k": 10
+         },
+         "why": "Test whether pericyte expression exceeds nearby endothelial expression, addressing a plausible source of spatial signal bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctnnd1 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.56,
+         "stat": -0.014872967406249417,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Ctnnd1 positively tracks the Pericyte identity program within Pericytes, distinguishing identity coupling from nonspecific expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7016758562091768,
+     "CES": 0.15386346674540627,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctnnd1 is associated with neuronal cadherin-mediated adhesion and is reduced within Neuron cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8101818098373771,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctnnd1 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": -0.012853491204471199,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Ctnnd1 expression is higher in Neuron cells than in the remaining cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctnnd1 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.605,
+         "stat": 0.49938981868898186,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Ctnnd1 consistently discriminates Neuron cells from other cells within each unit."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctnnd1 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.925,
+         "stat": -0.005866277561115082,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Ctnnd1 enrichment persists against nearby non-neuronal cells rather than reflecting shared local expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctnnd1 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.865,
+         "stat": -0.034563960474754615,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Ctnnd1 covaries with the neuronal identity program within Neuron cells despite lacking between-cell-type enrichment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8101818098373771,
+     "CES": 0.09141751180157316,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctnnd1 downregulation in plaque-adjacent OPCs reflects altered cadherin-dependent adhesion and precursor interactions in the local niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5598865133245516,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctnnd1 in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.715,
+         "stat": -0.004201674590794499,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Ctnnd1 is enriched in precursors rather than simply shared across the oligodendroglial lineage."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctnnd1 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.46,
+         "stat": -0.001137646021575272,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Ctnnd1 tracks the OPC identity program within OPCs rather than an independent cellular state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctnnd1 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.56,
+         "stat": -0.00022047227495170736,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Ctnnd1 expression exceeds that of nearby non-OPC cells, addressing neighborhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5598865133245516,
+     "CES": 0.25189999376465283,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.1752679517344156,
+   "p_best": 0.06679316888045542,
+   "CES_iter1": 1.1752679517344156,
+   "n_chains": 5,
+   "best_chain": "Endo->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, specificity and local contrast were the most informative gene-to-cell tools here; AUROC and program coexpression added little separation.",
+    "Separate niche abundance from gene-specific regional effects: strong cell enrichment near plaques does not establish regional gene enrichment.",
+    "Only the Endo chain reached niche testing; untested niche links in other chains remain unresolved, and two units/two sections limit replication assessment."
+   ],
+   "cost_usd": 0.113666,
+   "secs": 236.1
+  }
+ },
+ "CES": 1.1752679517344156,
+ "best_chain": "Endo->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

@@ -1,0 +1,515 @@
+{
+ "run_id": "screen1_ADG_Hcn4_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Hcn4",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Hcn4 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Hcn4_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Hcn4",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Hcn4 expression is reduced in plaque-adjacent neurons relative to plaque-distant neurons, consistent with altered neuronal excitability near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.012222222222222223,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hcn4 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.007114936040706916,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test whether Hcn4 expression is elevated in neurons relative to the available non-neuronal populations."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hcn4 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.055,
+         "stat": 0.002867120294138671,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Hcn4 exceeds expression in nearby non-neuronal cells, arguing against neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Hcn4 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5095935065526316,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit neuronal discrimination without relying solely on mean expression differences driven by a few high-expressing cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hcn4 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.11,
+         "stat": 0.04144106836042737,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Hcn4 covaries with the neuronal identity program within neurons, providing complementary evidence for intrinsic neuronal association."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.03612225995677678,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Hcn4 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.065,
+         "stat": -0.01572645545473631,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Hcn4 expression is lower within plaque-adjacent neurons than within plaque-distant neurons."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Hcn4>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": -0.02976700359773856,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether reduced Hcn4 state includes a smaller fraction of neurons with detectable expression, using zero as a prespecified detection threshold."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Assesses neuronal composition as an alternative explanation without treating abundance evidence as proof of Hcn4 downregulation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.03612225995677678,
+     "CES": 1.4422250862640154,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Hcn4 is associated with an OPC state that is reduced in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.04235267082014094,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hcn4 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.475,
+         "stat": 0.00018133643274193673,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Hcn4 is enriched in OPCs relative to the full non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hcn4 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.485,
+         "stat": 6.087375917578938e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Assess whether OPC enrichment persists against nearby non-OPC cells rather than reflecting shared local signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Hcn4 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.5065297608260619,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Hcn4 distinguishes OPCs from mature oligodendrocytes rather than marking the oligodendrocyte lineage generally."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.04235267082014094,
+     "CES": 1.3731191972370427,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Hcn4 expression is associated with an astrocyte state that is reduced in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6068014442113264,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hcn4 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": -0.003392873673160525,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Hcn4 expression is elevated in Astro compared with the overall non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hcn4 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.295,
+         "stat": 0.0012707509399791231,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro retain higher Hcn4 expression than nearby non-Astro cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Hcn4 separates Astro from Neuron (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4862309381440068,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Neuron"
+         },
+         "why": "Assess per-unit discrimination of Astro from Neuron, a plausible competing source of Hcn4 expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hcn4 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": -0.04137950621548903,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Hcn4 positively tracks the Astro identity program within Astro cells, rather than relying on between-cell-type enrichment alone."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6068014442113264,
+     "CES": 0.21695339424611237,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Hcn4 marks a pericyte electrophysiological state that is reduced in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.016995447647951443,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Hcn4 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.08,
+         "stat": 0.003120989337373016,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Hcn4 is enriched in pericytes relative to the broader cellular population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Hcn4 separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.507064738526101,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Test whether Hcn4 distinguishes pericytes from a closely associated vascular cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hcn4 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.105,
+         "stat": 0.0032810040712183634,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether pericyte Hcn4 exceeds nearby non-pericyte expression, challenging neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hcn4 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.075,
+         "stat": 0.03827410079009293,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Assess whether Hcn4 tracks the Pericyte identity program within Pericytes, adding evidence beyond pairwise discrimination and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.02962264150943396,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Hcn4 in Pericyte, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": -0.016179637976464812,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether Hcn4 expression within Pericytes is lower in plaque_adjacent than plaque_distant."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Pericyte fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.785,
+         "stat": -0.0027150512661412857,
+         "gene_involving": false,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Assess Pericyte compositional differences independently of Hcn4 to distinguish abundance changes from a gene-linked state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Pericyte with Hcn4>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": -0.030242497963374214,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether the fraction of Pericytes with detectable Hcn4 is reduced near plaques, using zero as the prespecified expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.02962264150943396,
+     "CES": 1.5283762171915554,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Hcn4 is reduced within Endo cells in plaque_adjacent relative to plaque_distant, contributing to the claimed regional downregulation.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9741462473470962,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Hcn4 separates Endo from all_other (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": 0.4954944029792111,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether higher Hcn4 expression discriminates Endo from other cell types within each unit."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Hcn4 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.0031670681256117457,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Endo expression exceeds nearby non-Endo expression, challenging neighbourhood bleed as the explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Hcn4 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.09278404729675155,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Hcn4 tracks the endothelial identity program within Endo rather than behaving solely as a state-associated signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9741462473470962,
+     "CES": 0.011375838144044954,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.5283762171915554,
+   "p_best": 0.02962264150943396,
+   "CES_iter1": 1.4422250862640154,
+   "n_chains": 5,
+   "best_chain": "Pericyte->plaque_adjacent",
+   "best_iteration": 4,
+   "lessons": [
+    "Pair lineage-specific comparisons (OPC vs MOL, Pericyte vs Endo) with all-other contrasts; strong pairwise discrimination need not imply broad cell-type specificity.",
+    "Neuron and Pericyte had informative gene-to-cell-to-niche paths; use regional state and gene-high fraction for gene-linked evidence, and abundance only as context.",
+    "With only 2 units and 2 sections, prioritize replicate-aware validation; chains tested only at gene-to-cell cannot establish plaque-adjacent localization."
+   ],
+   "cost_usd": 0.12564000000000003,
+   "secs": 275.7
+  }
+ },
+ "CES": 1.5283762171915554,
+ "best_chain": "Pericyte->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

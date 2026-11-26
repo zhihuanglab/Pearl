@@ -1,0 +1,537 @@
+{
+ "run_id": "screen1_ADG_Frmd5_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Frmd5",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Frmd5 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Frmd5_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Frmd5",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Frmd5 is associated with neurons and is downregulated within neurons in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.017816110659072418,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Frmd5 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.17,
+         "stat": 0.0022857446139069922,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Frmd5 expression is higher in neurons than in the full non-neuronal population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Frmd5 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.23,
+         "stat": 0.0007535587741243744,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Frmd5 enrichment persists against nearby non-neuronal cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Frmd5 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5041591253332642,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Measure per-unit neuronal discrimination to distinguish broad cell association from enrichment driven by a small high-expression subset."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Frmd5 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.07,
+         "stat": 0.04102225402611789,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Frmd5 positively tracks the neuronal identity program within neurons, distinguishing intrinsic identity association from incidental expression or neighborhood bleed."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.6425729442970821,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Frmd5 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.76,
+         "stat": 0.004328737470607996,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether Frmd5 expression is lower within neurons near plaques than within neurons in the matched distant region."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Frmd5>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.425,
+         "stat": -0.0048969219347838495,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether downregulation includes a smaller fraction of neurons with detectable Frmd5 rather than only a shift in expression magnitude."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Assess neuronal composition separately so an abundance change is not mistaken for within-neuron Frmd5 downregulation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6425729442970821,
+     "CES": 0.19207756448299,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Frmd5 associates with MOL identity or process-maintenance state and is reduced within MOL cells in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.690011987720584,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Frmd5 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.745,
+         "stat": -0.0019801308695513668,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Frmd5 is elevated in MOL relative to the other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Frmd5 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.475,
+         "stat": -0.00012974839478186465,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL enrichment persists against nearby non-MOL cells rather than reflecting shared spatial exposure or neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Frmd5 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.885,
+         "stat": 0.4973099059906128,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Assess whether Frmd5 distinguishes MOL from the closely related OPC population, supporting mature-cell rather than broad oligodendrocyte-lineage association."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Frmd5 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.82,
+         "stat": -0.020122186199959837,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Frmd5 positively covaries with the MOL identity program within MOL cells, distinguishing intrinsic program association from nonspecific expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.690011987720584,
+     "CES": 0.16114336410959137,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Frmd5 is associated with an OPC process-maintenance state that is reduced in plaque_adjacent relative to plaque_distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.23464968796584046,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Frmd5 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.325,
+         "stat": 0.0014951167641433886,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Frmd5 is enriched in OPCs relative to the broader cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Frmd5 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.47,
+         "stat": 2.5201345138441245e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC enrichment persists against nearby non-OPC cells rather than reflecting neighborhood expression."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Frmd5 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.12,
+         "stat": 0.5026900940093871,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Frmd5 distinguishes OPCs from mature oligodendrocytes rather than merely marking their shared lineage."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Frmd5 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.285,
+         "stat": 0.021511130940500698,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Frmd5 covaries with the OPC identity program within OPCs, complementing the weak cell-assignment contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8061512371068785,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Frmd5 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.785,
+         "stat": 0.0068728763137755125,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether Frmd5 expression within OPCs is lower in plaque-adjacent than plaque-distant niches."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.92,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether altered OPC representation provides a compositional alternative to the proposed within-OPC state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Frmd5>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.735,
+         "stat": 0.00504747197437657,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Assess whether any Frmd5 reduction includes a smaller fraction of detectably expressing OPCs rather than only a shift in expression magnitude."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8061512371068785,
+     "CES": 0.09358347521780741,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Frmd5 is associated with an astrocytic homeostatic adhesion state that is reduced in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.889266304347826,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Frmd5 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.006625009786294115,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Frmd5 is enriched in Astro relative to the overall non-Astro cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Frmd5 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.006525493360647182,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether astrocytic Frmd5 enrichment persists against nearby non-Astro cells rather than reflecting neighbourhood signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Frmd5 separates Astro from Neuron (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.49066605135490454,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Neuron"
+         },
+         "why": "Assess per-unit discrimination of Astro from Neuron as a targeted alternative source of Frmd5 expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Frmd5 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.7,
+         "stat": -0.013393728547547275,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Compare Frmd5 expression with the Astro identity program within Astro cells to distinguish intrinsic identity coupling from an identity-independent state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.889266304347826,
+     "CES": 0.05096816345072426,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated Micro remodeling is accompanied by reduced Frmd5 expression within Micro in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9507893794585066,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Frmd5 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": 0.49630749523840056,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether higher Frmd5 expression consistently discriminates Micro from the remaining cell types within each unit."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Frmd5 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.885,
+         "stat": -0.00232346392166141,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro have higher Frmd5 expression than spatially neighboring non-Micro cells, directly challenging neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Frmd5 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.06725599615113045,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Determine whether Frmd5 positively tracks the Micro identity program rather than appearing solely as a restricted state-associated signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9507893794585066,
+     "CES": 0.021915678088500104,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.19207756448299,
+   "p_best": 0.6425729442970821,
+   "CES_iter1": 0.19207756448299,
+   "n_chains": 5,
+   "best_chain": "Neuron->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution with 2 units and 2 sections, marker AUROC against all_other was more informative for the Neuron branch than specificity or local contrast; retain complementary comparisons.",
+    "Neuron and OPC chains were limited by cell-to-niche evidence; strong gene-to-cell evidence alone does not establish plaque adjacency.",
+    "MOL, Astro and Micro branches yielded little gene-to-cell evidence; their untested niche links should not be treated as negative results."
+   ],
+   "cost_usd": 0.126334,
+   "secs": 279.7
+  }
+ },
+ "CES": 0.19207756448299,
+ "best_chain": "Neuron->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

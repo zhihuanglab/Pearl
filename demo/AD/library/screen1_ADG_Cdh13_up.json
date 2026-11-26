@@ -1,0 +1,610 @@
+{
+ "run_id": "screen1_ADG_Cdh13_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Cdh13",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Cdh13 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Cdh13_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Cdh13",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cdh13-expressing endothelial cells exhibit a plaque-associated vascular state with increased Cdh13 expression in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4907368421052632,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cdh13 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.28,
+         "stat": 0.0012081661136370192,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cdh13 is enriched in endothelial cells against the broad cellular background."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cdh13 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.74,
+         "stat": -0.01105331540470135,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Cdh13 tracks the endothelial identity program within Endo rather than behaving solely as a variable state gene."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cdh13 in Endo vs adjacent Pericyte (spin null, gene map rotated)",
+         "p": 0.84,
+         "stat": -0.002361413459488853,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte",
+          "k": 10
+         },
+         "why": "Compare endothelial Cdh13 with nearby pericytes to challenge vascular-neighborhood bleed as an alternative explanation."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014299065420560747,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cdh13 in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.68,
+         "stat": -0.0030601258626657326,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Cdh13 expression is higher within plaque-adjacent endothelial cells than within endothelial cells in the matched distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether endothelial enrichment provides an abundance-only alternative to the proposed expression-state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cdh13 in Endo vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.12,
+         "stat": 0.03397937230554608,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether endothelial Cdh13 expression declines with distance from the plaque-adjacent region, supporting spatial localization rather than a categorical contrast alone."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4907368421052632,
+     "CES": 0.30915133610428985,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cdh13-expressing neurons increase Cdh13 expression in the plaque_adjacent niche as part of local synaptic remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.09156069364161848,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cdh13 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.165,
+         "stat": 0.0023000303089516705,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Compare neuronal Cdh13 expression against all other cell types to test broad cellular specificity."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cdh13 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.12,
+         "stat": 0.026710823398076598,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Cdh13 tracks the neuronal identity program within neurons rather than behaving solely as a state-associated gene."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cdh13 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.09,
+         "stat": 0.0017478193152251614,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare neurons with nearby non-neuronal cells to assess whether neuronal enrichment persists against local expression sources."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cdh13 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.055,
+         "stat": 0.5034816618697888,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cdh13 consistently discriminates neurons from the full non-neuronal population across units, complementing the existing specificity, coexpression, and local-contrast tests."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8645582373297122,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cdh13 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.765,
+         "stat": -0.0055783907441215985,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether neuronal Cdh13 expression is higher adjacent to plaques than in the distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether regional differences instead reflect neuronal abundance, which alone would not support Cdh13 upregulation."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Cdh13>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": -0.009686768317057847,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether a larger fraction of adjacent neurons has detectable Cdh13, distinguishing broader expression from increased levels among existing expressers."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8645582373297122,
+     "CES": 0.06320574698338892,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cdh13-associated pericyte remodeling contributes to increased Cdh13 signal in the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.03295209680092823,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cdh13 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.004141104388512605,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Cdh13 is enriched in Pericyte against a broad reference rather than a selectively favorable comparator."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cdh13 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.355,
+         "stat": 0.005958087345295302,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Tests whether Cdh13 tracks pericyte identity within target cells rather than behaving solely as a variable state signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cdh13 in Pericyte vs adjacent Endo (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": 0.0038827905891701004,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo",
+          "k": 10
+         },
+         "why": "Tests whether pericyte Cdh13 exceeds nearby endothelial expression, challenging a vascular-neighborhood bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cdh13 separates Pericyte from all_other (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.5051589377471599,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cdh13 consistently discriminates pericytes from the full alternative-cell population within units, complementing mean-expression and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.17155933455261677,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cdh13 in Pericyte, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.175,
+         "stat": 0.008213777095804299,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cdh13 expression within pericytes increases near plaques."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Pericyte fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.815,
+         "stat": -0.0027150512661412857,
+         "gene_involving": false,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether greater pericyte occupancy provides an abundance-based alternative to within-cell expression remodeling."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Pericyte with Cdh13>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.19,
+         "stat": 0.013960651273867579,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the fraction of pericytes with detectable Cdh13 increases near plaques, complementing the expression-level comparison."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cdh13 in Pericyte vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.09,
+         "stat": 0.04488913233310893,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Test whether Cdh13 expression within pericytes declines with distance from plaque-adjacent regions, without selecting an arbitrary distance cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.17155933455261677,
+     "CES": 0.7655856469788203,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cdh13 is upregulated within plaque-adjacent astrocytes relative to plaque-distant astrocytes as part of a reactive adhesion-remodeling state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9256149001328993,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cdh13 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.965,
+         "stat": -0.0035770630022792555,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cdh13 expression is elevated in Astro cells relative to the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cdh13 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.005688414376304802,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds nearby non-Astro expression, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cdh13 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.83,
+         "stat": -0.02565592435050247,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Cdh13 tracks the Astro identity program within Astro cells rather than relying solely on between-cell-type differences."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9256149001328993,
+     "CES": 0.033569662922541196,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cdh13 marks an OPC adhesion or remodeling state that is increased in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.13097014925373135,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cdh13 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.195,
+         "stat": 0.0015503742595279306,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Cdh13 expression is higher in OPCs than in the remaining cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cdh13 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.15,
+         "stat": 0.0016568161423052155,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC enrichment persists against spatially adjacent reference cells rather than reflecting neighbourhood-wide expression."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cdh13 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.09,
+         "stat": 0.5033373139655745,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Cdh13 distinguishes OPCs from mature oligodendrocytes rather than merely marking the broader oligodendrocyte lineage."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.5339460660539339,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cdh13 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.44,
+         "stat": -0.0005180324447278915,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cdh13 is increased within OPCs in the hypothesized niche versus the matched distant region."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.89,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether regional differences reflect OPC occupancy rather than, or alongside, a within-OPC expression change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cdh13 in OPC vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.45,
+         "stat": 0.009766772201084756,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests the complementary prediction that OPC Cdh13 expression declines with distance from the plaque-adjacent niche without selecting a favorable distance cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5339460660539339,
+     "CES": 0.2725026088855159,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N2_cell_to_niche"
+    }
+   ],
+   "CES": 0.7655856469788203,
+   "p_best": 0.17155933455261677,
+   "CES_iter1": 0.30915133610428985,
+   "n_chains": 5,
+   "best_chain": "Pericyte->plaque_adjacent",
+   "best_iteration": 3,
+   "lessons": [
+    "At cell resolution, specificity, marker AUROC and Endo\u2013Pericyte local contrasts were informative for cell assignment; program coexpression added little here.",
+    "Separate abundance from gene-dependent niche tests: Endo abundance was informative about the niche, not about gene localization.",
+    "Evaluate both chain links: Pericyte cell-assignment evidence exceeded its niche evidence, while Astro lacked a tested niche link; with only 2 units and 2 sections, check replication."
+   ],
+   "cost_usd": 0.14994,
+   "secs": 320.5
+  }
+ },
+ "CES": 0.7655856469788203,
+ "best_chain": "Pericyte->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

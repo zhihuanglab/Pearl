@@ -1,0 +1,504 @@
+{
+ "run_id": "screen1_ADG_Lef1_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Lef1",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Lef1 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Lef1_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Lef1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Lef1 is associated with Endo cells and is reduced within those cells in plaque_adjacent regions, consistent with impaired endothelial Wnt/\u03b2-catenin signaling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lef1 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.028830272968808843,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Lef1 is enriched in Endo relative to the full non-Endo population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Lef1 separates Endo from Pericyte (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5121156897141619,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Determine whether Lef1 distinguishes endothelial cells from a related vascular cell type rather than merely marking the vascular compartment."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lef1 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.028752497851549756,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether endothelial Lef1 enrichment persists against nearby non-Endo cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Lef1 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.09099498038909425,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 10,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Lef1 covaries positively with the endothelial identity program within Endo cells, distinguishing intrinsic identity association from isolated state-dependent expression."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014846934750019724,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Lef1 in Endo, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": 0.019844278944033594,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Lef1 expression is lower within endothelial cells near plaques rather than reflecting a difference in cell composition."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Endo fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.038293788100611695,
+         "gene_involving": false,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures endothelial representation independently of Lef1 to distinguish abundance changes from the proposed within-cell state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Endo with Lef1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.965,
+         "stat": 0.02566632339279413,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent regions contain a smaller fraction of Lef1-detectable endothelial cells, complementing the expression-level comparison without selecting a data-driven cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014846934750019724,
+     "CES": 1.8283632001220167,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Lef1-linked canonical Wnt activity is reduced within Pericyte cells in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.1712143189468787,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lef1 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.23,
+         "stat": 0.0019089390213368612,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Lef1 expression is enriched in Pericyte cells against the full alternative cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lef1 in Pericyte vs adjacent Endo (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.020904810217775162,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo",
+          "k": 10
+         },
+         "why": "Challenge intrinsic Pericyte attribution by comparing Lef1 with nearby endothelial cells that could contribute vascular neighbourhood signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Lef1 separates Pericyte from all_other (spin null, gene map rotated)",
+         "p": 0.16,
+         "stat": 0.5017576104471274,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Measure per-unit discrimination to check whether enrichment reflects broadly informative expression rather than a few high-expressing cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Lef1 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.085,
+         "stat": 0.029251178799344996,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 10,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Lef1 positively tracks the Pericyte identity program within Pericyte cells, complementing the existing between-cell-type comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.1712143189468787,
+     "CES": 0.7664599173482868,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque adjacency suppresses a Lef1-associated Wnt-responsive progenitor program in OPC, lowering Lef1 within these cells relative to plaque-distant OPC.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.03822422225148602,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lef1 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.705,
+         "stat": -0.0013444920267208157,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Lef1 expression is enriched in OPC relative to the broader cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lef1 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.45,
+         "stat": 0.00010634047327752693,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Determine whether OPC retain higher Lef1 expression than adjacent non-OPC cells, arguing against neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Lef1 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.5071826267435693,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Lef1 distinguishes OPC from mature oligodendrocytes rather than merely marking their shared lineage."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Lef1 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.07174462988110468,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Lef1 positively covaries with the OPC identity program within OPC, providing complementary evidence for an intrinsic progenitor association."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.03822422225148602,
+     "CES": 1.4176613424185651,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent astrocytes have reduced Lef1-associated canonical Wnt activity relative to plaque-distant astrocytes, contributing to the claimed regional decrease.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8535856976457051,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lef1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.885,
+         "stat": -0.0032857255763562177,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Lef1 is enriched in Astro cells relative to the overall non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lef1 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.83,
+         "stat": -0.0026923324415448853,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro-associated Lef1 exceeds expression in nearby non-Astro cells rather than reflecting a shared local signal or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Lef1 separates Astro from ['Endo', 'OPC'] (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4889018001339268,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "Endo",
+           "OPC"
+          ]
+         },
+         "why": "Challenge Astro attribution against endothelial and glial-progenitor alternatives that could also express Wnt-associated Lef1."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Lef1 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.74,
+         "stat": -0.018573018124079205,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Lef1 tracks the astrocyte identity program within Astro cells rather than reflecting unrelated state variation or neighbourhood signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8535856976457051,
+     "CES": 0.06875287039425473,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Lef1-associated neuronal Wnt signaling is reduced in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.16361255060037236,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lef1 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.765,
+         "stat": -0.0017023965775219158,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test whether Lef1 expression is higher in neurons than in the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lef1 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": -0.0017569364496068621,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare neurons with nearby non-neuronal cells to assess whether neuronal Lef1 enrichment survives local spatial matching."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Lef1 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.13,
+         "stat": 0.50180716808413,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit neuronal discrimination by Lef1 rather than relying solely on a mean-expression difference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Lef1 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.07,
+         "stat": 0.033804235005081784,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Lef1 positively tracks the neuronal identity program within Neuron cells rather than merely reflecting a nonspecific state or neighborhood signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.16361255060037236,
+     "CES": 0.7861833849714013,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8283632001220167,
+   "p_best": 0.014846934750019724,
+   "CES_iter1": 1.8283632001220167,
+   "n_chains": 5,
+   "best_chain": "Endo->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Pair broad specificity/local contrast with targeted marker AUROC: OPC-versus-MOL discrimination was informative despite weak broad OPC support, showing comparator dependence.",
+    "Separate niche abundance from gene-state evidence: Endo abundance enrichment was gene-independent, while within-Endo state and gene-high-fraction contrasts added little support.",
+    "Only Endo had a tested cell-to-niche link; other chains cannot establish plaque adjacency, and two units/two sections limit replication."
+   ],
+   "cost_usd": 0.11681999999999998,
+   "secs": 259.3
+  }
+ },
+ "CES": 1.8283632001220167,
+ "best_chain": "Endo->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

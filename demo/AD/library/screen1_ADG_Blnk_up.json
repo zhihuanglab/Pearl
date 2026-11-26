@@ -1,0 +1,456 @@
+{
+ "run_id": "screen1_ADG_Blnk_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Blnk",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Blnk is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Blnk_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Blnk",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Blnk is expressed in Micro and is upregulated within plaque-adjacent microglia relative to microglia farther from plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Blnk in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.06274406474740639,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Blnk is preferentially expressed in Micro rather than broadly across other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Blnk in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.05930757880546793,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Micro enrichment persists against nearby non-Micro cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Blnk ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.1798794000001817,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Tests whether Blnk tracks the Micro identity program within Micro cells rather than merely marking a spatially restricted state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Blnk separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5380191467641336,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Blnk consistently discriminates Micro from other cell types within units, complementing the existing expression and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014634146341463415,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Blnk in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.045,
+         "stat": 0.026062616505645224,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Blnk is elevated within plaque-adjacent microglia relative to plaque-distant microglia."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Blnk in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.09,
+         "stat": 0.04539598897808886,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether microglial Blnk expression declines with distance from the plaque-adjacent region, supporting a spatially localized state change."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures microglial enrichment so that increased cell abundance is not mistaken for within-microglia Blnk upregulation."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Blnk>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.02736525560953043,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "This tests whether plaque adjacency increases Blnk expression prevalence within Micro rather than merely increasing Micro abundance."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014634146341463415,
+     "CES": 1.8346326063360918,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "BLNK-expressing B-lineage cells within Other preferentially occupy plaque_adjacent regions, contributing to increased Blnk signal in that niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8040341751594605,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Blnk in Other vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.01003926481063796,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Test whether Blnk is preferentially expressed in Other rather than broadly expressed across the annotated cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Blnk in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.965,
+         "stat": -0.0036173716403288037,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Other cells with nearby non-Other cells to assess whether Blnk enrichment survives a spatially matched comparison."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Blnk ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.59,
+         "stat": -0.01819532197652717,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 10,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Assess whether Blnk tracks the Other identity program rather than behaving solely as a niche-associated state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8040341751594605,
+     "CES": 0.09472549134142573,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Blnk marks an inflammatory astrocyte state enriched in plaque_adjacent tissue relative to plaque_distant tissue.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9143754909662215,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Blnk in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.8,
+         "stat": -0.00231000584627258,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Blnk is elevated in Astro cells against the full non-Astro population without selecting a favorable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Blnk in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0601818432145094,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare Astro cells with spatially adjacent Micro cells to challenge a nearby inflammatory-cell source or neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Blnk ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": -0.04630599401595707,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Blnk tracks the Astro identity program within Astro cells, providing an independent check of intrinsic cell-type association."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9143754909662215,
+     "CES": 0.03887542333978576,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Blnk marks an inflammatory endothelial state preferentially localized to plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9549916381880317,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Blnk in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.88,
+         "stat": -0.005025944221802301,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Blnk is elevated in Endo relative to the full non-Endo population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Blnk in Endo vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.05320772154758021,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the alternative that apparent endothelial Blnk reflects signal from spatially adjacent immune cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Blnk ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.05257732664377984,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Determine whether Blnk tracks endothelial identity within Endo or instead behaves as a heterogeneous state-associated signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9549916381880317,
+     "CES": 0.020000431038970912,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Blnk marks an immune-responsive OPC state enriched in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7924528301886793,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Blnk in OPC vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.010609512376818583,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Blnk is elevated in OPC relative to the full cellular background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Blnk in OPC vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.05583741307018674,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the neighbourhood-bleed explanation by comparing OPC expression with spatially adjacent Micro cells."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Blnk separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.56,
+         "stat": 0.49978311246149043,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Blnk distinguishes OPC from mature oligodendrocytes rather than reflecting a shared oligodendroglial signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7924528301886793,
+     "CES": 0.10102657920288857,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8346326063360918,
+   "p_best": 0.014634146341463415,
+   "CES_iter1": 1.8346326063360918,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, specificity, local contrast and program coexpression were informative for prioritizing the Micro chain; alternative cell-type chains added little support.",
+    "For niche linkage, within-Micro state and gene-high-fraction comparisons were more informative than the distance gradient; abundance enrichment is contextual, not gene-specific evidence.",
+    "With only 2 units and 2 sections, check consistency across units and sections rather than treating cells or correlated tools as independent replication."
+   ],
+   "cost_usd": 0.105664,
+   "secs": 226.6
+  }
+ },
+ "CES": 1.8346326063360918,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

@@ -1,0 +1,504 @@
+{
+ "run_id": "screen1_ADG_Htra1_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Htra1",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Htra1 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Htra1_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Htra1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Htra1 is reduced within plaque-adjacent astrocytes relative to astrocytes farther from plaques, linking an astrocytic matrix-remodeling state to the claimed regional decrease.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Htra1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.24267558227315636,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Htra1 is enriched in Astro cells relative to the overall non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Htra1 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.22365865388308978,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Determine whether Astro expression exceeds nearby non-Astro expression, challenging neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Htra1 separates Astro from ['Endo', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.6237995677116095,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "Endo",
+           "Pericyte"
+          ]
+         },
+         "why": "Test whether Htra1 discriminates Astro cells from vascular cells that could alternatively account for matrix-remodeling expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Htra1 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.3185312454673491,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Htra1 tracks the astrocyte identity program within Astro cells, distinguishing identity-associated expression from a more restricted state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014689477635954093,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Htra1 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.55,
+         "stat": 0.005291484410852754,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Htra1 expression is lower within plaque-adjacent astrocytes than within plaque-distant astrocytes."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the alternative that regional differences reflect astrocyte abundance rather than a within-astrocyte expression change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Astro with Htra1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.415,
+         "stat": -0.00588436350710253,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer plaque-adjacent astrocytes express detectable Htra1, distinguishing reduced expression prevalence from changes confined to expression magnitude."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014689477635954093,
+     "CES": 1.8329936476308633,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Htra1 is associated with Pericyte and is downregulated within plaque-adjacent pericytes, potentially altering local vascular extracellular-matrix remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4131422579517651,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Htra1 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.019100589969597084,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Htra1 is enriched in Pericyte relative to the remaining cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Htra1 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.014977497477928193,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether pericyte Htra1 expression exceeds that of nearby non-pericyte cells, arguing against neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Htra1 separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.15,
+         "stat": 0.5068152554952678,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Determine whether Htra1 distinguishes Pericyte from Endo rather than merely marking the shared vascular compartment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Htra1 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.1506681211749362,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Htra1 covaries with the Pericyte identity program within Pericytes, distinguishing identity association from a variable state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4131422579517651,
+     "CES": 0.38390038126002607,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Htra1 is associated with Endo cells and is downregulated within plaque-adjacent Endo cells relative to plaque-distant Endo cells, consistent with altered vascular matrix remodeling near plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9792527811374422,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Htra1 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.024158833078755777,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Htra1 expression is higher in Endo than in the remaining cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Htra1 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0392764857759652,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether endothelial Htra1 enrichment persists against spatially adjacent non-Endo cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Htra1 separates Endo from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4851249118765889,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Assesses per-unit discrimination of Endo by Htra1 without relying solely on expression magnitude."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Htra1 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.028099026953926125,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Htra1 covaries with the Endo identity program within Endo cells rather than reflecting incidental expression or a separate state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9792527811374422,
+     "CES": 0.009105186355609012,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Htra1 is associated with OPCs and is downregulated within OPCs in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6098296756584394,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Htra1 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.915,
+         "stat": -0.01123038067688821,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Htra1 is enriched in OPCs relative to the full non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Htra1 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": -0.011737008304571797,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Htra1 expression exceeds that of nearby non-OPC cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Htra1 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.72,
+         "stat": 0.495300356879838,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess whether Htra1 distinguishes OPCs from mature oligodendrocytes rather than merely marking their shared lineage."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Htra1 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.33,
+         "stat": 0.018704964284628974,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Htra1 positively tracks the OPC identity program within OPCs, providing an intrinsic-association check distinct from the completed between-cell comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6098296756584394,
+     "CES": 0.21479144572806136,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Htra1 is associated with MOL cells and is downregulated within this population in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4570803717878622,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Htra1 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.45,
+         "stat": 0.0017744633077019928,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Htra1 is enriched in MOL relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Htra1 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.285,
+         "stat": 0.504699643120162,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Determine whether Htra1 distinguishes MOL from the closely related OPC population rather than marking the lineage generally."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Htra1 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0208189834918734,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Htra1 remains elevated in MOL compared with nearby non-MOL cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Htra1 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.495,
+         "stat": 0.015042377342297863,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Htra1 covaries positively with the MOL identity program despite weak between-cell-type specificity."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4570803717878622,
+     "CES": 0.34000742803740047,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8329936476308633,
+   "p_best": 0.014689477635954093,
+   "CES_iter1": 1.8329936476308633,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, combine specificity, local contrast, program coexpression and targeted marker AUROC; pairwise AUROC alone does not establish specificity against all other cells.",
+    "Separate niche abundance from gene-dependent state and gene-high fraction: cell enrichment can strengthen a chain without supporting a gene-specific niche association.",
+    "Only Astro had a tested cell-to-niche node; other chains assess gene-to-cell links only, and two units/two sections limit replication."
+   ],
+   "cost_usd": 0.117736,
+   "secs": 240.9
+  }
+ },
+ "CES": 1.8329936476308633,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

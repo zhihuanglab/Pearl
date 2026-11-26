@@ -1,0 +1,513 @@
+{
+ "run_id": "screen1_ADG_Grik5_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Grik5",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Grik5 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Grik5_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Grik5",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Grik5 is associated with Neuron cells and is elevated within neurons in plaque_adjacent regions relative to neurons farther from plaques.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005714285714285714,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Grik5 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.02818837550929941,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Grik5 expression is elevated in neurons compared with all measured non-neuronal cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Grik5 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.012201692249463901,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal enrichment persists against nearby non-neuronal cells sharing the local environment."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Grik5 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.537982909107887,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit neuronal discrimination without relying solely on expression magnitude in a small subset of cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Grik5 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.06620705558336232,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Grik5 expression tracks the neuronal identity program within neurons, complementing the between-cell-type and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8674225904928041,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Grik5 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": -0.027474091022505906,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Grik5 is elevated within plaque-adjacent neurons relative to plaque-distant neurons."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Grik5 in Neuron vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.78,
+         "stat": -0.029259280411182684,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether neuronal Grik5 declines with distance from plaque-adjacent regions, providing spatial evidence beyond the categorical contrast."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures neuronal representation so an abundance change is not mistaken for gene-specific state elevation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8674225904928041,
+     "CES": 0.06176927160550333,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Grik5 marks an astrocytic glutamate-response state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9485294117647058,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Grik5 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": -0.0071719971195270404,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Grik5 is elevated in astrocytes relative to the full non-astrocyte population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Grik5 in Astro vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.03281227329070981,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Test whether astrocytic Grik5 exceeds nearby neuronal expression, directly challenging neuronal signal bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Grik5 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4820791801835176,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of astrocytes by Grik5 rather than relying only on average expression differences."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9485294117647058,
+     "CES": 0.02294919807096859,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Grik5 is associated with an OPC glutamatergic-response state that is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.01937499312328241,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Grik5 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.485,
+         "stat": 0.0015259367521531647,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Grik5 is enriched in OPCs relative to the overall non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Grik5 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.295,
+         "stat": 0.0029732972279459123,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds nearby non-OPC expression, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Grik5 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5349505661659847,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess whether Grik5 distinguishes OPCs from mature oligodendrocytes rather than reflecting shared oligodendroglial expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Grik5 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.1366453364640827,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Grik5 tracks the OPC identity program within OPCs rather than relying solely on discrimination from MOL."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.7878639376612864,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Grik5 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.04187242309311223,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Grik5 is elevated within OPCs in the claimed niche relative to the specified comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.91,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether niche differences involve OPC abundance rather than, or alongside, a within-OPC expression change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Grik5 in OPC vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.61,
+         "stat": -0.0034635872526357497,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether OPC Grik5 expression declines with distance from plaque-adjacent regions, as expected for a spatially localized state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7878639376612864,
+     "CES": 0.10354877771990761,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated glutamatergic stress increases Grik5 expression in MOL within plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9962327121943819,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Grik5 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.04211277122436585,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Test whether Grik5 expression is elevated in MOL rather than broadly distributed across other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Grik5 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.015197746311804958,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether elevated Grik5 is attributable to MOL rather than shared local signal or neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Grik5 separates MOL from Neuron (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.42859290609019884,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Neuron"
+         },
+         "why": "Directly challenge MOL attribution against neurons as a plausible competing source of Grik5 expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Grik5 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.061267302953948284,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Grik5 covaries with the MOL identity program within MOL, providing complementary evidence about intrinsic expression rather than cross-cell-type enrichment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9962327121943819,
+     "CES": 0.0016392019207773973,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated microglial activation is accompanied by increased Grik5 expression in Micro cells within plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Grik5 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.03556393977635991,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Grik5 is elevated in Micro relative to the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Grik5 in Micro vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.055209188316508936,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Challenge neuronal neighborhood bleed by comparing Micro with spatially adjacent Neuron cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Grik5 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.17169442567440169,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Determine whether Grik5 follows the Micro identity program rather than representing an isolated or state-restricted signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.10354877771990761,
+   "p_best": 0.7878639376612864,
+   "CES_iter1": 0.06176927160550333,
+   "n_chains": 5,
+   "best_chain": "OPC->plaque_adjacent",
+   "best_iteration": 3,
+   "lessons": [
+    "Cross-check narrow marker-AUROC comparisons (e.g., OPC vs MOL) against all-other specificity and program coexpression; pairwise separation alone can be misleading.",
+    "Evaluate gene-to-cell and cell-to-niche links separately: strong cell-type evidence cannot substitute for informative plaque-state or distance-gradient evidence.",
+    "With only 2 units and 2 sections, prioritize replication-aware checks; cell-abundance tests are gene-independent context, not direct gene-to-niche evidence."
+   ],
+   "cost_usd": 0.12091199999999999,
+   "secs": 270.7
+  }
+ },
+ "CES": 0.10354877771990761,
+ "best_chain": "OPC->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

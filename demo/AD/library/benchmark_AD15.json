@@ -1,0 +1,956 @@
+{
+ "run_id": "benchmark_AD15",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Tmem119",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD15"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Tmem119",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Tmem119 is downregulated within Micro in plaque_adjacent relative to plaque_distant as microglia shift away from a homeostatic state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Tmem119 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.04873511076728255,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Tmem119 expression is higher in Micro than across the other observed cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Tmem119 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.04941247171345952,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to assess whether expression is cell-intrinsic rather than shared neighbourhood signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Tmem119 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5446628935144204,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Tmem119 consistently discriminates Micro from other cells within each unit rather than relying only on mean expression differences."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Tmem119 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": -0.06024556317521118,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Tmem119 within plaque-adjacent microglia against the specified distant comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures microglial representation independently of Tmem119 to distinguish compositional changes from within-cell-type downregulation."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Tmem119>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": -0.08629424011103401,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the predicted state change includes a lower fraction of microglia with detectable Tmem119, using zero as a prespecified detection threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.005,
+     "CES": 2.3010299956639813,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "If Astro cells express detectable Tmem119, plaque-associated astrocyte reactivity is accompanied by lower Tmem119 expression in plaque_adjacent than plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8951612903225806,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Tmem119 in Astro vs Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.049561870832125945,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro"
+         },
+         "why": "Directly challenges Astro attribution against the principal alternative cellular source of Tmem119."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Tmem119 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.004732557878914405,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Astro expression exceeds nearby non-Astro expression rather than reflecting neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Tmem119 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.74,
+         "stat": -0.015307618741071897,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Tests whether Tmem119 tracks the Astro identity program within Astro cells, supporting intrinsic cellular attribution."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8951612903225806,
+     "CES": 0.0480987063755776,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A microglia-like subset within Other has lower Tmem119 expression in plaque_adjacent than in plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Tmem119 in Other vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.008644335913848344,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Test whether Tmem119 is enriched in Other relative to the full alternative cell population, including Micro."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Tmem119 ~ Other identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": NaN,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 15,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Assess whether Tmem119 tracks the Other identity program rather than representing isolated expression in a heterogeneous label."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Tmem119 in Other vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.08183975999916121,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Use adjacent Micro cells as a stringent comparison for intrinsic Other expression versus signal associated with nearby microglia."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A pericyte-associated Tmem119 program is downregulated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8986452584044156,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Tmem119 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.003490698871982089,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Tmem119 is elevated in Pericyte relative to the full alternative cell population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Tmem119 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.75,
+         "stat": -0.019519237708149208,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 10,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Tests whether Tmem119 tracks the Pericyte identity program within Pericyte cells rather than an unrelated state or contaminating signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Tmem119 in Pericyte vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.06398583055208946,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Tests whether Pericyte Tmem119 exceeds nearby Micro expression, directly challenging a plausible microglial source of neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8986452584044156,
+     "CES": 0.04641171285145603,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "If MOL has genuine Tmem119 expression, plaque-associated oligodendrocyte state changes reduce that expression in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9983277591973244,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Tmem119 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.005899658076664194,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Tmem119 is enriched in MOL rather than broadly attributable to other cell types."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Tmem119 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.057933596348718946,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 10,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Tmem119 tracks the MOL identity program within MOL, supporting intrinsic expression rather than incidental detection."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Tmem119 in MOL vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.03494138920188195,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the neighbourhood-bleed alternative by testing for higher Tmem119 expression in MOL than in nearby Micro cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9983277591973244,
+     "CES": 0.000726852859041775,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.3010299956639813,
+   "p_best": 0.005,
+   "CES_iter1": 2.3010299956639813,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, specificity, local contrast and marker AUROC provide complementary gene-to-cell checks; all-other and Micro-reference comparisons answer different questions.",
+    "For a supported cell-type chain, region contrasts in state and gene-high fraction inform gene-to-niche links; abundance alone is contextual, not gene-specific evidence.",
+    "With only 2 units and 2 sections, prioritize chains with gene-to-cell support and check unit/section consistency; many cells do not establish broad replication."
+   ],
+   "cost_usd": 0.09242600000000001,
+   "secs": 256.1
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Tmem119",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Tmem119 is enriched in Micro but downregulated in plaque_adjacent microglia as they shift away from a homeostatic state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.1560660372595547,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Tmem119 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.14,
+         "stat": 0.0016092640115133363,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Tmem119 is enriched in Micro relative to the remaining cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Tmem119 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.32,
+         "stat": 0.0005713058270241853,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether Micro enrichment persists against nearby non-Micro cells, arguing against neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Tmem119 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.115,
+         "stat": 0.033438322758712474,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Determine whether Tmem119 tracks the Micro identity program within Micro cells, supporting an intrinsic homeostatic identity association."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Tmem119 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.15,
+         "stat": 0.5011130049862623,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Micro from the remaining cell types, complementing mean enrichment and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014776798248076817,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Tmem119 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.68,
+         "stat": 0.0005548754411920489,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Tmem119 within Micro rather than a difference caused by cell-type composition."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Distinguishes altered Micro abundance from the hypothesized within-Micro gene-state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Tmem119>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.645,
+         "stat": 0.0008211889891279207,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the predicted downregulation includes a smaller fraction of Micro with detectable Tmem119, using zero as a prespecified detection cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.1560660372595547,
+     "CES": 0.8066915968450893,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "If detectable in Astro, Tmem119 is reduced in plaque_adjacent astrocytes relative to plaque_distant astrocytes.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.14972041006523765,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Tmem119 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.225,
+         "stat": 0.001312526049763361,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Tmem119 is enriched in Astro relative to the overall non-Astro population rather than merely detectable."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Tmem119 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.765,
+         "stat": -0.001268126981210856,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds nearby Micro expression, directly challenging a plausible neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Tmem119 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.07,
+         "stat": 0.04037347283634295,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Tmem119 tracks the Astro identity program within Astro cells, supporting intrinsic expression rather than incidental detection."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014755558487827405,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Tmem119 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.525,
+         "stat": -0.0009730102756664778,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction in Tmem119 within Astro cells in plaque_adjacent versus plaque_distant regions."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Astro with Tmem119>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.71,
+         "stat": 0.0016597623832765949,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the predicted reduction includes fewer Astro cells with detectable Tmem119, which is informative for potentially sparse expression."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether the niche differs in Astro abundance, providing a composition alternative distinct from within-Astro gene-state changes."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.14972041006523765,
+     "CES": 0.8247189920784143,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "If Other contains unclassified microglia-like cells, reduced Tmem119 in their plaque-adjacent state could support the claimed regional decrease.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3849516078676241,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Tmem119 in Other vs ['Astro', 'Endo', 'MOL', 'Neuron', 'OPC', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.75,
+         "stat": -0.0009546783213775145,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": [
+           "Astro",
+           "Endo",
+           "MOL",
+           "Neuron",
+           "OPC",
+           "Pericyte"
+          ]
+         },
+         "why": "Tests enrichment against non-microglial identities without requiring unclassified microglia-like cells to exceed annotated Micro cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Tmem119 ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.2,
+         "stat": 0.016791023240622645,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Tests whether Tmem119 tracks an intrinsic Other identity program rather than appearing as an isolated transcript signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Tmem119 in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.685,
+         "stat": -0.0003272773491024996,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether expression is elevated within Other relative to neighbouring cells, including potential Micro sources of neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3849516078676241,
+     "CES": 0.4145938620680901,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "If OPCs express Tmem119, plaque-associated changes in their state may reduce its expression in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3669154140036419,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Tmem119 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.495,
+         "stat": 0.00012747451527276871,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Tmem119 is enriched in OPCs without excluding Micro, a biologically important alternative source."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Tmem119 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.2,
+         "stat": 0.0008604664829362523,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds that in nearby non-OPC cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Tmem119 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.865,
+         "stat": -0.03076191061273746,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Tmem119 tracks the OPC identity program within OPCs, supporting an intrinsic gene-to-cell link."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3669154140036419,
+     "CES": 0.43543404328326507,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A Tmem119-associated pericyte state is reduced in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.11168171063009379,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Tmem119 in Pericyte vs Micro (spin null, gene map rotated)",
+         "p": 0.8,
+         "stat": -0.0015822484227562572,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Micro"
+         },
+         "why": "Tests whether Tmem119 preferentially marks Pericyte over the key alternative cellular source."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Tmem119 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.295,
+         "stat": 0.0006394478034137729,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Pericyte expression exceeds nearby non-Pericyte expression rather than reflecting neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Tmem119 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.045,
+         "stat": 0.04687050387513216,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Tests whether Tmem119 tracks the Pericyte identity program within Pericyte cells."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8957329163889886,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Tmem119 in Pericyte, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": 0.01052062399586839,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted reduction of Tmem119 expression within Pericyte cells in plaque_adjacent relative to plaque_distant."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Pericyte fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.79,
+         "stat": -0.0027150512661412857,
+         "gene_involving": false,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether a change in Pericyte fraction could explain the regional association without a within-cell-type state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Pericyte with Tmem119>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.965,
+         "stat": 0.021504536374694506,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the fraction of Pericyte cells with detectable Tmem119 expression is reduced in plaque_adjacent using a non-optimized positivity threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8957329163889886,
+     "CES": 0.04782146604071778,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N2_cell_to_niche"
+    }
+   ],
+   "CES": 0.8247189920784143,
+   "p_best": 0.14972041006523765,
+   "CES_iter1": 0.8066915968450893,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "Program coexpression was more informative than specificity/local contrast in Micro, Astro and Pericyte; retain it as a complementary screen, not proof of cell specificity.",
+    "Micro/Astro abundance contrasts informed plaque-adjacent niche context, but were gene-independent; gene-state and gene-high-fraction contrasts added little here.",
+    "Other/OPC chains lacked cell-to-niche tests, so their scores cannot establish complete niche links; distinguish missing evidence from negative evidence."
+   ],
+   "cost_usd": 0.123988,
+   "secs": 287.8
+  }
+ },
+ "CES": 2.3010299956639813,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.8247189920784143
+ },
+ "margin": 1.4763110035855669
+}

@@ -1,0 +1,414 @@
+{
+ "run_id": "screen1_ADG_Crem_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Crem",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Crem is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Crem_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Crem",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Crem is preferentially expressed in Neuron cells and increases within neurons in plaque_adjacent relative to plaque_distant regions as part of altered activity-dependent transcription.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.07411457325333849,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Crem in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.185,
+         "stat": 0.0018395777369478224,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Directly tests the claimed elevation of Crem in neurons relative to the remaining cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Crem in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.575,
+         "stat": -0.00045011391386704744,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether neuronal Crem elevation persists against nearby non-neuronal cells, addressing shared neighborhood signal or bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Crem separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.5034202158910744,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assesses per-unit neuronal discrimination beyond a mean-expression difference driven by a small subset of cells."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.21434030344412847,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Crem in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.175,
+         "stat": 0.00814116928686597,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether neuronal Crem is higher in plaque_adjacent than in the explicitly hypothesized reference region."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether neuronal representation changes between regions, distinguishing abundance context from gene-dependent state evidence."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Crem in Neuron vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.13,
+         "stat": 0.037853382673013455,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether neuronal Crem declines with distance from plaque_adjacent, as expected for a spatially localized transcriptional response."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Crem>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.235,
+         "stat": 0.013220261549882931,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether plaque-adjacent regions contain a greater fraction of Crem-expressing neurons than the biologically matched plaque-distant regions, independently of neuronal abundance."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.21434030344412847,
+     "CES": 0.6688961587871789,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Crem is elevated in plaque-adjacent Micro cells relative to plaque-distant Micro cells as part of a plaque-associated activation state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8530735734886614,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Crem in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.9,
+         "stat": -0.0023539682474549434,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Crem expression is elevated in Micro relative to the other cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Crem separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.925,
+         "stat": 0.4975292596160146,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Crem consistently discriminates Micro from other cells rather than showing only a mean shift driven by a few high-expressing cells."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Crem in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.755,
+         "stat": -0.0011606829668769718,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to test whether the signal is cell-associated rather than shared spatial background or neighbourhood bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8530735734886614,
+     "CES": 0.06901351140900314,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Crem is associated with Astro cells and is elevated within plaque-adjacent Astro cells relative to plaque-distant Astro cells.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7278382581648524,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Crem in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.75,
+         "stat": -0.0016171770808564474,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Crem expression is higher in Astro than in the remaining cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Crem in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.8,
+         "stat": -0.001307151443110647,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro enrichment persists relative to nearby non-Astro cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Crem ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.65,
+         "stat": -0.011316825235203729,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Crem tracks the Astro identity program within Astro cells rather than behaving solely as a state-associated gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7278382581648524,
+     "CES": 0.13796511985009796,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Crem is associated with an OPC stress-responsive state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3875702737940026,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Crem in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.795,
+         "stat": -0.001471012815208398,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Crem expression is elevated in OPCs relative to the broader cellular background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Crem in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.82,
+         "stat": -0.0018024202253702506,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Crem elevation persists relative to nearby non-OPC cells rather than reflecting a shared local signal or neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Crem separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.19,
+         "stat": 0.5023547789895326,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess whether Crem distinguishes OPCs from mature oligodendrocytes rather than marking the oligodendrocyte lineage generally."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3875702737940026,
+     "CES": 0.411649540244359,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated vascular stress induces a CREM-linked endothelial transcriptional state, producing higher Crem expression in Endo cells in plaque_adjacent than plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3735849056603774,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Crem in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.33,
+         "stat": 0.0009286990310981916,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Compare Endo with all other cells to test endothelial Crem enrichment without selecting a favourable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Crem in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.325,
+         "stat": 0.000706754096247961,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Endo with nearby non-Endo cells to assess whether the signal exceeds the local background expected from neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Crem separates Endo from all_other (spin null, gene map rotated)",
+         "p": 0.52,
+         "stat": 0.4999384000407314,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Endo by Crem expression as a distribution-level complement to expression enrichment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3735849056603774,
+     "CES": 0.4276106793392579,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.6688961587871789,
+   "p_best": 0.21434030344412847,
+   "CES_iter1": 0.6688961587871789,
+   "n_chains": 5,
+   "best_chain": "Neuron->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, marker AUROC can complement specificity and local contrast; retain biologically relevant references such as OPC versus MOL.",
+    "Gene-linked region contrasts and distance gradients probe niche association; abundance_in_region is contextual, not gene-specific evidence.",
+    "A strong gene-to-cell node cannot replace cell-to-niche support; with only 2 units and 2 sections, prioritize replication over expanding weak chains."
+   ],
+   "cost_usd": 0.093968,
+   "secs": 218.6
+  }
+ },
+ "CES": 0.6688961587871789,
+ "best_chain": "Neuron->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

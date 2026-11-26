@@ -1,0 +1,469 @@
+{
+ "run_id": "screen1_ADG_Adamts4_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Adamts4",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Adamts4 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Adamts4_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Adamts4",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Reduced Adamts4 in MOL contributes to decreased extracellular proteoglycan remodeling in the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.024,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adamts4 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.005284461590354494,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Adamts4 is enriched in MOL relative to the other measured cell types without selectively excluding competing sources."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Adamts4 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.24,
+         "stat": 0.021852711834535236,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Tests whether Adamts4 tracks the MOL identity program within MOL rather than behaving solely as a variable state gene."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adamts4 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.0034402068075278015,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether MOL expression exceeds that of nearby non-MOL cells, challenging neighbourhood bleed as an alternative explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Adamts4 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.08,
+         "stat": 0.502332195144253,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Assess whether Adamts4 consistently discriminates MOL from OPC across units, beyond the existing broad-reference enrichment tests."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014887218045112782,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Adamts4 in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": -0.011110511529761904,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Test whether Adamts4 expression within MOL is lower adjacent to plaques than in the distal comparison niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.66,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether a change in MOL fraction could explain a regional Adamts4 difference without a within-MOL state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of MOL with Adamts4>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": -0.014505893019038985,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether reduced Adamts4 extends to a smaller fraction of expressing MOL rather than only lower expression magnitude."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.024,
+     "CES": 1.6197887582883939,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adamts4 is associated with an extracellular-matrix-remodeling OPC state that is downregulated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.03660310960920221,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adamts4 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.205,
+         "stat": 0.001567251979566333,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Adamts4 is elevated in OPCs relative to the full non-OPC population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Adamts4 separates OPC from ['MOL'] (spin null, gene map rotated)",
+         "p": 0.89,
+         "stat": 0.4976678048557471,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": [
+           "MOL"
+          ]
+         },
+         "why": "Test whether Adamts4 distinguishes OPCs from mature oligodendrocytes rather than marking the oligodendrocyte lineage generally."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adamts4 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.305,
+         "stat": 0.000615964583386993,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC enrichment persists against adjacent non-OPC cells, addressing neighborhood-associated expression or bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Adamts4 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.069805792043418,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Adamts4 covaries positively with the OPC identity program within OPCs despite weak between-cell-type specificity."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.03660310960920221,
+     "CES": 1.4364820176451891,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adamts4 is associated with an astrocytic extracellular-matrix remodeling program that is downregulated in Astro cells in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.728027011075267,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adamts4 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.575,
+         "stat": 0.00023284016951602426,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Adamts4 expression is enriched in Astro against the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adamts4 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.76,
+         "stat": -0.0010199637943632568,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro enrichment persists against nearby non-Astro cells, addressing shared spatial exposure and neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Adamts4 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.73,
+         "stat": 0.4995855361328362,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Adamts4 consistently discriminates Astro from other cells rather than showing enrichment driven by expression outliers."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Adamts4 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.03744489329201814,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Adamts4 positively tracks the Astro identity program within Astro cells, distinguishing an intrinsic identity association from a state-restricted or neighbourhood-associated signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.728027011075267,
+     "CES": 0.13785250730328125,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adamts4 is reduced in plaque-adjacent neurons relative to plaque-distant neurons, linking neuronal extracellular-matrix remodeling to the claimed regional decrease.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.37989887524507276,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adamts4 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.59,
+         "stat": -0.0004820565256240016,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test whether Adamts4 is enriched in neurons relative to the full set of alternative cellular sources."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Adamts4 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.32,
+         "stat": 0.0067746667939170635,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Adamts4 tracks neuronal identity within neurons rather than only a variable cellular state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adamts4 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.325,
+         "stat": 0.0006111487037169406,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Adamts4 enrichment persists against nearby non-neuronal cells, challenging neighborhood bleed as an explanation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.37989887524507276,
+     "CES": 0.4203319922457048,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Adamts4 is linked to a microglial extracellular-matrix-remodeling state that is reduced in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8755297834130299,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Adamts4 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.81,
+         "stat": -0.0016573527033704786,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Adamts4 is enriched in Micro against the full non-Micro background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Adamts4 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.905,
+         "stat": -0.0019367810015772867,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro expression exceeds nearby non-Micro expression, addressing local neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Adamts4 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": 0.49844418892037734,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit Micro discrimination without relying solely on average expression enrichment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8755297834130299,
+     "CES": 0.057729075677709525,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.6197887582883939,
+   "p_best": 0.024,
+   "CES_iter1": 1.6197887582883939,
+   "n_chains": 5,
+   "best_chain": "MOL->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Pair specificity and local contrast with MOL\u2013OPC marker AUROC; program coexpression alone does not distinguish closely related cell types.",
+    "For plaque-adjacent links, test within-cell state and gene-high fraction separately from abundance; these address different effects.",
+    "Require a cell-to-niche test before interpreting a full chain; with only 2 units and 2 sections, cell-level evidence does not establish replicated niche association."
+   ],
+   "cost_usd": 0.09750800000000001,
+   "secs": 231.3
+  }
+ },
+ "CES": 1.6197887582883939,
+ "best_chain": "MOL->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

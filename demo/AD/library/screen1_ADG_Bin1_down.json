@@ -1,0 +1,573 @@
+{
+ "run_id": "screen1_ADG_Bin1_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Bin1",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Bin1 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Bin1_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Bin1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Bin1 is preferentially associated with MOL cells and is downregulated within MOL cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Bin1 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.33464440317426614,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Directly tests the claimed preferential association of Bin1 with MOL without selecting a favorable reference cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Bin1 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.2649738757788708,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether MOL enrichment remains relative to nearby non-MOL cells, challenging a neighborhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Bin1 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.2184101592924416,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 10,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Tests whether Bin1 tracks the MOL identity program within MOL cells rather than merely marking a restricted cellular state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Bin1 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.6073476265204849,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Determine whether Bin1 preferentially discriminates MOL from oligodendrocyte precursor cells rather than merely distinguishing the oligodendroglial lineage from unrelated cells."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.4553503759398496,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Bin1 in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.37,
+         "stat": -0.0389847925124458,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted decrease in Bin1 within MOL cells in plaque_adjacent relative to plaque_distant regions."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of MOL with Bin1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.44,
+         "stat": -0.010103299541196153,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the predicted suppression includes a lower fraction of MOL cells with detectable Bin1, using zero as a prespecified detection threshold."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.62,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Assesses the gene-independent abundance alternative, which alone would not establish Bin1 downregulation within MOL cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4553503759398496,
+     "CES": 0.34165430053200585,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Bin1 is associated with Micro, with lower Bin1 expression within plaque-adjacent Micro than within plaque-distant Micro.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2372342602278344,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Bin1 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.675,
+         "stat": -0.008643307458929356,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Compare Micro with all other cells to test broad Bin1 enrichment without selecting a favorable reference subset."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Bin1 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.075,
+         "stat": 0.01318872985909569,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby non-Micro cells to assess whether enrichment persists against the local expression background."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Bin1 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.985,
+         "stat": -0.05069126399526327,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Bin1 tracks the Micro identity program within Micro cells rather than merely reflecting a regional state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Bin1 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": 0.48762859745282894,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether higher Bin1 expression consistently discriminates Micro from the full non-Micro population across units despite the weak and discordant existing evidence."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.011538461538461539,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Bin1 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.05,
+         "stat": -0.0852494878385047,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Bin1 expression is lower within plaque-adjacent Micro than within plaque-distant Micro."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether the niche association instead reflects altered Micro abundance rather than altered Bin1 expression within Micro."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Bin1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": -0.08128614388156374,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the claimed decrease includes fewer Micro with detectable Bin1 expression, using a fixed zero threshold rather than a tuned high-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2372342602278344,
+     "CES": 0.6248225920638173,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Bin1 is associated with Neuron, and plaque-adjacent neuronal stress is accompanied by lower Bin1 within neurons relative to plaque-distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3944841840788541,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Bin1 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.036141115888639136,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Bin1 is elevated in neurons relative to the full non-neuronal population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Bin1 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.185,
+         "stat": 0.03618105335460377,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Bin1 tracks neuronal identity within neurons rather than only a variable stress state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Bin1 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.885,
+         "stat": -0.009484986179413868,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare neurons with nearby non-neuronal cells to distinguish intrinsic neuronal expression from shared neighborhood signal or bleed."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3944841840788541,
+     "CES": 0.40397040412749274,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Bin1 expression is linked to OPC biology and decreases within OPCs in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.0066555740432612314,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Bin1 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.06208200279073278,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Bin1 is enriched in OPCs relative to the full observed cellular background."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Bin1 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.223308929345627,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Bin1 tracks the OPC identity program within OPCs rather than merely marking a variable state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Bin1 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.04659355902511269,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 20
+         },
+         "why": "Test whether OPC Bin1 enrichment persists against nearby non-OPC cells, challenging neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Bin1 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.3926523734795151,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Bin1 is higher in OPCs than in mature oligodendrocytes rather than merely marking their shared lineage."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.6163484075554944,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Bin1 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.655,
+         "stat": 0.0031880599319727976,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the predicted decrease in Bin1 expression within OPCs near plaques relative to distant OPCs."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.875,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether regional differences reflect altered OPC representation, which alone would not establish a Bin1 state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Bin1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.455,
+         "stat": -0.02001115305422102,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent OPCs have a lower fraction of cells with detectable Bin1 using a prespecified zero-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6163484075554944,
+     "CES": 0.21017372175716953,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Bin1 is associated with an astrocytic membrane-trafficking program that is downregulated in plaque-adjacent astrocytes relative to plaque-distant astrocytes.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Bin1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.14399719020398177,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Bin1 is enriched in astrocytes against the full competing cell-type background rather than a selectively favorable reference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Bin1 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.22565322855360326,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Bin1 tracks the astrocyte identity program within astrocytes, supporting an intrinsic association rather than incidental detection."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Bin1 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.14906205421346552,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare astrocytes with nearby non-astrocytes to assess whether local neighborhood signal could explain the apparent Bin1 association."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.6248225920638173,
+   "p_best": 0.2372342602278344,
+   "CES_iter1": 0.34165430053200585,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "Use reciprocal MOL\u2013OPC marker-AUROC comparisons to resolve related cell types; all-other contrasts and overlapping programs alone may not distinguish them.",
+    "Test gene-to-cell and cell-to-niche links separately: strong cell-type evidence need not support plaque adjacency; Neuron/Astro chains lack a tested niche link here.",
+    "Separate gene-dependent regional tests from abundance enrichment, which is not gene-specific; with only 2 units and 2 sections, treat cell-level significance cautiously."
+   ],
+   "cost_usd": 0.130034,
+   "secs": 279.4
+  }
+ },
+ "CES": 0.6248225920638173,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

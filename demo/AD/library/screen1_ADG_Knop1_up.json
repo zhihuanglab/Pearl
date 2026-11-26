@@ -1,0 +1,511 @@
+{
+ "run_id": "screen1_ADG_Knop1_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Knop1",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Knop1 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Knop1_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Knop1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Knop1 is elevated in a biosynthetically activated Micro state that is preferentially localized to plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.22512633563796355,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Knop1 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.455,
+         "stat": 0.0003182217061545971,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Knop1 expression is elevated in Micro relative to the overall non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Knop1 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.16,
+         "stat": 0.0029722406356466878,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain elevated Knop1 relative to nearby non-Micro cells, challenging neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Knop1 separates Micro from ['Astro', 'MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.205,
+         "stat": 0.5020510345304635,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": [
+           "Astro",
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess per-unit discrimination of Micro from alternative glial cell types rather than relying solely on an all-other expression contrast."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014591009579955783,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Knop1 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.44,
+         "stat": 0.00011054783058738263,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Test whether Knop1 is elevated within Micro near plaques relative to Micro in the plaque-distant comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether plaque-adjacent localization reflects increased Micro fraction, independently of Knop1 expression."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Knop1 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.3,
+         "stat": 0.01935811959985177,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Test whether Knop1 expression within Micro declines with distance from plaque-adjacent regions, supporting spatially localized expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.22512633563796355,
+     "CES": 0.647573697566184,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Knop1 is preferentially elevated in reactive Astro cells whose increased biosynthetic activity is associated with the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.928123643728601,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Knop1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.875,
+         "stat": -0.006484980707538626,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Knop1 is elevated in Astro relative to the overall non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Knop1 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": -0.004571318282881003,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds nearby non-Astro expression, challenging a shared neighbourhood or bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Knop1 separates Astro from Micro (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": 0.4939404242100942,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro"
+         },
+         "why": "Assess whether Knop1 distinguishes Astro from Micro rather than merely marking a shared plaque-associated reactive state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.928123643728601,
+     "CES": 0.03239416363877699,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Knop1 is elevated in plaque-adjacent OPC as part of a biosynthetic response associated with attempted oligodendroglial repair.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.160807669959326,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Knop1 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.375,
+         "stat": 0.0009423690286325982,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Knop1 is elevated in OPC relative to the full non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Knop1 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.205,
+         "stat": 0.0023111313509336768,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC retain higher Knop1 expression than nearby non-OPC cells sharing their local environment, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Knop1 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.09,
+         "stat": 0.5052685081497386,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess whether Knop1 distinguishes OPC from mature oligodendrocytes rather than reflecting a shared oligodendroglial signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.8472226084538377,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Knop1 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": -0.01789405422193878,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the claimed increase in Knop1 within OPC against a biologically matched, plaque-distant baseline."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.885,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether plaque adjacency changes OPC representation independently of Knop1 expression."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Knop1 in OPC vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.81,
+         "stat": -0.03450372582773824,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Knop1 expression in OPC declines with distance from the plaque-adjacent niche, supporting spatial localization rather than uniform elevation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8472226084538377,
+     "CES": 0.07200246343440443,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Knop1 expression is preferentially associated with Neuron and increases within neurons in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.05836760365765155,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Knop1 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.16,
+         "stat": 0.004822995578904407,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Knop1 expression is higher in neurons than in the remaining cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Knop1 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.145,
+         "stat": 0.002321094171551108,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check neuronal enrichment relative to nearby non-neuronal cells to challenge a neighborhood-driven explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Knop1 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.5099308934720922,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Knop1 consistently discriminates neurons from other cells rather than showing enrichment driven by a few high-expression cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Knop1 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.065,
+         "stat": 0.037850147625070725,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Knop1 covaries with a multi-marker neuronal identity program within neurons, complementing the weak between-cell-type contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.9510372988116383,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Knop1 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.87,
+         "stat": -0.017740099677779647,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the claimed increase in Knop1 expression within neurons near plaques."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether neuronal enrichment or depletion is a separate compositional explanation rather than evidence of altered Knop1 state."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Knop1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.04350122779966878,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the fraction of neurons with detectable Knop1 increases, distinguishing broader expression prevalence from an expression-level shift alone."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9510372988116383,
+     "CES": 0.021802450096841054,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent mature oligodendrocytes upregulate Knop1 as part of a stress-associated nucleolar response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6848605577689244,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Knop1 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.675,
+         "stat": -0.0028289004106751385,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Knop1 elevation is associated with MOL across the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Knop1 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.54,
+         "stat": -0.0003637351834901627,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Determine whether MOL retain elevated Knop1 compared with nearby non-MOL cells sharing the local environment."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Knop1 separates MOL from all_other (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": 0.4943285023471605,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of MOL by Knop1 using the same broad reference rather than a selectively favorable comparator."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6848605577689244,
+     "CES": 0.16439784479398567,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.647573697566184,
+   "p_best": 0.22512633563796355,
+   "CES_iter1": 0.647573697566184,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Neuron marker AUROC and program coexpression were more informative than broad specificity/local contrast; assess gene\u2192cell and cell\u2192niche steps separately.",
+    "Micro abundance supplied niche-context evidence, not gene-specific localization; pair abundance tests with within-cell state or distance comparisons.",
+    "With only 2 units and 2 sections, check unit/section consistency before generalizing; untested Astro/MOL niche steps remain unassessed."
+   ],
+   "cost_usd": 0.120098,
+   "secs": 262.9
+  }
+ },
+ "CES": 0.647573697566184,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

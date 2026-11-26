@@ -1,0 +1,403 @@
+{
+ "run_id": "screen1_ADG_Gldc_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Gldc",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Gldc is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Gldc_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Gldc",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Gldc is associated with an astrocytic glycine-metabolism state that is elevated within Astro cells in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gldc in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.1629121203270824,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Gldc is elevated in Astro cells relative to the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gldc in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.14927907624947806,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro-associated Gldc elevation persists against spatially adjacent non-Astro cells rather than reflecting a shared local signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gldc separates Astro from ['MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5846487316965601,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": [
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess per-unit discrimination against alternative macroglial populations rather than relying solely on a broad all-other comparison."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014767902123065852,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Gldc in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.72,
+         "stat": -0.00652142350482135,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Gldc is elevated within Astro cells near plaques rather than merely reflecting more Astro cells."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Gldc in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.57,
+         "stat": 0.009540853236841798,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Astro Gldc expression declines with increasing distance from the plaque-adjacent niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Assesses compositional enrichment using the same comparator so abundance can be distinguished from within-Astro state elevation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014767902123065852,
+     "CES": 1.830681194673612,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent OPCs upregulate Gldc as part of a reactive progenitor metabolic state relative to plaque-distant OPCs.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.13591240875912408,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gldc in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.011466304222969279,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Gldc expression is elevated in OPCs relative to the overall non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gldc in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": -0.012054445339343205,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds that of nearby non-OPC cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gldc separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.05,
+         "stat": 0.5087393972977603,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess whether Gldc distinguishes OPCs from mature oligodendrocytes rather than reflecting shared lineage expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.13591240875912408,
+     "CES": 0.8667408905110829,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent Micro increase Gldc expression as part of activation-associated glycine and one-carbon metabolic remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gldc in Micro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.028980632071383447,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Gldc is elevated in Micro relative to the overall non-Micro cellular background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gldc in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.03865609054258675,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Micro retain elevated Gldc relative to nearby non-Micro cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gldc separates Micro from Astro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4074807805869659,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro"
+         },
+         "why": "Tests whether Gldc distinguishes Micro from a plausible alternative glial source of glycine-metabolism expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Gldc-associated glycine-cleavage metabolism is elevated in plaque-adjacent MOL relative to plaque-distant MOL.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9656480035690388,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Gldc in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": -0.01512174120577274,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Gldc is elevated in MOL relative to the full non-MOL population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gldc in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.028174158348588538,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL retain higher Gldc expression than nearby non-MOL cells, addressing neighborhood bleed and shared spatial exposure."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gldc separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.925,
+         "stat": 0.4912606027022397,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Assess whether Gldc distinguishes mature oligodendrocytes from their related precursor population within individual units."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9656480035690388,
+     "CES": 0.015181153052635102,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent neurons have increased Gldc expression relative to plaque-distant neurons, reflecting altered mitochondrial glycine and one-carbon metabolism.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5604999894805495,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Gldc separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.595,
+         "stat": 0.4962545472308872,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Gldc consistently discriminates Neuron from the full non-neuronal population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Gldc in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.011602059864546104,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare neurons with nearby non-neuronal cells to distinguish neuronal enrichment from shared spatial signal or neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Gldc ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.375,
+         "stat": 0.003739498773217567,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Determine whether Gldc tracks the neuronal identity program rather than only a heterogeneous metabolic state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5604999894805495,
+     "CES": 0.2514243912198365,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.830681194673612,
+   "p_best": 0.014767902123065852,
+   "CES_iter1": 1.830681194673612,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, specificity and local contrast against all_other plus marker AUROC against related cell types provide complementary gene-to-cell checks; here they agreed most clearly for Astro.",
+    "Separate gene-dependent state and distance tests from gene-independent abundance: cell enrichment near plaques cannot establish a gene-specific niche link.",
+    "With only 2 units and 2 sections, prioritize well-supported cell-type chains and treat weak comparator or coexpression results as inconclusive rather than broadly inapplicable."
+   ],
+   "cost_usd": 0.091562,
+   "secs": 195.6
+  }
+ },
+ "CES": 1.830681194673612,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

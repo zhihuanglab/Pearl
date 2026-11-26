@@ -1,0 +1,469 @@
+{
+ "run_id": "screen1_ADG_Inpp5d_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Inpp5d",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Inpp5d is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Inpp5d_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Inpp5d",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Inpp5d is preferentially associated with Micro, within which its expression or gene-high fraction is reduced in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.05515941379603377,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Inpp5d in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.085,
+         "stat": 0.0026706122955056266,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Inpp5d expression is higher in Micro than in the remaining cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Inpp5d in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.0026067582066246057,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Inpp5d expression than nearby non-Micro cells sharing their spatial environment."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Inpp5d separates Micro from ['Astro', 'MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.07,
+         "stat": 0.5015959381847609,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": [
+           "Astro",
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess whether Inpp5d consistently discriminates Micro from alternative glial cell types within each unit."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Inpp5d ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.15463917525773196,
+         "stat": 0.025546187052577617,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Inpp5d positively tracks the Micro identity program within Micro cells, complementing the existing between-cell and spatial comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.0148257413634974,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Inpp5d in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.915,
+         "stat": 0.007894662575924843,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Inpp5d expression within Micro is lower near plaques than in the distant reference niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separates changes in Micro representation from gene-specific changes within Micro."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Inpp5d>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.795,
+         "stat": 0.004637982882257691,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer plaque-adjacent Micro express detectable Inpp5d, using a prespecified zero threshold rather than an unsupported high-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.05515941379603377,
+     "CES": 1.2583803579149804,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Macrophage-like cells within Other mediate an Inpp5d-associated pathway to plaque_adjacent, with lower within-cell Inpp5d expression there than in plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.31865948473871775,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Inpp5d in Other vs all_other (spin null, gene map rotated)",
+         "p": 0.305,
+         "stat": 7.077144890022934e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Test whether Inpp5d is enriched in Other relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Inpp5d ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.1457286432160804,
+         "stat": 0.013609150890731713,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Assess whether within-Other Inpp5d expression tracks the cell identity program rather than an isolated state signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Inpp5d in Other vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.805,
+         "stat": -0.0011754027012246268,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro",
+          "k": 15
+         },
+         "why": "Challenge microglial neighborhood bleed by comparing Other cells with spatially adjacent Micro cells."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Inpp5d separates Other from Micro (spin null, gene map rotated)",
+         "p": 0.855,
+         "stat": 0.498961969944492,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro"
+         },
+         "why": "Test whether Inpp5d discriminates Other from Micro in the required upward direction using per-unit expression ranking rather than spatial mean contrast."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.31865948473871775,
+     "CES": 0.49667315043569443,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated astrocytes exhibit reduced Inpp5d expression relative to plaque-distant astrocytes, contributing to the claimed decrease in plaque_adjacent.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3824526719452041,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Inpp5d separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.685,
+         "stat": 0.4997177473800102,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Inpp5d genuinely discriminates Astro from the full competing cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Inpp5d in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": -0.0024027789551148227,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare Astro with nearby Micro to challenge a microglial neighbourhood-bleed explanation for astrocytic Inpp5d signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Inpp5d ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.18877551020408162,
+         "stat": 0.015823087574223134,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Determine whether Inpp5d tracks the Astro identity program within Astro rather than merely reflecting a spatially associated state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3824526719452041,
+     "CES": 0.4174223006012663,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Inpp5d is expressed in Endo cells and decreases within this cell type in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.505324888067721,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Inpp5d in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.655,
+         "stat": -0.0006365037286392486,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test whether Inpp5d is enriched in Endo relative to the full non-Endo population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Inpp5d in Endo vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.905,
+         "stat": -0.0022797177120717784,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Micro",
+          "k": 20
+         },
+         "why": "Challenge the alternative that endothelial Inpp5d signal reflects spatially adjacent microglial expression."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Inpp5d ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.30256410256410254,
+         "stat": 0.016685164609936593,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Check whether Inpp5d tracks the endothelial identity program within Endo cells rather than an unrelated state or contaminating signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.505324888067721,
+     "CES": 0.29642931152963437,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Inpp5d is expressed in a pericyte subset and is reduced within that cell type in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3763683838462261,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Inpp5d in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.84,
+         "stat": -0.0007337223452522027,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Test whether Inpp5d is enriched in Pericyte relative to the overall non-pericyte population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Inpp5d in Pericyte vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": -0.001847160917010006,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the neighbourhood-bleed explanation by comparing Pericyte expression with spatially adjacent Micro cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Inpp5d ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.17801047120418848,
+         "stat": 0.017479728500630676,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 10,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Check whether Inpp5d tracks the pericyte identity program within Pericyte cells rather than an unrelated signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3763683838462261,
+     "CES": 0.42438686584472546,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.2583803579149804,
+   "p_best": 0.05515941379603377,
+   "CES_iter1": 1.2583803579149804,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "For this cell-resolution shape, local contrast and marker AUROC helped distinguish cell-type chains; broad specificity and program coexpression added less separation in this run.",
+    "Separate niche abundance from gene-linked state and expression-fraction tests: strong cell enrichment near plaques does not establish a gene-to-niche link.",
+    "With only 2 units and 2 sections, prioritize replicate-aware checks of the leading chain over expanding weak alternative chains or tuning comparisons."
+   ],
+   "cost_usd": 0.107464,
+   "secs": 241.2
+  }
+ },
+ "CES": 1.2583803579149804,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

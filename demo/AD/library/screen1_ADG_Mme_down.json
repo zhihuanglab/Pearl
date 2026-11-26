@@ -1,0 +1,537 @@
+{
+ "run_id": "screen1_ADG_Mme_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Mme",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Mme is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Mme_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Mme",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mme expression is reduced in plaque-adjacent neurons relative to plaque-distant neurons, potentially diminishing local amyloid-beta clearance.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.04512127588880274,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mme in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.07,
+         "stat": 0.0017204393812293361,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test whether Mme expression is higher in Neuron cells than across all other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mme in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": -0.00165979299428163,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Mme expression exceeds that in nearby non-neuronal cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mme separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.5033973592746894,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Mme consistently discriminates Neuron cells from other cell types within units rather than relying only on mean expression differences."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mme ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.15,
+         "stat": 0.021207375247967016,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Mme covaries positively with the neuronal identity program within neurons, providing evidence of an intrinsic neuronal association."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014925373134328358,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Mme in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": -0.009311684576419213,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether neuronal Mme expression is lower near plaques than in the matched plaque-distant niche."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Mme>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": -0.0200445434298441,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether reduced expression is accompanied by fewer neurons with detectable Mme rather than solely a shift in expression magnitude."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether neuronal abundance changes across the same niches, providing a gene-independent alternative to a neuronal state change."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.04512127588880274,
+     "CES": 1.3456186283591067,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mme is associated with pericytes and is downregulated within plaque-adjacent pericytes relative to plaque-distant pericytes.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.013255360623781676,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mme in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.002968169651100117,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Mme expression is higher in Pericyte cells than in the remaining cell population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mme separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.505060392816553,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Determine whether Mme discriminates Pericyte from Endo cells rather than merely marking a shared vascular compartment."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mme in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.0024296907386698063,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Pericyte Mme expression exceeds that of nearby non-Pericyte cells, challenging a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mme ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.085,
+         "stat": 0.0334230132335252,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Test whether Mme tracks a multi-marker pericyte identity program within pericytes rather than merely reflecting neighbourhood signal or a variable state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.5763161632421172,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Mme in Pericyte, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.635,
+         "stat": 0.0019624788406943303,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Mme is downregulated within plaque-adjacent pericytes relative to plaque-distant pericytes."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Pericyte with Mme>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.45,
+         "stat": -0.001216395674541619,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether fewer plaque-adjacent pericytes express detectable Mme, complementing the expression-level comparison."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Pericyte fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.71,
+         "stat": -0.0027150512661412857,
+         "gene_involving": false,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures regional pericyte enrichment or depletion as a distinct compositional explanation, not evidence of Mme downregulation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5763161632421172,
+     "CES": 0.23933920011598028,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mme expression is reduced in plaque-adjacent astrocytes relative to plaque-distant astrocytes, consistent with locally diminished neprilysin-mediated amyloid-beta clearance.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8149236473897636,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mme in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.0036944232095916835,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Mme is enriched in Astro cells compared with the other measured cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mme in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.705,
+         "stat": -0.0006785787729645094,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro Mme expression exceeds that of nearby non-Astro cells, directly challenging neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mme ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.795,
+         "stat": -0.024992485995914276,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Mme tracks the Astro identity program within Astro cells rather than behaving solely as a variable state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8149236473897636,
+     "CES": 0.08888307969028442,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mme is expressed by Endo cells but reduced within plaque_adjacent endothelium relative to plaque_distant endothelium, consistent with locally impaired amyloid degradation.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9949874370273102,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mme in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.002415108420835058,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Mme is enriched in Endo relative to the full non-Endo population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mme in Endo vs adjacent Pericyte (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.004710540683523654,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte",
+          "k": 10
+         },
+         "why": "Compare Endo with nearby Pericytes to challenge a perivascular source or neighborhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mme separates Endo from all_other (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": 0.4974211527256051,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Mme consistently discriminates individual Endo cells from other cells rather than showing only mean enrichment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mme ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.05753850549942095,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Compare Mme expression with the endothelial identity program within Endo cells to distinguish identity-linked expression from unrelated state variation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9949874370273102,
+     "CES": 0.0021824027358423375,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Mme expression is associated with OPCs and decreases within OPCs in plaque_adjacent relative to plaque_distant regions, consistent with reduced local neprilysin-mediated amyloid clearance.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.12100437593788083,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Mme in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.475,
+         "stat": 4.484936776256304e-06,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Mme expression is elevated in OPCs relative to the overall non-OPC population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Mme separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.035,
+         "stat": 0.5037493314355559,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Mme distinguishes OPCs from mature oligodendrocytes rather than merely marking their shared lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Mme in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.73,
+         "stat": -0.0007351974758531873,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Mme enrichment persists against nearby non-OPC cells, arguing against neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Mme ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.080034892322021,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Mme positively tracks a multi-gene OPC identity program within OPCs, providing evidence distinct from the already tested between-cell comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.12100437593788083,
+     "CES": 0.9171989238049464,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.3456186283591067,
+   "p_best": 0.04512127588880274,
+   "CES_iter1": 1.3456186283591067,
+   "n_chains": 5,
+   "best_chain": "Neuron->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, marker AUROC with a close cell-type comparator (e.g., Pericyte vs Endo or OPC vs MOL) can add information missed by all-other specificity or local contrast.",
+    "Test plaque-adjacent vs plaque-distant gene state and gene-high fraction separately from cell abundance; abundance is not gene-specific evidence.",
+    "Evaluate both gene-to-cell and cell-to-niche links: strong cell-type evidence need not support the full niche chain, and replication remains limited with 2 units and 2 sections."
+   ],
+   "cost_usd": 0.12520399999999998,
+   "secs": 259.2
+  }
+ },
+ "CES": 1.3456186283591067,
+ "best_chain": "Neuron->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

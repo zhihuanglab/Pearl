@@ -1,0 +1,573 @@
+{
+ "run_id": "screen1_ADG_Cntnap2_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Cntnap2",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Cntnap2 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Cntnap2_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Cntnap2",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cntnap2 is preferentially associated with Neuron cells and is upregulated within neurons in the plaque_adjacent niche relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.23308879668049792,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cntnap2 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.415,
+         "stat": 0.0007732040122489861,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Comparing neurons with all other cell types directly tests the claimed preferential neuronal association."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cntnap2 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.47,
+         "stat": -7.888897248034324e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Comparing neurons with nearby non-neuronal cells tests whether enrichment persists within the local spatial environment rather than reflecting neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cntnap2 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.12,
+         "stat": 0.029517929042591227,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Within-neuron coexpression with the neuronal identity program tests whether Cntnap2 behaves as an intrinsic neuronal property rather than only a localized state signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.7495407225964482,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cntnap2 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.51,
+         "stat": -0.0018643459074571718,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cntnap2 is elevated within plaque-adjacent neurons relative to neurons in the distal niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether neuronal representation differs between the same niches, separating abundance effects from gene-level state changes."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cntnap2 in Neuron vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.96,
+         "stat": -0.07204295992104179,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether neuronal Cntnap2 declines with distance from the plaque-adjacent niche, as predicted by localized upregulation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7495407225964482,
+     "CES": 0.12520476692712582,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cntnap2 marks an OPC state associated with axon\u2013glia remodeling that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3256632111664354,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cntnap2 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.62,
+         "stat": -0.0009478762057930443,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cntnap2 is elevated in OPCs relative to the broader cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cntnap2 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.65,
+         "stat": -0.0005210830708306505,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds nearby non-OPC expression, addressing neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cntnap2 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.165,
+         "stat": 0.501825711101943,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Cntnap2 distinguishes OPCs from the closely related mature oligodendrocyte population."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.5468698851265109,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cntnap2 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.31,
+         "stat": 0.0018362533227040817,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cntnap2 expression within OPCs is elevated in the claimed niche relative to the specified alternative."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.89,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether regional differences reflect OPC occupancy rather than, or alongside, a gene-expression state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cntnap2 in OPC vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.88,
+         "stat": -0.042084693113372595,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether OPC Cntnap2 expression declines away from the claimed niche, providing spatial evidence beyond categorical region boundaries."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5468698851265109,
+     "CES": 0.26211599157047116,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cntnap2 is elevated in mature oligodendrocytes in plaque_adjacent relative to plaque_distant regions, consistent with a local axon\u2013glia remodeling response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7957707433434338,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cntnap2 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.8,
+         "stat": -0.00256201781205305,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cntnap2 expression is elevated in MOL relative to the full non-MOL population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cntnap2 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.695,
+         "stat": -0.0007418826804961507,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL expression exceeds nearby non-MOL cells, challenging a shared spatial signal or neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cntnap2 separates MOL from all_other (spin null, gene map rotated)",
+         "p": 0.925,
+         "stat": 0.4969635141889964,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cntnap2 consistently discriminates MOL from other cells within units rather than relying solely on mean expression differences."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7957707433434338,
+     "CES": 0.09921203181198797,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated astrocyte remodeling is accompanied by increased Cntnap2 expression within Astro cells in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.22268408960367606,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cntnap2 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.83,
+         "stat": -0.0021667281294028575,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether increased Cntnap2 expression is genuinely associated with Astro rather than broadly expressed or enriched in another cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cntnap2 in Astro vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 0.865,
+         "stat": -0.0021261040527139874,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Challenge neuronal neighborhood bleed by comparing Astro expression against spatially adjacent Neuron cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cntnap2 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.09,
+         "stat": 0.02841651560560403,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Cntnap2 tracks the intrinsic Astro identity program within Astro cells rather than merely appearing in their neighborhood."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.013724340175953078,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cntnap2 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.52,
+         "stat": -0.001336600162601626,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cntnap2 expression is higher within Astro cells adjacent to plaques than within distant Astro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separates gene-independent Astro enrichment from the hypothesized within-cell expression change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cntnap2 in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.06,
+         "stat": 0.045179668058716,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Astro Cntnap2 expression declines with distance from plaque-adjacent regions, supporting spatially localized remodeling rather than a categorical regional difference alone."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.22268408960367606,
+     "CES": 0.6523108114534746,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated Micro state shows increased Cntnap2 expression and contributes to the claimed elevation in plaque_adjacent.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.18912879543031488,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cntnap2 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.145,
+         "stat": 0.002186504020569552,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cntnap2 is elevated in Micro against the full alternative cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cntnap2 in Micro vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 0.225,
+         "stat": 0.0016982690972660356,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Challenge neuronal signal bleed by comparing Micro with spatially adjacent Neuron cells."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cntnap2 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.19,
+         "stat": 0.5009620632141528,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit Micro discrimination beyond an average-expression difference driven by rare high-expression cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cntnap2 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.22,
+         "stat": 0.014827216254897675,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether within-Micro Cntnap2 expression tracks the Micro identity program, providing complementary evidence about intrinsic cell-type association."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014169381107491857,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cntnap2 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.1,
+         "stat": 0.010134930066014326,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Cntnap2 expression is elevated within plaque-adjacent Micro relative to the same cell type in a matched distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Distinguishes increased Micro representation from a gene-dependent change in Micro state."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cntnap2 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.58,
+         "stat": -0.006498497270714332,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests the spatial prediction that Micro Cntnap2 expression declines with distance from the plaque-adjacent niche without selecting an arbitrary distance cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.18912879543031488,
+     "CES": 0.7232423434742282,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.7232423434742282,
+   "p_best": 0.18912879543031488,
+   "CES_iter1": 0.12520476692712582,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 5,
+   "lessons": [
+    "Astro/Micro abundance contrasts were informative for plaque-adjacent niche context, but are gene-independent and cannot establish a gene-to-niche link.",
+    "Program coexpression offered more signal than broad specificity/local contrasts for Neuron/Astro; none of the tested gene-to-cell comparisons was strongly informative.",
+    "Astro/Micro chains were limited by gene-to-cell evidence despite strong niche nodes; MOL lacked a niche node, so its full chain was not assessable."
+   ],
+   "cost_usd": 0.13647,
+   "secs": 281.9
+  }
+ },
+ "CES": 0.7232423434742282,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

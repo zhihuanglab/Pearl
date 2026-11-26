@@ -1,0 +1,506 @@
+{
+ "run_id": "screen1_ADG_Lrrtm4_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Lrrtm4",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Lrrtm4 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Lrrtm4_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Lrrtm4",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Lrrtm4 is elevated in neurons in plaque_adjacent regions relative to neurons in plaque_distant regions, consistent with plaque-associated remodeling of postsynaptic adhesion.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.0066555740432612314,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lrrtm4 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.0183219494063631,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test whether Lrrtm4 is elevated in neurons relative to the full non-neuronal population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lrrtm4 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.010307202533238028,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal enrichment persists relative to nearby non-neuronal cells rather than reflecting shared local signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Lrrtm4 separates Neuron from ['Astro', 'MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5480095810028394,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": [
+           "Astro",
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess whether Lrrtm4 consistently discriminates neurons from neural-lineage glia within individual units."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Lrrtm4 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0770851736103009,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether Lrrtm4 covaries with the neuronal identity program within neurons, complementing between-cell-type and spatial comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.0842905106909348,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Lrrtm4 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.795,
+         "stat": -0.015533650503443061,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the claimed elevation of Lrrtm4 within neurons using the biologically matched distant-region comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the alternative that the regional difference reflects neuronal representation rather than altered expression within neurons."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Lrrtm4 in Neuron vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.13097094191401223,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether neuronal Lrrtm4 decreases with distance from plaque-adjacent regions, as expected for a proximity-associated state change."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.0842905106909348,
+     "CES": 1.074221314895214,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Lrrtm4 is expressed in a synaptically responsive OPC population whose Lrrtm4-associated state is elevated in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.019589531660183394,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lrrtm4 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.555,
+         "stat": -0.0005412447845798557,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Lrrtm4 is elevated in OPC relative to the overall non-OPC population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Lrrtm4 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.534641415357125,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Lrrtm4 distinguishes OPC from mature oligodendrocytes rather than merely marking their shared lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lrrtm4 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.72,
+         "stat": -0.00220929484932389,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds that of nearby non-OPC cells, challenging neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Lrrtm4 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.2095010356034636,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Lrrtm4 covaries with the OPC identity program within OPCs rather than relying solely on OPC-versus-MOL discrimination."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.9464944649446495,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Lrrtm4 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.06066918242772108,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Lrrtm4 expression within OPCs is elevated near plaques."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.855,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separates OPC compositional enrichment from the proposed within-OPC Lrrtm4 state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Lrrtm4>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0708933882406772,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent OPCs more frequently express detectable Lrrtm4, complementing the expression-level comparison."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9464944649446495,
+     "CES": 0.02388192142657058,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent astrocytes have increased Lrrtm4 expression relative to plaque-distant astrocytes as part of altered synapse-associated interactions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lrrtm4 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.046573462191080106,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test broad astrocytic enrichment without relying on a selectively favorable reference cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lrrtm4 in Astro vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.05107147646503132,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Compare Astro with nearby Neuron cells to challenge neuronal neighborhood bleed as an alternative source of the synapse-associated signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Lrrtm4 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.1549836082002644,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Determine whether Lrrtm4 tracks the astrocytic identity program within Astro rather than merely appearing in astrocyte-labeled cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated MOL state increases Lrrtm4 expression near plaques relative to plaque-distant MOL.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lrrtm4 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.054110889737357976,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Lrrtm4 is enriched in MOL relative to the full non-MOL population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lrrtm4 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.013805708889221559,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare MOL with nearby non-MOL cells to challenge the alternative of neighbourhood-derived expression."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Lrrtm4 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.46535858464287505,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Test whether Lrrtm4 distinguishes mature oligodendrocytes from related precursor cells at the unit level."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent Micro cells carry increased Lrrtm4 transcript signal through uptake of neuronal synaptic material rather than necessarily through endogenous transcription.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Lrrtm4 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.03287173838840131,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Lrrtm4 enrichment is genuinely associated with Micro rather than broadly distributed across cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Lrrtm4 in Micro vs adjacent Neuron (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.051123049743953736,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Neuron",
+          "k": 10
+         },
+         "why": "Compare Micro with nearby neuronal sources to challenge a simple neuronal neighbourhood explanation, while recognizing that this cannot distinguish uptake from segmentation bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Lrrtm4 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.285058471504215,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Determine whether Lrrtm4 tracks the Micro identity program, which would support an identity-linked alternative to acquired neuronal cargo."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.074221314895214,
+   "p_best": 0.0842905106909348,
+   "CES_iter1": 1.074221314895214,
+   "n_chains": 5,
+   "best_chain": "Neuron->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, combine all-other specificity and local contrast with marker AUROC; an OPC\u2013MOL comparison alone can give narrower support than broad cell-type comparisons.",
+    "For plaque-adjacent chains, distance gradients can be more informative than adjacent\u2013distant state or abundance contrasts; prioritize chains with evidence at both links.",
+    "With only 2 units and 2 sections, assess replication cautiously; program coexpression added little here, and abundance is not gene-specific evidence."
+   ],
+   "cost_usd": 0.11737800000000001,
+   "secs": 263.7
+  }
+ },
+ "CES": 1.074221314895214,
+ "best_chain": "Neuron->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

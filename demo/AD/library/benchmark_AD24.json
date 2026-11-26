@@ -1,0 +1,1065 @@
+{
+ "run_id": "benchmark_AD24",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Cd9",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD24"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Cd9",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd9 is elevated in plaque-associated Micro as part of an activated, lipid-handling state enriched in plaque_adjacent.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd9 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.2289218241327361,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Cd9 is elevated in Micro compared with the full non-Micro cellular background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd9 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.1844731167082019,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Cd9 expression than nearby non-Micro cells, addressing shared spatial exposure and neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd9 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.385605473316319,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether Cd9 tracks the Micro identity program within Micro, distinguishing identity coupling from a more variable state-associated signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cd9 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.6042737852287496,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cd9 separates Micro from other cells across units rather than showing enrichment driven by a small high-expressing subset."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.006923076923076923,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cd9 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.4201023135679797,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cd9 is elevated within plaque-adjacent Micro relative to a matched distal population."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures Micro enrichment using the same regional contrast to distinguish abundance changes from Cd9 state changes."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cd9 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.09227878802640645,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Cd9 expression within Micro declines with distance from the plaque-adjacent niche, as predicted by spatially localized activation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.006923076923076923,
+     "CES": 2.1597008428675117,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd9 marks a reactive Astro state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.007481296758104738,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd9 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.07981055980331003,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Tests whether Cd9 is elevated in Astro relative to the other measured cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd9 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.1466231455208768,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenges local microglial expression as an alternative explanation for apparent Astro-associated Cd9."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd9 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.06020215341658184,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Tests whether Cd9 tracks the Astro identity program within Astro rather than merely marking a shared reactive state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.007481296758104738,
+     "CES": 2.12602311790052,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd9 is associated with MOL cells and is elevated within plaque_adjacent MOL cells as part of a plaque-associated myelin-remodeling response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd9 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.12638357418294377,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cd9 is elevated in MOL against the full competing cell population rather than a selectively weak reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd9 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.03658348607399487,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL retain higher Cd9 expression than nearby non-MOL cells, challenging neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd9 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.17324666351210288,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Determine whether Cd9 tracks the MOL identity program within MOL rather than behaving solely as a restricted state-associated gene."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.14533970638443156,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cd9 in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.1,
+         "stat": 0.08060980747456706,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the claimed Cd9 increase within MOL cells rather than an increase driven by cell composition."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.645,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether altered MOL abundance accompanies or provides an alternative to the proposed gene-state response."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cd9 in MOL vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.11,
+         "stat": 0.056566003776051324,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Cd9 in MOL cells declines with distance from plaque-adjacent regions, supporting spatial localization of the response."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.14533970638443156,
+     "CES": 0.8376157215044622,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd9 is elevated in plaque-adjacent OPCs as part of a reactive membrane-remodeling and adhesion program relative to plaque-distant OPCs.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd9 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.05892221927858768,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Test whether Cd9 elevation characterizes OPCs rather than reflecting expression broadly shared with other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd9 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.04977467331616226,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare OPCs with nearby non-OPCs to assess whether the signal exceeds the local cellular background."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd9 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.19002399801108363,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 10,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assess whether Cd9 tracks the OPC identity program within OPCs, providing complementary evidence for intrinsic cellular attribution."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cd9 separates OPC from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5293974957837403,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cd9 consistently discriminates OPCs from the surrounding cell-type population rather than reflecting a mean shift driven by a small subset."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.028193894855850762,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cd9 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.21211641098639455,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cd9 is elevated within plaque-adjacent OPCs relative to plaque-distant OPCs."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.875,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests OPC enrichment using the same regional comparison, separating abundance changes from the gene-state result."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cd9 in OPC vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.19,
+         "stat": 0.043891652551031266,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Cd9 expression within OPCs declines with distance from the plaque-adjacent niche, supporting spatial localization rather than a general OPC state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.028193894855850762,
+     "CES": 1.5498449242149186,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd9 is elevated in plaque-adjacent endothelial cells as part of a vascular adhesion and inflammatory-response state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9702515545505936,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd9 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.04779094359629181,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Test endothelial enrichment against the full set of alternative cell types rather than a selectively favourable reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd9 in Endo vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.06424943734529635,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Determine whether endothelial Cd9 exceeds nearby non-Endo expression, addressing local environmental signal and neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd9 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.92,
+         "stat": -0.013603993641369194,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether Cd9 tracks endothelial identity within Endo cells, helping distinguish identity-linked expression from a heterogeneous state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9702515545505936,
+     "CES": 0.013115652754704719,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.1597008428675117,
+   "p_best": 0.006923076923076923,
+   "CES_iter1": 2.1597008428675117,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, all_other tests can support multiple cell types; local contrast against a competing type (Astro vs Micro) was more discriminating.",
+    "Require explicit cell-to-niche testing: strong N1 evidence alone, including an Astro chain without N2, cannot establish plaque-adjacent linkage.",
+    "In this 2-unit/2-section run, state_in_region was more informative than distance_gradient; abundance_in_region supplies context, not gene-specific evidence."
+   ],
+   "cost_usd": 0.130006,
+   "secs": 256.8
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Cd9",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd9 is elevated in plaque-associated Micro states, linking Micro to the claimed Cd9 increase in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6886656351472095,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd9 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.7,
+         "stat": -0.002113734866056094,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Cd9 is elevated in Micro compared with the remaining cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd9 in Micro vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.54,
+         "stat": -0.0008230553175604587,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Distinguish Micro-associated Cd9 expression from nearby Astro expression and potential neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd9 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.825,
+         "stat": -0.020952209299925476,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Determine whether Cd9 tracks the Micro identity program or is more consistent with a restricted Micro state."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cd9 separates Micro from all_other (spin null, gene map rotated)",
+         "p": 0.76,
+         "stat": 0.4986641471660642,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit cellular discrimination to check whether average enrichment reflects broadly informative Micro expression."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014592114208021756,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cd9 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.53,
+         "stat": -0.00026489493437595324,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cd9 is elevated within Micro near plaques relative to the matched plaque-distant compartment."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests Micro enrichment using the same regional comparison, distinguishing population abundance from within-Micro Cd9 state."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cd9 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.27,
+         "stat": 0.03395037617680447,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Cd9 within Micro declines with distance from plaque-adjacent regions, as expected for a plaque-localized state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6886656351472095,
+     "CES": 0.16199158804459463,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd9 is elevated in a reactive Astro state preferentially associated with the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.2293290661789919,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd9 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.48,
+         "stat": 0.0051388844618267815,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cd9 is elevated in Astro relative to the overall non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd9 in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.275,
+         "stat": 0.0062905089796450936,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge Astro attribution by comparing Cd9 with nearby Micro cells, a plausible competing source of the signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cd9 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.38,
+         "stat": 0.505973885501742,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Cd9 discriminates individual Astro cells rather than showing only an average expression difference."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd9 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.11,
+         "stat": 0.03327313256684622,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Cd9 covaries with the Astro identity program within Astro cells, complementing the weak specificity and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014758096237052576,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Cd9 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.56,
+         "stat": -0.0048250016916241145,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Cd9 is elevated within Astro cells near plaques relative to Astro cells in a plaque-distant baseline."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether plaque association reflects increased Astro representation rather than, or alongside, a Cd9 state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Cd9 in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.67,
+         "stat": -0.015059221964159188,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Astro Cd9 expression declines with distance from the plaque-adjacent niche, supporting spatially localized state elevation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.2293290661789919,
+     "CES": 0.6395408973801912,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd9 is associated with MOL identity and is elevated in plaque-adjacent MOL through a local myelin-remodeling response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.36924287145557977,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd9 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.805,
+         "stat": -0.013961686775722959,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Cd9 is elevated in MOL relative to the overall non-MOL population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd9 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.505,
+         "stat": 0.013942530477741428,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Determine whether Cd9 tracks the MOL identity program within MOL, supporting intrinsic identity association rather than isolated state expression."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd9 in MOL vs adjacent ['Astro', 'Micro'] (spin null, gene map rotated)",
+         "p": 0.16,
+         "stat": 0.012153759211291705,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": [
+           "Astro",
+           "Micro"
+          ],
+          "k": 10
+         },
+         "why": "Test whether MOL retain elevated Cd9 against spatially adjacent competing glial types rather than acquiring an apparent signal from their neighbourhood."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cd9 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.735,
+         "stat": 0.49342438295151025,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Assess whether Cd9 discriminates MOL from lineage-related OPC, distinguishing mature-cell identity from a shared oligodendrocyte-lineage signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.36924287145557977,
+     "CES": 0.4326878803555928,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd9 marks a plaque-associated OPC state with higher expression in plaque_adjacent than plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.27540957946363354,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd9 in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.255,
+         "stat": 0.012773160786562293,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Cd9 is elevated in OPCs relative to mature oligodendrocytes rather than merely reflecting shared lineage expression."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Cd9 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.27,
+         "stat": 0.5065756170484897,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Assess whether Cd9 consistently discriminates OPCs from MOL within units rather than relying on a mean difference alone."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd9 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.25,
+         "stat": 0.0041081905763039285,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare OPCs with nearby non-OPC cells to test whether Cd9 elevation is cell-associated rather than a shared local signal or neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd9 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.345,
+         "stat": 0.01535161390578672,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Cd9 tracks the OPC identity program within OPCs, complementing the weak between-cell-type and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.27540957946363354,
+     "CES": 0.5600209579213551,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Cd9 is elevated in plaque-adjacent Endo cells as part of a local endothelial adhesion and membrane-remodeling response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4063793911007026,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Cd9 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.47,
+         "stat": 0.0009487726966259102,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Cd9 is elevated in Endo relative to the full non-Endo population rather than broadly expressed across cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Cd9 in Endo vs adjacent Pericyte (spin null, gene map rotated)",
+         "p": 0.71,
+         "stat": -0.006216904897226752,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte",
+          "k": 10
+         },
+         "why": "Compare Endo with spatially adjacent vascular-associated Pericyte cells to challenge a shared perivascular signal or neighborhood bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Cd9 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.26,
+         "stat": 0.0358291727670259,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 15,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Cd9 covaries with endothelial identity within Endo, distinguishing identity-linked expression from a potentially independent reactive state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4063793911007026,
+     "CES": 0.3910683247354319,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.6395408973801912,
+   "p_best": 0.2293290661789919,
+   "CES_iter1": 0.16199158804459463,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "Plaque-adjacent versus plaque-distant abundance was informative for niche context, but it is gene-independent and cannot establish a gene-to-niche link.",
+    "Specificity, local contrast, AUROC and coexpression provided no consistently informative winner; this run does not justify preferring one reference or tool for future genes.",
+    "Micro and Astro had both chain stages tested; MOL, OPC and Endo lacked niche-stage tests, so their reported scores do not establish complete plaque-adjacent chains."
+   ],
+   "cost_usd": 0.119458,
+   "secs": 237.7
+  }
+ },
+ "CES": 2.1597008428675117,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.6395408973801912
+ },
+ "margin": 1.5201599454873205
+}

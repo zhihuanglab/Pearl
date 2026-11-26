@@ -1,0 +1,561 @@
+{
+ "run_id": "screen1_ADG_Bcl6_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Bcl6",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Bcl6 is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Bcl6_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Bcl6",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Bcl6 is downregulated in plaque_adjacent Micro relative to Micro farther from plaques, consistent with reduced transcriptional restraint of local inflammatory activation.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9100544942810946,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Bcl6 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.91,
+         "stat": -0.0022283987444600955,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Bcl6 is enriched in Micro relative to the full non-Micro population rather than a selectively chosen reference."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Bcl6 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.835,
+         "stat": -0.0015120396798107253,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Bcl6 expression than nearby non-Micro cells, addressing spatial neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Bcl6 ~ Micro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.08198706705269833,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Bcl6 tracks the Micro identity program within Micro rather than behaving solely as a variable state gene."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.0075,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Bcl6 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": -0.008828071739427392,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Bcl6 expression is lower in plaque-adjacent Micro than in plaque-distant Micro."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Bcl6>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": -0.012873004857737682,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the expression reduction includes fewer Micro with detectable Bcl6, rather than only a shift in expression magnitude."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures Micro enrichment independently of Bcl6 to distinguish niche composition changes from within-cell-type state changes."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9100544942810946,
+     "CES": 0.040932601242663846,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Bcl6 is reduced in plaque-adjacent astrocytes relative to plaque-distant astrocytes, consistent with diminished transcriptional restraint during reactive activation.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.42056682502122433,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Bcl6 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.005495273631559786,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Bcl6 is enriched in Astro relative to the full non-Astro population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Bcl6 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.195,
+         "stat": 0.027356685073901446,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Test whether Bcl6 tracks the Astro identity program within Astro rather than merely marking a reactive state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Bcl6 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.003443305534446764,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Assess whether Astro Bcl6 expression exceeds that of nearby non-Astro cells, challenging a neighborhood-bleed explanation."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014343015214384509,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Bcl6 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.305,
+         "stat": -0.0026600027723577236,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Bcl6 expression is lower in plaque-adjacent than plaque-distant astrocytes."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests altered astrocyte occupancy as a distinct, gene-independent explanation rather than treating abundance as evidence of Bcl6 repression."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Astro with Bcl6>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.17,
+         "stat": -0.006466784244562022,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether plaque-adjacent astrocytes have a lower Bcl6-positive fraction using a non-fitted detection threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.42056682502122433,
+     "CES": 0.37616498813675453,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Bcl6 is associated with a neuronal transcriptional program that is reduced within neurons in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.01626882966396292,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Bcl6 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.0018359787729712602,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "A broad reference tests whether Bcl6 is preferentially associated with neurons rather than other cell types."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Bcl6 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.135,
+         "stat": 0.020212885277413127,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Within-neuron coexpression with identity markers tests whether Bcl6 tracks a neuronal program rather than merely a shared state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Bcl6 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.195,
+         "stat": 0.00087208289421015,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Comparison with nearby non-neuronal cells tests whether neuronal enrichment persists after accounting for the local spatial environment."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Bcl6 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5038181557092816,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Bcl6 reliably discriminates neurons from the full non-neuronal population across units."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.501810282404055,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Bcl6 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.42,
+         "stat": -0.003231116090023512,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly test whether neuronal Bcl6 expression is lower in plaque_adjacent than plaque_distant regions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determine whether neuronal representation differs between regions, providing a gene-independent alternative to a neuronal state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Bcl6>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.385,
+         "stat": -0.0060105076808863005,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Test whether fewer neurons have detectable Bcl6 near plaques, using a prespecified detection threshold rather than a tuned high-expression cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.501810282404055,
+     "CES": 0.2994604439668246,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Bcl6 marks an OPC differentiation-related state whose expression is reduced in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9713850635593221,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Bcl6 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.002543402847978519,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess OPC enrichment against the full set of alternative cell types rather than a selectively favourable comparator."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Bcl6 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.975,
+         "stat": -0.002695140390212492,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds nearby non-OPC expression, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Bcl6 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.06741305377233495,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Determine whether Bcl6 tracks the OPC identity program within OPC or instead behaves as a more restricted state-associated gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9713850635593221,
+     "CES": 0.01260857871313443,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Bcl6 is associated with a mature oligodendrocyte transcriptional state that is reduced within MOL cells in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6734460540047658,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Bcl6 in MOL vs OPC (spin null, gene map rotated)",
+         "p": 0.8,
+         "stat": -0.0013105160531673285,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Test whether Bcl6 expression is higher in mature oligodendrocytes than in their precursor population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Bcl6 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.585,
+         "stat": 1.3653659876692711e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Bcl6 positively tracks the MOL identity program within MOL cells."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Bcl6 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.505,
+         "stat": -0.00017053629769033326,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether MOL Bcl6 expression exceeds that of nearby non-MOL cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Bcl6 separates MOL from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.49449901500404864,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Measure per-unit MOL discrimination against all other cell types, complementing the OPC-specific comparison without repeating an executed tool."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6734460540047658,
+     "CES": 0.17169718744862275,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.37616498813675453,
+   "p_best": 0.42056682502122433,
+   "CES_iter1": 0.040932601242663846,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "Use specificity and marker AUROC as complementary gene-to-cell comparisons; local contrast and program coexpression added little evidence in this run.",
+    "Separate gene-specific regional tests from cell abundance: abundance can inform niche composition but cannot establish a gene-specific niche association.",
+    "Evaluate both chain links: strong cell identity or niche evidence alone was insufficient; OPC/MOL lacked niche tests, and only 2 units/2 sections limit replication."
+   ],
+   "cost_usd": 0.12979,
+   "secs": 288.2
+  }
+ },
+ "CES": 0.37616498813675453,
+ "best_chain": "Astro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

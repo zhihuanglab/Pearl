@@ -1,0 +1,591 @@
+{
+ "run_id": "screen1_ADG_Kcng1_up",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Kcng1",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": "Kcng1 is higher in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Kcng1_up"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Kcng1",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Kcng1 is preferentially expressed in Neuron cells and is upregulated within neurons in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.029126213592233007,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Kcng1 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.04,
+         "stat": 0.007138882649377797,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Directly tests whether Kcng1 expression is higher in neurons than in all other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Kcng1 in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.12,
+         "stat": 0.0023257364538956404,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether neuronal enrichment persists against nearby non-neuronal cells rather than reflecting a shared spatial expression pattern."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Kcng1 separates Neuron from all_other (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.5102804408176259,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Assesses per-unit neuronal discrimination to distinguish broad marker-like expression from enrichment driven by a few high-expressing cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Kcng1 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.25,
+         "stat": 0.01119282248848708,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Kcng1 covaries with a broad neuronal identity program within neurons rather than relying on weak between-cell-type separation."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.6022903495168794,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Kcng1 in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.495,
+         "stat": -0.0040568092196842445,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Kcng1 is upregulated within neurons adjacent to plaques compared with distant neurons."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Kcng1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.51,
+         "stat": -0.001327736851122148,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether adjacent niches contain a larger fraction of Kcng1-expressing neurons, distinguishing broader expression prevalence from an increase confined to expressing cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Checks whether altered neuronal representation offers a compositional alternative to gene-specific niche enrichment."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6022903495168794,
+     "CES": 0.22019409546323016,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent astrocytes upregulate Kcng1 as part of reactive remodeling of potassium-channel regulation.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9793596097594847,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Kcng1 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.009320392636919785,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Kcng1 is enriched in astrocytes relative to the full non-astrocyte population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Kcng1 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.945,
+         "stat": -0.004217515930062631,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether astrocytic Kcng1 enrichment persists against nearby non-astrocytes rather than reflecting a shared local signal or neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Kcng1 separates Astro from Neuron (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4815414865375059,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Neuron"
+         },
+         "why": "Directly assess whether Kcng1 distinguishes astrocytes from neurons, a plausible competing cellular source of potassium-channel expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9793596097594847,
+     "CES": 0.00905781089599891,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Kcng1 is associated with OPCs and increases within plaque-adjacent OPCs relative to plaque-distant OPCs.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.09201082594422698,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Kcng1 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.715,
+         "stat": -0.001156934827197996,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Kcng1 is elevated in OPCs compared with the broader cellular population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Kcng1 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.025,
+         "stat": 0.5091026667114671,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Test whether Kcng1 distinguishes OPCs from mature oligodendrocytes rather than merely marking their shared lineage."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Kcng1 in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.003782989964584675,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC expression exceeds that of nearby non-OPC cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Kcng1 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.08718946920880837,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Kcng1 tracks the OPC identity program within OPCs, providing independent evidence for intrinsic cell-type association."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.9470247537536429,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Kcng1 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.026711599166666666,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Kcng1 expression increases within plaque-adjacent OPCs relative to plaque-distant OPCs."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of OPC with Kcng1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.041866849691146193,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the regional expression difference extends to the fraction of OPCs with detectable Kcng1 rather than only a few high-expressing cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.86,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Separately measures OPC enrichment to distinguish compositional changes from gene-state changes without treating abundance as gene-specific evidence."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9470247537536429,
+     "CES": 0.0236386690663014,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Kcng1 marks a pericyte ion-channel state that is elevated in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.014548845884821637,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Kcng1 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.32,
+         "stat": 0.0026814632245374392,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Kcng1 is elevated in Pericyte relative to the overall non-Pericyte population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Kcng1 separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5106381548689518,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Test whether Kcng1 distinguishes Pericyte from a closely associated vascular cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Kcng1 in Pericyte vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.325,
+         "stat": 0.0013834735114773393,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether Pericyte expression exceeds nearby non-Pericyte expression, challenging a neighborhood-bleed explanation."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.5203351678094551,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Kcng1 in Pericyte, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.31,
+         "stat": 0.009554758544390963,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Kcng1 is elevated within pericytes in the claimed niche relative to the specified alternative."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Pericyte fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.785,
+         "stat": -0.0027150512661412857,
+         "gene_involving": false,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether plaque adjacency changes pericyte representation, distinguishing compositional enrichment from a gene-level state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Kcng1 in Pericyte vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.79,
+         "stat": -0.027727399990077777,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether pericyte Kcng1 expression declines with distance from the plaque-adjacent niche, as expected for a spatially localized state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5203351678094551,
+     "CES": 0.283716820520565,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated microglial activation includes a Kcng1-linked potassium-channel state that increases Kcng1 within Micro cells in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.04121169425854174,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Kcng1 in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.195,
+         "stat": 0.0031830755216570895,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Kcng1 is enriched in Micro against the full non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Kcng1 in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.015,
+         "stat": 0.007332332875394321,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro expression exceeds nearby non-Micro expression rather than reflecting spatial neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Kcng1 separates Micro from Neuron (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.48942377723610603,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "Neuron"
+         },
+         "why": "Evaluate Micro-versus-Neuron discrimination to challenge a neuronal-source alternative without treating restricted discrimination as broad specificity."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.018429345770830708,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Kcng1 in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.1,
+         "stat": 0.014574426617880745,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Kcng1 is elevated within Micro cells near plaques rather than merely reflecting more Micro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Measures gene-independent Micro enrichment so that abundance-only localization can be distinguished from a Kcng1-linked state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Kcng1 in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.86,
+         "stat": -0.03423899805114303,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Kcng1 expression within Micro cells declines with distance from plaque-adjacent regions, as predicted by a spatially localized state."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Micro with Kcng1>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.17,
+         "stat": 0.014133703446680544,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Determine whether the fraction of Kcng1-expressing Micro cells increases near plaques even without a clear shift in average expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.04121169425854174,
+     "CES": 1.3849795307796957,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.3849795307796957,
+   "p_best": 0.04121169425854174,
+   "CES_iter1": 0.22019409546323016,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 5,
+   "lessons": [
+    "Comparison choice mattered: pairwise marker AUROC could look strong despite weak all-other specificity; retain both rather than treating pairwise discrimination as broad cell-type specificity.",
+    "Evaluate both chain links: strong cell-type evidence did not ensure plaque-adjacent evidence; abundance enrichment is gene-independent and needs separate gene-dependent corroboration.",
+    "With only 2 units and 2 sections, interpret spatial contrasts cautiously; local contrast was informative in some cell types, while distance gradients and program coexpression added little here."
+   ],
+   "cost_usd": 0.147754,
+   "secs": 323.8
+  }
+ },
+ "CES": 1.3849795307796957,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

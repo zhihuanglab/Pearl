@@ -1,0 +1,940 @@
+{
+ "run_id": "benchmark_AD19",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "C1qa",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD19"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "C1qa",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "C1qa is preferentially expressed by Micro, and Micro exhibit higher C1qa expression in plaque_adjacent than in plaque_distant or plaque_intermediate niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: C1qa in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 1.1820134262411697,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Compare C1qa in Micro against all other cell types to directly test preferential expression."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: C1qa in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 1.1275717818149316,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher C1qa expression than nearby non-Micro cells, addressing neighborhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: C1qa ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.717624833297997,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2",
+           "Ly86"
+          ]
+         },
+         "why": "Assess whether C1qa tracks the Micro identity program within Micro rather than acting solely as a variable state marker."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.006,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: C1qa in Micro, plaque_adjacent vs ['plaque_distant', 'plaque_intermediate'] (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.6591393640512377,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": [
+           "plaque_distant",
+           "plaque_intermediate"
+          ]
+         },
+         "why": "Directly tests whether Micro have higher C1qa expression adjacent to plaques than in the specified alternative niches."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs ['plaque_distant', 'plaque_intermediate'] (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.16111330132281926,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": [
+           "plaque_distant",
+           "plaque_intermediate"
+          ]
+         },
+         "why": "Determines whether plaque-adjacent enrichment reflects increased Micro abundance, independently of C1qa expression."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: C1qa in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.10810658502149958,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether C1qa expression within Micro declines with distance from the plaque-adjacent niche without selecting an arbitrary distance cutoff."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.006,
+     "CES": 2.221848749616356,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated reactive Astro subset expresses elevated C1qa in plaque_adjacent relative to the other niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: C1qa in Astro vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.07397302255599814,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether elevated C1qa distinguishes Astro cells from the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: C1qa in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -1.166425387486952,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare Astro cells with spatially adjacent Micro cells to challenge the neighbourhood-bleed explanation directly."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: C1qa ~ Astro identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.08840834116947131,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether C1qa tracks the Astro identity program within Astro cells rather than behaving as an unrelated or contaminating signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A macrophage-like subset within Other expresses C1qa and shows increased C1qa-associated state in plaque_adjacent relative to the other niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: C1qa in Other vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.20798722893839314,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other"
+         },
+         "why": "Test whether C1qa is elevated in Other relative to the full competing cell population, including Micro."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: C1qa in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.10364227151048483,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Determine whether Other-cell C1qa exceeds nearby reference-cell expression rather than simply tracking a C1qa-rich neighbourhood."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: C1qa ~ Other identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.06563351187366966,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Assess whether C1qa coheres with the within-Other identity program, providing complementary evidence about intrinsic expression."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated inflammatory pericyte state expresses C1qa more strongly in plaque_adjacent than in the other niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 1.0,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: C1qa in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.05851606069066809,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether C1qa is elevated in Pericyte relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: C1qa in Pericyte vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.9523036592707476,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the neighborhood-bleed explanation by comparing Pericyte C1qa with spatially adjacent Micro cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: C1qa ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.13295983634671557,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Assess whether C1qa tracks the pericyte identity program within Pericyte cells rather than appearing independently of that program."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 1.0,
+     "CES": 0.0,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated endothelial inflammatory state includes increased C1qa expression in Endo cells in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6803278688524591,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: C1qa in Endo vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.08944449623300083,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether C1qa is elevated in Endo relative to the broader cellular population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: C1qa in Endo vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -1.0798888318771072,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Test whether endothelial C1qa exceeds nearby Micro signal rather than reflecting a plausible neighbouring source."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: C1qa ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.415,
+         "stat": 0.018313895846728025,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Assess whether C1qa tracks endothelial identity within Endo cells, while recognizing that a genuine inflammatory state gene need not be an identity marker."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6803278688524591,
+     "CES": 0.1672817382986743,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.221848749616356,
+   "p_best": 0.006,
+   "CES_iter1": 2.221848749616356,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, specificity, local contrast and program coexpression helped prioritize the Micro chain; non-Micro chains added little evidence here.",
+    "Within-Micro plaque-adjacent versus distant/intermediate contrasts and distance gradients provided complementary niche tests; Micro-referenced contrasts help challenge alternative cell assignments.",
+    "Abundance-in-region is contextual, not gene-specific evidence; with only 2 units and 2 sections, check replication rather than treating cells as independent replicates."
+   ],
+   "cost_usd": 0.09229400000000001,
+   "secs": 229.2
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "C1qa",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "C1qa is preferentially associated with Micro and is elevated within Micro in plaque_adjacent relative to plaque_distant and plaque_intermediate.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4477249144497185,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: C1qa in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.58,
+         "stat": -0.002639960139878772,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Compare Micro with all other cell types to directly test the claimed preferential association without selectively excluding alternatives."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: C1qa in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.555,
+         "stat": 0.0007885487754994758,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher C1qa expression than nearby non-Micro cells, challenging spatial neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: C1qa ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.315,
+         "stat": 0.0193816466188086,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2",
+           "Ly86"
+          ]
+         },
+         "why": "Test whether C1qa tracks the Micro identity program within Micro rather than reflecting only a regional activation state."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.012728785357737105,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: C1qa in Micro, plaque_adjacent vs ['plaque_distant', 'plaque_intermediate'] (spin null, gene map rotated)",
+         "p": 0.425,
+         "stat": -0.004917858597501712,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": [
+           "plaque_distant",
+           "plaque_intermediate"
+          ]
+         },
+         "why": "Directly tests whether C1qa is elevated within Micro near plaques rather than merely reflecting more Micro cells."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs ['plaque_distant', 'plaque_intermediate'] (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.16111330132281926,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": [
+           "plaque_distant",
+           "plaque_intermediate"
+          ]
+         },
+         "why": "Tests the competing or complementary explanation of Micro enrichment using the same regional contrast."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: C1qa in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.1045340825586844,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether C1qa expression within Micro declines with distance from the plaque-adjacent region, supporting spatially localized state change."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4477249144497185,
+     "CES": 0.34898873785472345,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "C1qa-expressing non-microglial myeloid cells within Other show elevated C1qa expression in plaque_adjacent relative to plaque_distant and plaque_intermediate.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.11046025104602511,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: C1qa in Other vs Micro (spin null, gene map rotated)",
+         "p": 0.08,
+         "stat": 0.03780589808590745,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro"
+         },
+         "why": "Test whether C1qa is elevated in Other relative to the principal competing C1qa-expressing cell type."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: C1qa in Other vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.06,
+         "stat": 0.029440392955712127,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge neighbourhood bleed by comparing Other cells with spatially adjacent Micro cells."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: C1qa ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.4,
+         "stat": 0.016062702504179047,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Assess whether C1qa tracks the Other identity program rather than appearing as isolated or contaminating signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: C1qa separates Other from Micro (spin null, gene map rotated)",
+         "p": 0.22,
+         "stat": 0.507760088313258,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "Micro"
+         },
+         "why": "Assess whether C1qa broadly discriminates Other from Micro cells, complementing the existing expression-level and spatial contrasts."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.038408326797059286,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: C1qa in Other, plaque_adjacent vs ['plaque_distant', 'plaque_intermediate'] (spin null, gene map rotated)",
+         "p": 0.745,
+         "stat": -0.06810367910432416,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": [
+           "plaque_distant",
+           "plaque_intermediate"
+          ]
+         },
+         "why": "Directly tests whether C1qa expression within Other cells is elevated in the claimed niche relative to non-adjacent regions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Other fraction, plaque_adjacent vs ['plaque_distant', 'plaque_intermediate'] (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.16878773674456538,
+         "gene_involving": false,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": [
+           "plaque_distant",
+           "plaque_intermediate"
+          ]
+         },
+         "why": "Tests whether plaque adjacency changes Other-cell abundance, an alternative to gene-state enrichment."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: C1qa in Other vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.01,
+         "stat": 0.10711497345981855,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether C1qa expression in Other cells declines with distance from plaque-adjacent regions, providing complementary evidence for spatially localized state change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Other with C1qa>0, plaque_adjacent vs plaque_intermediate (spin null, gene map rotated)",
+         "p": 0.555,
+         "stat": -0.017784267784267782,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_intermediate",
+          "threshold": 0
+         },
+         "why": "Test whether detectable C1qa expression is more prevalent among Other cells adjacent to plaques than in the matched intermediate region, despite the unsupported mean-expression contrast."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.11046025104602511,
+     "CES": 0.9567939740783066,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A complement-associated reactive Astro state contributes to increased C1qa in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6322851153039831,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: C1qa in Astro vs Micro (spin null, gene map rotated)",
+         "p": 0.48,
+         "stat": 0.0018862465505982695,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro"
+         },
+         "why": "Directly test whether Astro enrichment survives comparison with Micro, the principal alternative source of C1qa."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: C1qa in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.78,
+         "stat": -0.017731779098121087,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare Astro with spatially adjacent Micro to challenge local contamination or neighborhood-driven assignment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: C1qa ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.725,
+         "stat": -0.004206223981051946,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether C1qa tracks the Astro identity program within Astro, recognizing that a reactive-state gene need not track identity strongly."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6322851153039831,
+     "CES": 0.19908704184237758,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "A plaque-associated neuronal subset expresses C1qa, with higher neuronal C1qa expression in plaque_adjacent than in more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4601383568149438,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: C1qa in Neuron vs Micro (spin null, gene map rotated)",
+         "p": 0.595,
+         "stat": -0.014236178595222387,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "Micro"
+         },
+         "why": "Test whether neuronal C1qa enrichment survives comparison with the principal alternative cellular source."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: C1qa in Neuron vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.295,
+         "stat": 0.009864444271622587,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare neurons with spatially neighboring Micro cells to challenge neighborhood bleed or misassignment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: C1qa ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.69,
+         "stat": -0.015432186936254772,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Test whether C1qa tracks the neuronal identity program within neurons, providing evidence complementary to between-cell-type contrasts."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4601383568149438,
+     "CES": 0.33711156273879406,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "C1qa is associated with a complement-responsive Pericyte state that is elevated in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.3517890316834203,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: C1qa in Pericyte vs Endo (spin null, gene map rotated)",
+         "p": 0.195,
+         "stat": 0.00915121155699497,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Tests whether C1qa is elevated in Pericyte relative to another vascular cell type rather than reflecting a shared vascular signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: C1qa in Pericyte vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.51,
+         "stat": -0.0018465587533843444,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Directly challenges neighbourhood bleed by comparing Pericyte C1qa expression with spatially adjacent Micro."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: C1qa ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.695,
+         "stat": -0.019346748467736496,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Tests whether C1qa tracks the Pericyte identity program within annotated Pericyte cells, providing complementary evidence about intrinsic cellular attribution."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.3517890316834203,
+     "CES": 0.45371770539483114,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.9567939740783066,
+   "p_best": 0.11046025104602511,
+   "CES_iter1": 0.34898873785472345,
+   "n_chains": 5,
+   "best_chain": "Other->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "Separate gene-dependent distance gradients from cell-abundance enrichment: abundance can identify a plaque-associated cell population without supporting a gene-specific link.",
+    "Micro-versus-all_other and Other-versus-Micro test different contrasts; retain explicit references and treat the heterogeneous Other category cautiously.",
+    "Evaluate both gene-to-cell and cell-to-niche nodes: strong niche evidence cannot rescue a weak cell assignment, and 2 units/2 sections limit replication."
+   ],
+   "cost_usd": 0.11816199999999999,
+   "secs": 243.3
+  }
+ },
+ "CES": 2.221848749616356,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.9567939740783066
+ },
+ "margin": 1.2650547755380495
+}

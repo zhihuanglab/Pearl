@@ -1,0 +1,1030 @@
+{
+ "run_id": "benchmark_AD23",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Il33",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD23"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Il33",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Il33 is elevated in Astro cells in plaque_adjacent relative to more distant niches.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9549916381880317,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Il33 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.995,
+         "stat": -0.07624725935261446,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Determine whether Il33 tracks the Astro identity program within Astro cells rather than behaving solely as a state-associated gene."
+        },
+        {
+         "tool": "specificity",
+         "test": "specificity: Il33 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.88,
+         "stat": -0.008603341571834636,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Il33 is elevated in Astro relative to the full non-Astro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Il33 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.02321090599895616,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro Il33 expression exceeds nearby non-Astro expression, helping distinguish cell-associated signal from shared neighborhood signal."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014781588351378739,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Il33 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.745,
+         "stat": -0.011017573795424465,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Il33 is higher within Astro cells near plaques than in the distant niche."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Astro population enrichment, rather than an Il33 state change, distinguishes the same niches."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Il33 in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.62,
+         "stat": -0.013063784948065066,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Astro Il33 declines with distance from the plaque-adjacent niche, as predicted by a localized state change."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9549916381880317,
+     "CES": 0.020000431038970912,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Il33 is associated with mature oligodendrocytes whose Il33-linked state is elevated in plaque_adjacent relative to plaque_distant tissue.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Il33 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.1726360770996687,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Il33 is elevated in MOL relative to the remaining cell population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Il33 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.18305764278866324,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Determine whether Il33 tracks the MOL identity program within MOL rather than merely marking an independent state."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Il33 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.10539857669846021,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether MOL Il33 enrichment persists against nearby non-MOL cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Il33 separates MOL from all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.5917001744755903,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Il33 consistently discriminates MOL from other cells within units."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.014464169733708595,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Il33 in MOL, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.11817191678787878,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the claimed increase in Il33 expression within MOL in plaque-adjacent versus plaque-distant tissue."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: MOL fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.655,
+         "stat": -0.014113179464531,
+         "gene_involving": false,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether regional MOL enrichment accompanies the expression contrast, while recognizing that abundance alone cannot establish an Il33 state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Il33 in MOL vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.17,
+         "stat": 0.03498147862293332,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Il33 expression in MOL declines with distance from plaque-adjacent tissue, providing a spatial check on niche localization."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.014464169733708595,
+     "CES": 1.839706490492846,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Il33 is associated with an OPC state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.0066555740432612314,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Il33 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.03071902998742214,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Il33 expression is elevated in OPCs relative to the overall non-OPC population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Il33 in OPC vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.03128354140695428,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Compare OPCs with nearby Astro cells to challenge astrocytic expression or neighbourhood bleed as an alternative explanation."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Il33 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4325675298285776,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Il33 distinguishes OPCs from mature oligodendrocytes rather than marking a broader oligodendroglial property."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Il33 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.25819338571728956,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 10,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Il33 tracks the OPC identity program within OPCs, complementing between-cell comparisons and assessing intrinsic identity association."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.7332807208861849,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Il33 in OPC, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.89,
+         "stat": -0.032383888433248284,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Il33 is elevated within OPCs in plaque-adjacent versus plaque-distant regions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: OPC fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.87,
+         "stat": -0.007202645699521143,
+         "gene_involving": false,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether regional OPC enrichment provides an abundance-based alternative to a gene-state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Il33 in OPC vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.55,
+         "stat": 0.004926233017011698,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether OPC Il33 expression declines away from plaque-adjacent regions, supporting spatial localization rather than a region-independent OPC state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7332807208861849,
+     "CES": 0.13472973314541248,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 3,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Il33-expressing endothelial cells show increased Il33-associated activity in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9896907216494845,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Il33 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.03419975968428375,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Il33 expression is elevated in Endo relative to the broader cellular background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Il33 in Endo vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.96,
+         "stat": -0.015917034241979336,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Challenge endothelial attribution against nearby Astro cells to distinguish intrinsic signal from a competing cellular source or neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Il33 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.07845622633749301,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Determine whether Il33 tracks endothelial identity within Endo rather than behaving solely as an independent state signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Il33 separates Endo from all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": 0.4786814004909379,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Il33 consistently discriminates Endo from other cells at the unit level rather than relying on a few high-expressing cells."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9896907216494845,
+     "CES": 0.004500501226676471,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Il33 expression is associated with a neuronal state that is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9040353342702271,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Il33 in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.03854638452945486,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test whether Il33 expression is elevated in Neuron cells relative to the broader non-neuronal population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Il33 in Neuron vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.95,
+         "stat": -0.018142107272337383,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Compare Neuron cells with nearby Astro cells to challenge an alternative cellular source and potential neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Il33 ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.79,
+         "stat": -0.02969121177943198,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Il33 tracks the neuronal identity program within Neuron cells, complementing between-cell-type contrasts."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9040353342702271,
+     "CES": 0.04381459476945042,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.839706490492846,
+   "p_best": 0.014464169733708595,
+   "CES_iter1": 0.020000431038970912,
+   "n_chains": 5,
+   "best_chain": "MOL->plaque_adjacent",
+   "best_iteration": 2,
+   "lessons": [
+    "Use lineage-matched comparisons: OPC-versus-MOL marker AUROC was more discriminating than OPC-versus-Astro local contrast or shared oligodendrocyte programs.",
+    "Separate gene-linked regional state from cell abundance: abundance is contextual evidence, not support for a gene-specific niche association.",
+    "Evaluate both chain links: strong cell identity alone did not establish niche linkage; with only 2 units and 2 sections, treat weak distance gradients cautiously."
+   ],
+   "cost_usd": 0.12204600000000002,
+   "secs": 255.9
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Il33",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Il33 is expressed by Astro cells and is upregulated within Astro cells in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.14639087549517454,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Il33 in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.18,
+         "stat": 0.01071878757254667,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Il33 expression is enriched in Astro relative to the full set of alternative cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Il33 in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.1,
+         "stat": 0.007182620796450939,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Astro cells with nearby non-Astro cells to distinguish Astro-intrinsic expression from shared local signal or neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Il33 ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.805,
+         "stat": -0.03409777309473999,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Il33 tracks the Astro identity program within Astro cells rather than behaving solely as a state-associated gene."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Il33 separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.095,
+         "stat": 0.5099262300190073,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Il33 consistently discriminates Astro from the full non-Astro population rather than selecting a potentially favorable reference subset."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01451823862810638,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Il33 in Astro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.925,
+         "stat": -0.03524208948667046,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests the claimed increase in Il33 within Astro cells against the specified distant-region comparator."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Astro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.0776650121936861,
+         "gene_involving": false,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests whether Astro population enrichment accompanies or provides an alternative to a gene-state change."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Il33 in Astro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.18,
+         "stat": 0.02853062165505238,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Astro Il33 expression declines away from plaque-adjacent regions, supporting spatial localization beyond a binary regional contrast."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.14639087549517454,
+     "CES": 0.8344859918950515,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Il33 is associated with mature oligodendrocytes and is elevated within MOL cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5759630526052588,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Il33 in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.94,
+         "stat": -0.021891526287550547,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Il33 is enriched in MOL relative to the overall non-MOL population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Il33 separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.645,
+         "stat": 0.4982910639029181,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Test whether Il33 discriminates mature oligodendrocytes from lineage-matched precursors across units."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Il33 in MOL vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.315,
+         "stat": 0.0018466619760479043,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Check whether MOL enrichment persists against nearby non-MOL cells rather than reflecting shared neighbourhood signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Il33 ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.865,
+         "stat": -0.02877451632427397,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Il33 covaries with the MOL identity program within MOL cells, providing an orthogonal check of intrinsic association."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5759630526052588,
+     "CES": 0.23960537519538866,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Il33 is preferentially associated with OPC and is elevated within OPC in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6908497255619662,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Il33 in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.925,
+         "stat": -0.010988992405977796,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Directly test whether Il33 is elevated in OPC relative to the full non-OPC population."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Il33 separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.39,
+         "stat": 0.5017089360970819,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Il33 distinguishes OPC from mature oligodendrocytes rather than reflecting shared lineage expression."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Il33 in OPC vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.935,
+         "stat": -0.012051978829362523,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Test whether OPC retain higher Il33 expression than spatially adjacent astrocytes, challenging an astrocyte-associated neighborhood explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Il33 ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.93,
+         "stat": -0.05400586265007232,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Il33 covaries with the OPC identity program within OPC rather than merely reflecting a state or neighbouring-cell signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6908497255619662,
+     "CES": 0.1606164105950861,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Endo",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Il33-expressing endothelial cells exhibit a plaque-associated stress state that links elevated Il33 to the plaque_adjacent niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.36638871071199486,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Il33 in Endo vs all_other (spin null, gene map rotated)",
+         "p": 0.28,
+         "stat": 0.006716921757816213,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Il33 is elevated in Endo relative to the overall non-Endo population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Il33 in Endo vs adjacent Astro (spin null, gene map rotated)",
+         "p": 0.525,
+         "stat": -0.00050043040184883,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Astro",
+          "k": 10
+         },
+         "why": "Compare Endo with spatially adjacent Astro cells to challenge the alternative of astrocytic neighborhood signal."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Il33 separates Endo from Pericyte (spin null, gene map rotated)",
+         "p": 0.4,
+         "stat": 0.5023500053289192,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "reference": "Pericyte"
+         },
+         "why": "Assess whether Il33 distinguishes Endo from another vascular-associated cell type rather than marking the vascular compartment broadly."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Il33 ~ Endo identity program (spin null, gene map rotated)",
+         "p": 0.34,
+         "stat": 0.017959450793877244,
+         "gene_involving": true,
+         "params": {
+          "target": "Endo",
+          "n_markers": 20,
+          "program": [
+           "Bsg",
+           "Slco1a4",
+           "Epas1",
+           "Flt1",
+           "Cxcl12",
+           "Ly6e",
+           "Pltp",
+           "Ly6c1"
+          ]
+         },
+         "why": "Test whether Il33 covaries with the endothelial identity program within Endo, providing complementary evidence about intrinsic expression rather than spatial contamination."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.36638871071199486,
+     "CES": 0.4360579164207237,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Il33 expression in pericytes is elevated in plaque_adjacent relative to plaque_distant regions, potentially linking vascular stromal activation to the plaque-associated niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.48179179148265955,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Il33 in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.38,
+         "stat": 0.003094268270764741,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Il33 is elevated in pericytes relative to the overall non-pericyte population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Il33 in Pericyte vs adjacent ['Astro', 'Endo'] (spin null, gene map rotated)",
+         "p": 0.805,
+         "stat": -0.0048769695155974095,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": [
+           "Astro",
+           "Endo"
+          ],
+          "k": 10
+         },
+         "why": "Compare pericytes with nearby vascular and perivascular cells to challenge neighbourhood bleed as an explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Il33 ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.425,
+         "stat": -0.003787174164443742,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 20,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Assess whether Il33 tracks the pericyte identity program within pericytes rather than merely appearing in their spatial neighbourhood."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.48179179148265955,
+     "CES": 0.31714060355758816,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.8344859918950515,
+   "p_best": 0.14639087549517454,
+   "CES_iter1": 0.8344859918950515,
+   "n_chains": 5,
+   "best_chain": "Astro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Separate niche abundance from gene-dependent evidence: plaque-adjacent Astro enrichment was informative about composition, not gene localization.",
+    "Astro-versus-all_other local contrast and marker AUROC were more discriminating here than program coexpression; retain complementary comparisons for future genes.",
+    "With only 2 units and 2 sections, check replicate consistency and do not treat untested cell-to-niche links as negative or inapplicable."
+   ],
+   "cost_usd": 0.114038,
+   "secs": 240.2
+  }
+ },
+ "CES": 1.839706490492846,
+ "best_chain": "MOL->plaque_adjacent",
+ "controls": {
+  "NC_gene": 0.8344859918950515
+ },
+ "margin": 1.0052204985977946
+}

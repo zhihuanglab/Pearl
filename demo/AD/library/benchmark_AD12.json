@@ -1,0 +1,835 @@
+{
+ "run_id": "benchmark_AD12",
+ "source": "paper library (benchmark)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Ctsd",
+  "direction": "up",
+  "niche": "plaque_adjacent",
+  "text": null,
+  "id": "AD12"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Ctsd",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctsd is elevated in plaque_adjacent Micro as part of a plaque-associated lysosomal and phagocytic response.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.005,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsd in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.12671589456403948,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Ctsd is elevated in Micro relative to the other observed cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsd in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.119829108404837,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Ctsd expression than nearby non-Micro cells sharing the local environment."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsd ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.30112858727334596,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Assess whether within-Micro Ctsd expression tracks the Micro identity program rather than being solely state-dependent."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.007445255474452555,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ctsd in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.14282513179727357,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the claimed Ctsd increase within Micro using plaque-distant Micro as the biologically matched alternative."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether Micro enrichment accompanies or potentially explains a niche-level signal without establishing a gene-state change itself."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Ctsd in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.34,
+         "stat": 0.015967041310869002,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Ctsd within Micro declines away from the plaque-adjacent region, as expected for a proximity-associated response rather than uniform elevation."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.007445255474452555,
+     "CES": 2.128120395394489,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent Astro upregulate Ctsd as part of a reactive lysosomal response relative to plaque-distant Astro.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.9566630946110396,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsd in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.01823645752870564,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Compare Astro with nearby non-Astro cells to test whether Ctsd elevation is cell-associated rather than shared local signal or neighborhood bleed."
+        },
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsd in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.905,
+         "stat": -0.006595705886253602,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Ctsd expression is higher in Astro than the full non-Astro population, including competing lysosomal-expressing cell types."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctsd separates Astro from all_other (spin null, gene map rotated)",
+         "p": 0.97,
+         "stat": 0.4951740370289587,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Astro by Ctsd rather than relying solely on an expression difference potentially driven by a small subset."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.9566630946110396,
+     "CES": 0.019240979581778894,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctsd is elevated in a lysosomal stress-response state of MOL cells enriched in plaque_adjacent regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.8592092574734811,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsd in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.99,
+         "stat": -0.014679354498680929,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Determine whether elevated Ctsd is broadly enriched in MOL rather than shared across other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsd in MOL vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.14114265095081266,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge the alternative that apparent MOL expression reflects spatial bleed from nearby Ctsd-expressing Micro."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctsd separates MOL from OPC (spin null, gene map rotated)",
+         "p": 0.675,
+         "stat": 0.49769796255157794,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "OPC"
+         },
+         "why": "Assess whether Ctsd distinguishes mature oligodendrocytes from their precursor population within each unit."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.8592092574734811,
+     "CES": 0.06590105235216623,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctsd-associated neuronal lysosomal stress is elevated in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.7063492063492063,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsd in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.01623272666012143,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Test whether Ctsd is elevated in neurons relative to the overall non-neuronal population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsd in Neuron vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0862423512516083,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge neuronal attribution against nearby microglia, a plausible alternative source of lysosomal signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsd ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.445,
+         "stat": -0.0058691047973601735,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Ctsd tracks the neuronal identity program within neurons rather than behaving as an unrelated state or neighborhood signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.7063492063492063,
+     "CES": 0.15098053847265017,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctsd is elevated in plaque-adjacent Pericyte cells as part of a lysosomal response to local amyloid uptake.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.22780233025311372,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsd in Pericyte vs Endo (spin null, gene map rotated)",
+         "p": 0.135,
+         "stat": 0.007689917871255232,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Test whether elevated Ctsd distinguishes Pericytes from another vascular cell type rather than reflecting a shared vascular signal."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsd in Pericyte vs adjacent Micro (spin null, gene map rotated)",
+         "p": 1.0,
+         "stat": -0.0925936538816951,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Challenge intrinsic Pericyte attribution against nearby Micro, a plausible alternative source of lysosomal expression and neighbourhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctsd separates Pericyte from all_other (spin null, gene map rotated)",
+         "p": 0.21,
+         "stat": 0.5032772580325366,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Assess per-unit discrimination of Pericytes by Ctsd across the full cellular background rather than only the selected vascular comparison."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.22780233025311372,
+     "CES": 0.6424418377156866,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 2.128120395394489,
+   "p_best": 0.007445255474452555,
+   "CES_iter1": 2.128120395394489,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "Specificity, local contrast and program coexpression were informative together for Micro; alternative cell branches offered little N1 evidence here, so re-screen branches for each gene.",
+    "Plaque-adjacent versus plaque-distant state contrast was more informative than distance_gradient here; regional abundance provides cell-context evidence, not gene-specific evidence.",
+    "With only 2 units and 2 sections, check unit/section consistency rather than treating cell-level significance as broad replication."
+   ],
+   "cost_usd": 0.09772600000000001,
+   "secs": 254.6
+  },
+  "NC_gene": {
+   "arm": "NC_gene",
+   "gene": "Ctsd",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: up in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Micro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Ctsd is elevated in plaque_adjacent Micro as part of a plaque-associated lysosomal processing state.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.013894736842105264,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsd in Micro vs all_other (spin null, gene map rotated)",
+         "p": 0.03,
+         "stat": 0.010266625519894879,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Ctsd is elevated in Micro compared with the overall non-Micro population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsd in Micro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.009730207246582545,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Micro retain higher Ctsd expression than nearby non-Micro cells sharing their spatial environment."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Ctsd separates Micro from ['Astro', 'MOL', 'OPC'] (spin null, gene map rotated)",
+         "p": 0.22,
+         "stat": 0.5021296680082796,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "reference": [
+           "Astro",
+           "MOL",
+           "OPC"
+          ]
+         },
+         "why": "Assess whether Ctsd consistently distinguishes Micro from other glial types rather than merely separating glia from neurons."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsd ~ Micro identity program (spin null, gene map rotated)",
+         "p": 0.005,
+         "stat": 0.09349150307994795,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "n_markers": 20,
+          "program": [
+           "C1qa",
+           "Hexb",
+           "Cst3",
+           "Ctss",
+           "Ctsb",
+           "Tmsb4x",
+           "Cst7",
+           "Trem2"
+          ]
+         },
+         "why": "Test whether Ctsd tracks the Micro identity program within Micro cells, complementing between-cell-type contrasts and helping distinguish identity-linked expression from state-associated expression."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.01439602868174297,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Ctsd in Micro, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.15,
+         "stat": 0.025085855864988436,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Ctsd is elevated within Micro near plaques rather than merely reflecting more Micro."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Micro fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.005,
+         "stat": 0.17272186224338987,
+         "gene_involving": false,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Identifies Micro enrichment as a distinct, gene-independent explanation for a plaque-associated Ctsd signal."
+        },
+        {
+         "tool": "distance_gradient",
+         "test": "distance gradient: Ctsd in Micro vs distance to plaque_adjacent (spin null, gene map rotated)",
+         "p": 0.58,
+         "stat": -0.008766844155969056,
+         "gene_involving": true,
+         "params": {
+          "target": "Micro",
+          "region_in": "plaque_adjacent",
+          "max_dist_frac": null
+         },
+         "why": "Tests whether Micro Ctsd expression declines away from the plaque-adjacent niche, as predicted by a spatially localized state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.01439602868174297,
+     "CES": 1.8417572967572275,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent reactive astrocytes upregulate Ctsd as part of a lysosomal degradation program, contributing to elevated Ctsd in that niche.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.401437332642308,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsd in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.56,
+         "stat": -0.0013475509478131226,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Ctsd is elevated in astrocytes relative to the full competing cell population."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsd in Astro vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.965,
+         "stat": -0.014144498389352816,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare astrocytes with spatially adjacent microglia to challenge a local microglial-source or neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsd ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.215,
+         "stat": 0.0224614071291542,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Ctsd tracks the astrocyte identity program within astrocytes rather than assuming that a lysosomal state gene is an identity marker."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.401437332642308,
+     "CES": 0.3963822416974984,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 2,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent neurons exhibit increased Ctsd expression associated with a lysosomal stress response relative to plaque-distant neurons.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5788291139240508,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsd in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.67,
+         "stat": -0.004686947346997539,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Ctsd is elevated in neurons relative to the full non-neuronal background."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsd in Neuron vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.455,
+         "stat": 0.0026831749467476768,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare neurons with spatially adjacent Micro cells to challenge a local microglial-source or neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsd ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.67,
+         "stat": -0.017668663210066153,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether neuronal Ctsd tracks the neuronal identity program rather than behaving solely as a shared stress-state gene."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5788291139240508,
+     "CES": 0.23744963287682122,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "MOL",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-associated lysosomal stress increases Ctsd in MOL cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.42954698028295085,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsd in MOL vs all_other (spin null, gene map rotated)",
+         "p": 0.225,
+         "stat": 0.006732075655042649,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Ctsd is elevated in MOL relative to the full non-MOL population rather than assuming cell-type specificity."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsd in MOL vs adjacent Micro (spin null, gene map rotated)",
+         "p": 0.955,
+         "stat": -0.0157255076471343,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "reference": "Micro",
+          "k": 10
+         },
+         "why": "Compare MOL with spatially adjacent Micro cells to challenge the alternative that nearby lysosomal-rich Micro cells account for the apparent MOL signal."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsd ~ MOL identity program (spin null, gene map rotated)",
+         "p": 0.67,
+         "stat": -0.010661440331082836,
+         "gene_involving": true,
+         "params": {
+          "target": "MOL",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Mobp",
+           "Mbp",
+           "Tspan2",
+           "Aplp1",
+           "Cntn2",
+           "Edil3",
+           "Car2"
+          ]
+         },
+         "why": "Test whether Ctsd tracks the MOL identity program within MOL cells, distinguishing identity-linked expression from a shared stress-state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.42954698028295085,
+     "CES": 0.3669893297097295,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent OPCs upregulate Ctsd as part of a lysosomal response to local injury and cellular debris.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.16452316775766912,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Ctsd in OPC vs MOL (spin null, gene map rotated)",
+         "p": 0.725,
+         "stat": -0.005660139649113147,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Tests whether elevated Ctsd distinguishes OPCs from mature oligodendrocytes rather than reflecting a shared oligodendroglial property."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Ctsd in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.68,
+         "stat": -0.001716839086928526,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether OPC Ctsd exceeds nearby non-OPC expression, challenging neighbourhood bleed or a broadly shared local response."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Ctsd ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.065,
+         "stat": 0.052525170101436404,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 10,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Assesses whether Ctsd tracks the OPC identity program within OPCs, helping distinguish identity-linked expression from a variable injury state."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.16452316775766912,
+     "CES": 0.7837729371009171,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 1.8417572967572275,
+   "p_best": 0.01439602868174297,
+   "CES_iter1": 1.8417572967572275,
+   "n_chains": 5,
+   "best_chain": "Micro->plaque_adjacent",
+   "best_iteration": 1,
+   "lessons": [
+    "At cell resolution, combine specificity and local contrast with program coexpression; marker AUROC against selected alternatives added little here.",
+    "For niche links, separate gene-dependent state and distance tests from abundance: abundance was informative about cell distribution, not gene-specific localization.",
+    "The Micro chain was most informative to pursue here; with only 2 units and 2 sections, prioritize replication over interpreting weak alternative-cell chains."
+   ],
+   "cost_usd": 0.10041,
+   "secs": 246.3
+  }
+ },
+ "CES": 2.128120395394489,
+ "best_chain": "Micro->plaque_adjacent",
+ "controls": {
+  "NC_gene": 1.8417572967572275
+ },
+ "margin": 0.2863630986372616
+}

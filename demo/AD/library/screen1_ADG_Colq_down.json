@@ -1,0 +1,565 @@
+{
+ "run_id": "screen1_ADG_Colq_down",
+ "source": "paper library (screen1)",
+ "created": "2026-10-17T00:00:00",
+ "dataset": {
+  "name": "AD",
+  "task": "A",
+  "resolution": "cell"
+ },
+ "hypothesis": {
+  "gene": "Colq",
+  "direction": "down",
+  "niche": "plaque_adjacent",
+  "text": "Colq is lower in some cell type adjacent to amyloid plaques than in the same cell type far from plaques",
+  "id": "ADG_Colq_down"
+ },
+ "config": {
+  "iterations": 5,
+  "max_rounds": 3,
+  "min_tests": 3,
+  "max_tests": 6
+ },
+ "llm": {
+  "provider": "openai",
+  "model": "gpt-6.1-sol"
+ },
+ "arms": {
+  "POS": {
+   "arm": "POS",
+   "gene": "Colq",
+   "endpoint": "the niche/region 'plaque_adjacent' (claimed direction: down in that niche/region; phenotype is background only)",
+   "chains": [
+    {
+     "cell_type": "Neuron",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Colq is reduced within plaque-adjacent neurons relative to plaque-distant neurons, reflecting disruption of a synapse-associated extracellular-matrix program.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5311502170767005,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Colq in Neuron vs all_other (spin null, gene map rotated)",
+         "p": 0.61,
+         "stat": -0.0014767766826457394,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other"
+         },
+         "why": "Determine whether Colq is elevated in neurons relative to the full non-neuronal population."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Colq ~ Neuron identity program (spin null, gene map rotated)",
+         "p": 0.545,
+         "stat": -0.004396262818058131,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "n_markers": 20,
+          "program": [
+           "Snap25",
+           "Nrgn",
+           "Vsnl1",
+           "Dnm1",
+           "Atp1a3",
+           "Cplx2",
+           "Rasgrp1",
+           "Nefl"
+          ]
+         },
+         "why": "Assess whether Colq tracks neuronal identity within neurons rather than behaving solely as a state-associated gene."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Colq in Neuron vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.46,
+         "stat": -5.8576679413867e-05,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether neuronal Colq exceeds expression in nearby non-neuronal cells, challenging a neighborhood-bleed explanation."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.635036496350365,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Colq in Neuron, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.5,
+         "stat": -0.0027418191412495792,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Colq expression is lower within plaque-adjacent neurons than within plaque-distant neurons."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Neuron with Colq>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.58,
+         "stat": 0.0002998115470275835,
+         "gene_involving": true,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the fraction of neurons with detectable Colq expression is reduced near plaques without selecting a data-dependent high-expression cutoff."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Neuron fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.0756900771861076,
+         "gene_involving": false,
+         "params": {
+          "target": "Neuron",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether altered neuronal representation accompanies or substitutes for the proposed within-neuron expression change."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.635036496350365,
+     "CES": 0.19720131453778825,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 1,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Pericyte",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Colq is associated with Pericyte extracellular-matrix biology and is reduced within Pericyte cells in plaque_adjacent relative to plaque_distant regions.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.05292557111274871,
+       "n_exec": 4,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Colq in Pericyte vs all_other (spin null, gene map rotated)",
+         "p": 0.06,
+         "stat": 0.0045397798158868675,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "all_other"
+         },
+         "why": "Establish whether Colq is elevated in Pericyte cells relative to the broader cellular background."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Colq separates Pericyte from Endo (spin null, gene map rotated)",
+         "p": 0.02,
+         "stat": 0.5040438974914393,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo"
+         },
+         "why": "Assess whether Colq discriminates Pericyte from Endo rather than merely marking shared vascular biology."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Colq in Pericyte vs adjacent Endo (spin null, gene map rotated)",
+         "p": 0.135,
+         "stat": 0.004690758948204826,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "reference": "Endo",
+          "k": 10
+         },
+         "why": "Compare Pericyte cells with spatially adjacent Endo cells to challenge a neighbourhood-bleed explanation."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Colq ~ Pericyte identity program (spin null, gene map rotated)",
+         "p": 0.665,
+         "stat": -0.017030475664555372,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "n_markers": 10,
+          "program": [
+           "Anpep",
+           "Rgs5",
+           "Vtn",
+           "Epas1",
+           "Pdgfrb",
+           "Cspg4",
+           "Ndufa4l2",
+           "Kcnj8"
+          ]
+         },
+         "why": "Assess whether Colq positively tracks the Pericyte identity program within Pericyte cells, complementing the already executed between-cell-type comparisons."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.5962188637304684,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Colq in Pericyte, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.655,
+         "stat": 0.0029190199001186273,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Colq expression is lower within Pericytes near plaques than in distant regions."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Pericyte fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 0.765,
+         "stat": -0.0027150512661412857,
+         "gene_involving": false,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Tests the alternative that regional differences reflect Pericyte abundance rather than a within-cell expression change."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Pericyte with Colq>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.455,
+         "stat": -0.004368980794339856,
+         "gene_involving": true,
+         "params": {
+          "target": "Pericyte",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the proposed reduction includes a smaller fraction of Pericytes with detectable Colq, using zero as the detection threshold."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5962188637304684,
+     "CES": 0.22459428747069846,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 2,
+     "weakest_node": "N2_cell_to_niche"
+    },
+    {
+     "cell_type": "Astro",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Plaque-adjacent astrocytes downregulate Colq relative to plaque-distant astrocytes as part of local extracellular-matrix remodeling.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.6948958456123806,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Colq in Astro vs all_other (spin null, gene map rotated)",
+         "p": 0.655,
+         "stat": -0.000889093432180894,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other"
+         },
+         "why": "Test whether Colq is enriched in Astro against the full alternative cell-type population without selecting a favorable comparator."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Colq in Astro vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.84,
+         "stat": -0.0025925091482254703,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether Astro expression exceeds that of nearby non-Astro cells, directly challenging neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Colq ~ Astro identity program (spin null, gene map rotated)",
+         "p": 0.625,
+         "stat": -0.009503117084888634,
+         "gene_involving": true,
+         "params": {
+          "target": "Astro",
+          "n_markers": 20,
+          "program": [
+           "Cst3",
+           "Aldoc",
+           "Slc1a3",
+           "Gfap",
+           "Apoe",
+           "Atp1a2",
+           "Tspan7",
+           "Ttyh1"
+          ]
+         },
+         "why": "Assess whether Colq tracks the astrocyte identity program within Astro rather than appearing only as an unrelated local state signal."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.6948958456123806,
+     "CES": 0.15808028471285307,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 3,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "Other",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Colq is associated with an extracellular-matrix-producing population within Other and is reduced within that population in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.4780593325092707,
+       "n_exec": 3,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Colq in Other vs ['Astro', 'Endo', 'Pericyte'] (spin null, gene map rotated)",
+         "p": 0.85,
+         "stat": -0.0034359701001052114,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": [
+           "Astro",
+           "Endo",
+           "Pericyte"
+          ]
+         },
+         "why": "Tests Colq enrichment against plausible alternative matrix-associated cellular sources rather than relying on comparison with abundant neural cells."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Colq in Other vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.91,
+         "stat": -0.0020111861139070625,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Tests whether Other cells express more Colq than spatially adjacent non-Other cells, addressing neighbourhood bleed."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Colq ~ Other identity program (spin null, gene map rotated)",
+         "p": 0.25,
+         "stat": 0.014380364167286264,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "n_markers": 20,
+          "program": [
+           "Nrgn",
+           "Cplx2",
+           "Atp1a3",
+           "Dnm1",
+           "Rbfox1",
+           "Vsnl1",
+           "Ppp3r1",
+           "Grin2b"
+          ]
+         },
+         "why": "Tests whether Colq follows an intrinsic Other identity program, while recognizing that the heterogeneous label may obscure a restricted matrix-producing population."
+        }
+       ],
+       "skipped": []
+      },
+      "N2_cell_to_niche": {
+       "p_node": 0.34111052193015684,
+       "n_exec": 3,
+       "gene_evidence": true,
+       "executed": [
+        {
+         "tool": "state_in_region",
+         "test": "state in region: Colq in Other, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.395,
+         "stat": -0.004254516878714621,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Directly tests whether Colq expression within Other cells is lower in plaque_adjacent than in plaque_distant."
+        },
+        {
+         "tool": "abundance_in_region",
+         "test": "abundance in region: Other fraction, plaque_adjacent vs plaque_distant (spin null, niche map rotated)",
+         "p": 1.0,
+         "stat": -0.18895970892138664,
+         "gene_involving": false,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant"
+         },
+         "why": "Determines whether a change in Other cell representation offers an abundance-based alternative to a within-cell gene-state effect."
+        },
+        {
+         "tool": "gene_high_fraction_in_region",
+         "test": "gene-high prevalence in region: share of Other with Colq>0, plaque_adjacent vs plaque_distant (spin null, gene map rotated)",
+         "p": 0.19,
+         "stat": -0.009608509608509608,
+         "gene_involving": true,
+         "params": {
+          "target": "Other",
+          "region_in": "plaque_adjacent",
+          "region_out": "plaque_distant",
+          "threshold": 0
+         },
+         "why": "Tests whether the share of Other cells with detectable Colq is reduced near plaques, distinguishing reduced expression prevalence from a shift in average expression alone."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.4780593325092707,
+     "CES": 0.32051819924086716,
+     "abandoned": false,
+     "complete": true,
+     "iteration": 4,
+     "weakest_node": "N1_gene_to_cell"
+    },
+    {
+     "cell_type": "OPC",
+     "niche": "plaque_adjacent",
+     "hypothesis": "Colq is associated with an OPC matrix-interacting state that is reduced in plaque_adjacent relative to plaque_distant.",
+     "nodes": {
+      "N1_gene_to_cell": {
+       "p_node": 0.5541590597861652,
+       "n_exec": 4,
+       "gene_evidence": false,
+       "executed": [
+        {
+         "tool": "specificity",
+         "test": "specificity: Colq in OPC vs all_other (spin null, gene map rotated)",
+         "p": 0.98,
+         "stat": -0.005013447851223216,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other"
+         },
+         "why": "Assess whether Colq is enriched in OPCs rather than broadly expressed across other cell types."
+        },
+        {
+         "tool": "local_contrast",
+         "test": "local contrast: Colq in OPC vs adjacent all_other (spin null, gene map rotated)",
+         "p": 0.96,
+         "stat": -0.00418885507083065,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "all_other",
+          "k": 10
+         },
+         "why": "Test whether OPC Colq expression exceeds nearby non-OPC expression, addressing neighborhood bleed."
+        },
+        {
+         "tool": "marker_auroc",
+         "test": "marker AUROC: Colq separates OPC from MOL (spin null, gene map rotated)",
+         "p": 0.865,
+         "stat": 0.496889626138212,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "reference": "MOL"
+         },
+         "why": "Determine whether Colq discriminates OPCs from mature oligodendrocytes rather than merely marking the shared lineage."
+        },
+        {
+         "tool": "program_coexpr",
+         "test": "program co-expression: Colq ~ OPC identity program (spin null, gene map rotated)",
+         "p": 0.25,
+         "stat": 0.021096376188641686,
+         "gene_involving": true,
+         "params": {
+          "target": "OPC",
+          "n_markers": 20,
+          "program": [
+           "Plp1",
+           "Sox10",
+           "Olig2",
+           "Pdgfra",
+           "Tspan2",
+           "Olig1",
+           "Brca1",
+           "Aplp1"
+          ]
+         },
+         "why": "Test whether Colq tracks the OPC identity program within OPC cells, complementing the unsupported between-cell-type comparisons."
+        }
+       ],
+       "skipped": []
+      }
+     },
+     "p_chain": 0.5541590597861652,
+     "CES": 0.25636556221622026,
+     "abandoned": true,
+     "complete": false,
+     "iteration": 5,
+     "weakest_node": "N1_gene_to_cell"
+    }
+   ],
+   "CES": 0.32051819924086716,
+   "p_best": 0.4780593325092707,
+   "CES_iter1": 0.19720131453778825,
+   "n_chains": 5,
+   "best_chain": "Other->plaque_adjacent",
+   "best_iteration": 4,
+   "lessons": [
+    "Cell-type-matched contrasts can be informative: Pericyte-versus-Endo marker AUROC was more discriminating here than broad specificity or program coexpression.",
+    "Test niche association separately: strong gene-to-cell evidence did not carry through to plaque adjacency, and abundance contrasts added little in this 2-unit, 2-section dataset.",
+    "Prefer fully evaluated chains for niche conclusions; Astro and OPC lacked cell-to-niche tests, so their gene-to-cell results alone cannot assess plaque adjacency."
+   ],
+   "cost_usd": 0.13508599999999998,
+   "secs": 314.0
+  }
+ },
+ "CES": 0.32051819924086716,
+ "best_chain": "Other->plaque_adjacent",
+ "controls": {},
+ "margin": null
+}

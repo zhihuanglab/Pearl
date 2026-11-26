@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pearl-verify"
+version = "1.0.0"
+description = "Pearl: verify hierarchical biological hypotheses on spatial and single-cell omics with an LLM agent and published statistics"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Proprietary (private repository)"}
+dependencies = [
+  "numpy>=1.24", "pandas>=2.0", "scipy>=1.10", "scikit-learn>=1.3", "anndata>=0.10", "h5py",
+  "statsmodels>=0.14", "pydeseq2>=0.4", "dcor>=0.6", "libpysal>=4.9",
+  "openai>=1.40",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.70"]
+web = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+all = ["anthropic>=0.70", "fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9", "pytest"]
+
+[project.scripts]
+pearl = "pearl.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pearl*"]
+
+[tool.setuptools.package-data]
+pearl = ["tools/resources/*.csv", "web/static/*"]
