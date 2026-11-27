@@ -41,7 +41,7 @@ rises next to amyloid plaques in the Alzheimer's brain."
 
 The video then asks a drug-target follow-up question, compared with the same model answering without Pearl's evidence.
 
-<p align="center"><img src="docs/pearl_demo.gif" alt="Pearl web app demo on the AD dataset" width="880"></p>
+<p align="center"><img src="docs/pearl_demo.gif" alt="Pearl web app demo on the AD dataset" width="760"></p>
 
 Full-resolution video: [docs/pearl_demo.mp4](docs/pearl_demo.mp4) (1 min 56 s). The analysis is shown at 16x and the
 follow-up wait at 5x. This live run used gpt-6.1-sol with T = 4 and cost $0.23.
