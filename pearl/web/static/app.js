@@ -314,14 +314,19 @@ $("#resFilter").onchange = loadResults;
 function syncAskDs() { if (S.ds) $("#askDs").value = S.ds; renderChat(); }
 function md(s) {   // small markdown: paragraphs, bullets, bold, italics, code
   const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*]+)\*/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "<code>$1</code>");
-  const out = []; let list = null;
+  const out = []; let list = null, tbl = null;
+  const flushT = () => { if (!tbl) return; const rows = tbl.filter(r => !/^\s*\|?\s*:?-{2,}/.test(r)).map(r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
+    out.push(`<div class="tablewrap"><table><thead><tr>${rows[0].map(c => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`); tbl = null; };
   String(s || "").split(/\n/).forEach(line => {
+    if (/^\s*\|.*\|\s*$/.test(line)) { if (list) { out.push(`<ul>${list.join("")}</ul>`); list = null; } (tbl = tbl || []).push(line); return; }
+    flushT();
     const m = line.match(/^\s*[-*]\s+(.*)/) || line.match(/^\s*\d+\.\s+(.*)/);
     if (m) { if (!list) { list = []; } list.push(`<li>${inline(m[1])}</li>`); return; }
     if (list) { out.push(`<ul>${list.join("")}</ul>`); list = null; }
     if (line.trim()) out.push(`<p>${inline(line.replace(/^#+\s*/, ""))}</p>`);
   });
   if (list) out.push(`<ul>${list.join("")}</ul>`);
+  flushT();
   return out.join("");
 }
 function renderChat() {

@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/pearl_logo@2x.png" alt="Pearl" width="300"></p>
+
 # Pearl
 
 Pearl verifies hierarchical biological hypotheses on spatial and single-cell omics data.
@@ -25,6 +27,17 @@ gene ──N1──> cell type ──N2──> niche ──N3──> phenotype /
 - A **skill memory**, stored under a key you choose, carries each test's track record and short lessons from one hypothesis to
   the next.
 - The **investigator** answers follow-up questions from the stored evidence chains of a dataset. It never re-runs a test.
+
+## Demo
+
+The AD demo in the local web app (`pearl serve`): the Trem2 hypothesis with T = 3 iterations and the NC_gene control, then a
+follow-up question compared with the same model answering without Pearl's evidence.
+
+<p align="center"><img src="docs/pearl_demo.gif" alt="Pearl web app demo on the AD dataset" width="880"></p>
+
+Full-resolution video: [docs/pearl_demo.mp4](docs/pearl_demo.mp4) (1 min 51 s). The analysis is shown at 10x and the follow-up
+wait at 5x. This live run with gpt-6.1-sol scored CES 2.18 for Trem2 → Micro → plaque_adjacent, with a margin of +1.22 over
+the NC_gene control, and cost $0.12.
 
 ## Install
 
