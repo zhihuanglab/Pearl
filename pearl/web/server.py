@@ -135,6 +135,16 @@ class Job:
 
 # ----------------------------------------------------------------------------- app
 
+def generic_followups(d):
+    ct = d.cell_types[0] if d.cell_types else "this cell type"; ni = d.niches[0] if d.niches else "this niche"
+    return {"Mechanism": [f"Which genes have the strongest evidence in {ct}, and how large are their control margins?",
+                          f"Which cell types carry the strongest {ni} gene programs here?"],
+            "Drug targets": ["Which tested genes would be the most defensible drug targets here, and on which cell type would a drug act?",
+                             "Which strong chains involve druggable proteins (receptors, enzymes, secreted factors)?"],
+            "Next experiments": ["Which chains are strong but rest on one weak node, and what experiment would firm them up?",
+                                 "Propose three follow-up experiments that would test whether the strongest chain is causal."]}
+
+
 def create_app(workspace=None):
     st = State(workspace or default_workspace())
     app = FastAPI(title="Pearl", docs_url="/api/docs")
@@ -170,7 +180,8 @@ def create_app(workspace=None):
     def dataset(name: str):
         d = st.get(name)
         out = d.summary(); out["controls"] = list(controls_for(d)); out["tools"] = list_tools(d)
-        out["examples"] = demo_mod.demo_hypotheses(name) if name in demo_mod.DEMOS else []
+        ex = demo_mod.demo_examples(name) if name in demo_mod.DEMOS else {"hypotheses": [], "followups": {}}
+        out["examples"] = ex["hypotheses"]; out["followups"] = ex["followups"] or generic_followups(d)
         out["library_genes"] = PearlInvestigator(d, st.llm(), workspace=st.ws, library_dirs=st.library_dirs(name)).store.genes
         return out
 
@@ -274,7 +285,9 @@ def create_app(workspace=None):
 
         def work():
             try:
+                job.push(dict(event="parsing", text=r.text))
                 h = pearl._as_hypothesis(PearlHypothesis(gene=r.gene, direction=r.direction, niche=r.niche, text=r.text) if r.gene else r.text)
+                job.push(dict(event="parsed", gene=h.gene, direction=h.direction, niche=h.niche, text=h.text))
                 job.result = pearl.verify(h, controls=r.controls, on_event=job.push, run_id=run_id); job.status = "done"
             except Exception as e:
                 job.error = f"{type(e).__name__}: {e}"; job.status = "error"

@@ -29,3 +29,8 @@ def library_dir(name="AD"):
 
 def demo_hypotheses(name="AD"):
     return json.loads((ROOT / name / "hypotheses.json").read_text())["hypotheses"]
+
+
+def demo_examples(name="AD"):
+    f = ROOT / name / "examples.json"
+    return json.loads(f.read_text()) if f.exists() else {"hypotheses": [], "followups": {}}

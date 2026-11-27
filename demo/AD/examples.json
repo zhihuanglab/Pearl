@@ -1,0 +1,24 @@
+{
+ "hypotheses": [
+  {"text": "IL-33 rises next to amyloid plaques in the Alzheimer's brain.", "note": "No cell type given: the agent has to find it. In the paper's run it tried astrocytes first, then moved to oligodendrocytes."},
+  {"text": "Trem2 is induced in microglia next to amyloid plaques.", "note": "Disease-associated microglia (Keren-Shaul et al., Cell 2017)"},
+  {"text": "Gfap goes up in reactive astrocytes around plaques.", "note": "Habib et al., Nat Neurosci 2020"},
+  {"text": "Apoe expression increases close to amyloid plaques.", "note": "Cell type not stated"},
+  {"text": "Cathepsin B (Ctsb) is higher in phagocytic cells near plaques.", "note": "Cell type not stated"},
+  {"text": "Cst7 is switched on near plaques as part of the disease-associated microglia program.", "note": "Keren-Shaul et al., Cell 2017"}
+ ],
+ "followups": {
+  "Mechanism": [
+   "Which genes have the strongest evidence in plaque-adjacent microglia, and how do their control margins compare with Trem2?",
+   "Besides microglia, which cell types carry plaque-adjacent gene programs here, and how strong is that evidence?"
+  ],
+  "Drug targets": [
+   "Which tested genes would be the most defensible microglial drug targets near plaques, and what is the evidence for each?",
+   "Is there plaque-adjacent evidence for the complement pathway (C1qa, C3, C4b), and would complement inhibition act on the right cell type?"
+  ],
+  "Next experiments": [
+   "Which chains are strong but rest on a single weak node, and what experiment would firm them up?",
+   "Propose three follow-up experiments that would test whether the plaque-adjacent oligodendrocyte signal is causal."
+  ]
+ }
+}

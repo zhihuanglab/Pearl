@@ -30,14 +30,21 @@ gene ──N1──> cell type ──N2──> niche ──N3──> phenotype /
 
 ## Demo
 
-The AD demo in the local web app (`pearl serve`): the Trem2 hypothesis with T = 3 iterations and the NC_gene control, then a
-follow-up question compared with the same model answering without Pearl's evidence.
+The AD demo in the local web app (`pearl serve`). The hypothesis is typed in plain language and names no cell type: "IL-33
+rises next to amyloid plaques in the Alzheimer's brain."
+
+- **Iteration 1** tried astrocytes, the textbook source of IL-33. The gene-to-cell-type node failed (*P* = 0.98, CES 0.01).
+- **Iteration 2** moved to oligodendrocytes (MOL) and reached CES 1.71 (node *P* 0.005 and 0.020), a margin of +0.58 over the
+  NC_gene control. This matches the report of disease-associated oligodendrocytes near plaques (Kenigsbuch et al., Nat
+  Neurosci 2022).
+- **Iterations 3 and 4** tested oligodendrocyte precursors (OPC) and endothelial cells; neither came close.
+
+The video then asks a drug-target follow-up question, compared with the same model answering without Pearl's evidence.
 
 <p align="center"><img src="docs/pearl_demo.gif" alt="Pearl web app demo on the AD dataset" width="880"></p>
 
-Full-resolution video: [docs/pearl_demo.mp4](docs/pearl_demo.mp4) (1 min 51 s). The analysis is shown at 10x and the follow-up
-wait at 5x. This live run with gpt-6.1-sol scored CES 2.18 for Trem2 → Micro → plaque_adjacent, with a margin of +1.22 over
-the NC_gene control, and cost $0.12.
+Full-resolution video: [docs/pearl_demo.mp4](docs/pearl_demo.mp4) (1 min 56 s). The analysis is shown at 16x and the
+follow-up wait at 5x. This live run used gpt-6.1-sol with T = 4 and cost $0.23.
 
 ## Install
 
@@ -98,21 +105,27 @@ ds = pearl.PearlDataset.from_h5ad(
 ## Web app
 
 ```bash
-pearl serve --port 8765     # open http://127.0.0.1:8765
+pearl serve --port 8765     # then open http://127.0.0.1:8765
 ```
 
-- **Verify**
-  - Pick a reference dataset (the AD demo, or add your own .h5ad by path or upload and map its columns).
-  - Type a hypothesis, then watch the agent's optimisation live: chain score per iteration, each chain drawn node by node and
-    coloured by node *P*, every test with the agent's reasoning, and the log.
-- **Results**: every run is saved under `~/.pearl/runs/<run_id>/` (`result.json` and `events.jsonl`). Reopen or download any of them.
-- **Follow-up**: ask questions over the stored evidence chains of a dataset. Optionally compare with the same model answering
-  without Pearl's evidence.
-- **Skill memory**: create, inspect, reset or delete skill keys.
+- **Verify.**
+  1. Pick a reference dataset in the sentence "In [dataset], I think …" (the AD demo, or add your own .h5ad by path or upload
+     and map its columns).
+  2. Type the hypothesis in plain language. Pearl reads the target gene, direction and endpoint from the text, then shows you
+     how it read it.
+  3. Watch the optimisation live. Each iteration is a strand of beads (gene → cell type → niche → endpoint). A thread darkens
+     and thickens as its node's *P* gets smaller, and the best chain is pinned on top.
+  - The agent notebook beside the strands shows the reasoning and every test as they happen. Click a strand to see all of its
+    tests.
+- **Ask.** Follow-up questions over the stored evidence chains, with example questions in three groups: mechanism, drug
+  targets and next experiments. You can also get the same model's answer without Pearl's evidence, for comparison.
+- **Results.** Every run is saved under `~/.pearl/runs/<run_id>/` (`result.json`, `events.jsonl`). Reopen or download any of
+  them.
+- **Memory.** Create, open, clear or delete memory keys (the skill memory).
 
-The API key is entered under Settings (top right). It stays in the server's memory and is never written to disk;
-`OPENAI_API_KEY` / `ANTHROPIC_API_KEY` from the environment are used when set. The default models are `gpt-6.1-sol` (OpenAI,
-the model used in the paper) and `claude-opus-5-5` (Anthropic). Any OpenAI-compatible server works through Base URL.
+The API key is entered under the model button at the top right. It stays in the server's memory and is never written to disk.
+`OPENAI_API_KEY` or `ANTHROPIC_API_KEY` from the environment is used when set. Default models: `gpt-6.1-sol` (OpenAI, the
+model used in the paper) and `claude-opus-5-5` (Anthropic). Any OpenAI-compatible server works through Base URL.
 
 ## Command line
 

@@ -68,8 +68,9 @@ class PearlDataset:
     def find_gene(self, g):
         """Case-insensitive gene lookup; returns the dataset's spelling or None."""
         if g in self.gidx: return g
-        low = {k.lower(): k for k in self.genes}
-        return low.get(str(g).lower())
+        norm = lambda x: str(x).lower().replace("-", "").replace(" ", "").replace("_", "")
+        if not hasattr(self, "_gnorm"): self._gnorm = {norm(k): k for k in self.genes}
+        return self._gnorm.get(norm(g))
 
     @property
     def chain(self):

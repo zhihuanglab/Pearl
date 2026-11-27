@@ -16,7 +16,7 @@ def test_web_flow():
     c = TestClient(app)
     assert c.get("/").status_code == 200
     ds = c.get("/api/datasets").json(); assert ds[0]["name"] == "AD"
-    info = c.get("/api/datasets/AD").json(); assert info["task"] == "A" and len(info["examples"]) == 19 and len(info["library_genes"]) == 87
+    info = c.get("/api/datasets/AD").json(); assert info["task"] == "A" and len(info["examples"]) == 6 and set(info["followups"]) == {"Mechanism", "Drug targets", "Next experiments"} and len(info["library_genes"]) == 87
     assert "Trem2" in c.get("/api/datasets/AD/genes?q=trem").json()
     r = c.post("/api/runs", json=dict(dataset="AD", gene="Trem2", niche="plaque_adjacent", iterations=2, controls=True, skill="webtest")).json()
     lines = [l for l in c.get(f"/api/runs/{r['run_id']}/events").text.splitlines() if l.startswith("data:")]

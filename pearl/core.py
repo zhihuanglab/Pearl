@@ -49,7 +49,7 @@ Genes are on the measured panel; cell types present: {', '.join(d.cell_types[:60
 
 HYPOTHESIS: {text}
 
-Return JSON only: {{"gene": "<one gene symbol as written in the hypothesis>", "direction": "up|down", {niche_rule}}}"""
+Return JSON only: {{"gene": "<the official symbol of the one gene the hypothesis is about, spelled as on this dataset's panel (e.g. {d.genes[0]}); map protein names and aliases such as IL-33 or Cathepsin B to the gene symbol>", "direction": "up|down", {niche_rule}}}"""
         j = parse_json(self.llm(prompt)[0]) or {}
         g = d.find_gene(str(j.get("gene", "")).strip())
         if g is None: raise ValueError(f"could not find a measured gene in the hypothesis (parsed: {j.get('gene')!r})")

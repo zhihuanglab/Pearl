@@ -4,141 +4,157 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pearl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/pearl_logo.png">
 </head>
 <body>
-<header class="top">
-  <div class="brand"><span class="pearl-dot" aria-hidden="true"></span><span class="word">Pearl</span><span class="sub">hierarchical hypothesis verification</span></div>
-  <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="verify" role="tab">Verify</button>
-    <button class="tab" data-tab="results" role="tab">Results</button>
-    <button class="tab" data-tab="ask" role="tab">Follow-up</button>
-    <button class="tab" data-tab="skills" role="tab">Skill memory</button>
+<header class="bar">
+  <a class="logo" href="#" data-go="verify" aria-label="Pearl home"><img src="/static/pearl_logo.png" alt="Pearl"></a>
+  <nav class="nav" aria-label="Sections">
+    <button data-go="verify" class="on">Verify</button>
+    <button data-go="ask">Ask</button>
+    <button data-go="results">Results</button>
+    <button data-go="memory">Memory</button>
   </nav>
-  <div class="top-right">
-    <label class="skill-pick">Skill key <select id="skillSelect"></select></label>
-    <button id="settingsBtn" class="pill" title="LLM provider, model and API key"><span id="modelBadge">model</span><span id="keyDot" class="dot"></span></button>
+  <div class="bar-right">
+    <label class="memkey" title="Runs that share a memory key learn from each other">Memory
+      <select id="skillSelect"></select></label>
+    <button id="settingsBtn" class="model"><span class="keydot" id="keyDot"></span><span id="modelBadge">model</span></button>
   </div>
 </header>
 
 <main>
-<!-- ================================================================ VERIFY -->
-<section id="tab-verify" class="tabpane active">
-  <aside class="side">
-    <div class="card">
-      <div class="card-h"><h2>Reference dataset</h2><button id="addDsBtn" class="ghost">+ Add .h5ad</button></div>
-      <select id="dsSelect" class="full"></select>
-      <div id="dsInfo" class="dsinfo muted">Loading datasets…</div>
-    </div>
-    <div class="card">
-      <div class="card-h"><h2>Hypothesis</h2></div>
-      <textarea id="hypText" rows="3" placeholder="e.g. Trem2 is induced in microglia next to amyloid plaques"></textarea>
-      <div class="row"><button id="parseBtn" class="ghost">Read gene and direction from text</button></div>
-      <div class="grid2">
-        <label>Gene<input id="gene" list="geneList" autocomplete="off" placeholder="gene symbol"><datalist id="geneList"></datalist></label>
-        <label>Direction<select id="direction"><option value="up">up</option><option value="down">down</option></select></label>
-        <label id="nicheWrap">Endpoint niche<select id="niche"></select></label>
-        <label>Iterations (T)<input id="iters" type="number" min="1" max="10" value="5"></label>
+<!-- ============================================================ VERIFY -->
+<section id="v-verify" class="view on">
+  <div id="composer" class="composer">
+    <p class="lead">In <span class="dspick"><select id="dsSelect" aria-label="Reference dataset"></select></span>, I think</p>
+    <textarea id="hypText" rows="2" placeholder="IL-33 rises next to amyloid plaques in the Alzheimer's brain." aria-label="Your hypothesis"></textarea>
+    <div class="compose-foot">
+      <div class="opts">
+        <label>Iterations <input id="iters" type="number" min="1" max="10" value="5"></label>
+        <label class="tick"><input type="checkbox" id="controls"> Run negative controls <span id="ctlNames" class="quiet"></span></label>
       </div>
-      <label class="check"><input type="checkbox" id="controls"> Also run negative controls <span class="muted" id="ctlNames"></span></label>
-      <button id="runBtn" class="primary full">Verify hypothesis</button>
-      <div id="runMsg" class="msg"></div>
-      <div id="examples" class="examples"></div>
+      <button id="runBtn" class="go">Verify</button>
     </div>
-  </aside>
-
-  <div class="mainpane">
-    <div id="emptyState" class="empty">
-      <img src="/static/pearl_logo.png" alt="Pearl" class="hero-logo">
-      <h1>State a hypothesis at the level you know it.</h1>
-      <p>Pearl searches the dataset for the hidden levels between a gene and its endpoint (gene → cell type → niche → endpoint), tests every link with published statistics, and keeps the strongest chain. Each node's <i>P</i> is the harmonic mean <i>P</i> of its tests; a chain is as strong as its weakest node; the chain evidence score is CES = −log<sub>10</sub> of the best chain's <i>P</i>.</p>
-      <ol class="steps"><li>Pick a reference dataset, or add your own .h5ad</li><li>Type a hypothesis, or pick an example</li><li>Watch each iteration propose a chain and test it, node by node</li><li>Ask follow-up questions over the stored evidence</li></ol>
-    </div>
-
-    <div id="runView" hidden>
-      <div class="runhead">
-        <div><div class="eyebrow" id="rhDataset"></div><h1 id="rhTitle"></h1><div class="muted" id="rhEndpoint"></div></div>
-        <div class="kpis">
-          <div class="kpi"><span class="k">Best CES</span><span class="v" id="kCES">–</span></div>
-          <div class="kpi"><span class="k">Control margin</span><span class="v" id="kMargin">–</span></div>
-          <div class="kpi"><span class="k">Cost</span><span class="v" id="kCost">–</span></div>
-          <div class="kpi"><span class="k">Status</span><span class="v" id="kStatus">–</span></div>
+    <p id="runMsg" class="msg" role="status"></p>
+    <div class="below">
+      <div class="examples">
+        <h3>Try one of these</h3>
+        <div id="examples"></div>
+      </div>
+      <div class="about">
+        <h3 id="dsName">Dataset</h3>
+        <p id="dsInfo" class="quiet">Loading…</p>
+        <div id="dsLabels"></div>
+        <button id="addDsBtn" class="textbtn">Add your own .h5ad</button>
+        <div class="how">
+          <h3>How Pearl reads a hypothesis</h3>
+          <p>You name a gene and where it should matter. Pearl finds the levels in between (which cell type, which niche) by proposing one chain per iteration and testing each link with published statistics. A node's <i>P</i> is the harmonic mean of its tests, a chain is only as strong as its weakest node, and the score is CES = −log<sub>10</sub> of the best chain's <i>P</i>.</p>
         </div>
       </div>
-      <div class="card">
-        <div class="card-h"><h2>Optimisation trajectory</h2><div class="legend"><span><i class="sw bar"></i>chain CES</span><span><i class="sw hatch"></i>abandoned (partial)</span><span><i class="sw line"></i>best so far</span><span id="armLegend"></span></div></div>
-        <div id="traj" class="traj"></div>
+    </div>
+  </div>
+
+  <div id="stage" class="stage" hidden>
+    <div class="stage-head">
+      <div class="said">
+        <button id="newBtn" class="textbtn">New hypothesis</button>
+        <p class="quote" id="quote"></p>
+        <p class="parsed" id="parsed"></p>
       </div>
-      <div class="card">
-        <div class="card-h"><h2>Evidence chains</h2><div class="muted small">Link colour = node −log<sub>10</sub> <i>P</i>; the weakest node sets the chain score. Click a chain to see every test.</div></div>
-        <div id="armTabs" class="armtabs"></div>
-        <div id="chains"></div>
+      <div class="score">
+        <div class="ces"><span id="kCES">–</span><small>CES</small></div>
+        <dl>
+          <div><dt>Margin over controls</dt><dd id="kMargin">–</dd></div>
+          <div><dt>Cost</dt><dd id="kCost">–</dd></div>
+          <div><dt>Status</dt><dd id="kStatus">–</dd></div>
+        </dl>
       </div>
-      <div class="card">
-        <div class="card-h"><h2>Agent log</h2><button id="dlBtn" class="ghost" hidden>Download result JSON</button></div>
-        <div id="log" class="log"></div>
+    </div>
+
+    <div class="stage-body">
+      <div class="strands-col">
+        <div class="strands-top">
+          <h2>Chains tried, best first</h2>
+          <div id="armTabs" class="armtabs"></div>
+        </div>
+        <div id="spark" class="spark"></div>
+        <div id="strands"></div>
+        <p class="key"><span class="k-thread strong"></span>stronger node (smaller <i>P</i>) <span class="k-thread weak"></span>weaker node <span class="k-thread dash"></span>being tested <span class="k-thread cut"></span>not reached</p>
+      </div>
+      <aside class="notebook">
+        <h2>Agent notebook</h2>
+        <div id="notebook" class="nb"></div>
+        <button id="dlBtn" class="textbtn" hidden>Download result (JSON)</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ASK -->
+<section id="v-ask" class="view">
+  <div class="askcol">
+    <h1 class="h1">Ask what the evidence means</h1>
+    <p class="quiet">The investigator reads every chain Pearl has stored for <select id="askDs" aria-label="Dataset"></select> (your runs and the demo library), looks things up, and answers. Nothing is re-run.</p>
+    <div id="askExamples" class="askex"></div>
+    <div id="chat" class="chat"></div>
+    <div class="askbox">
+      <textarea id="askText" rows="2" placeholder="Ask about mechanisms, drug targets or the next experiment"></textarea>
+      <div class="compose-foot">
+        <label class="tick"><input type="checkbox" id="askPrior"> Also answer without Pearl's evidence</label>
+        <button id="askBtn" class="go">Ask</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================================================================ RESULTS -->
-<section id="tab-results" class="tabpane">
-  <div class="card wide">
-    <div class="card-h"><h2>Saved results</h2><label class="small">Dataset <select id="resFilter"><option value="">all</option></select></label></div>
-    <div class="tablewrap"><table id="resTable"><thead><tr><th>Created</th><th>Dataset</th><th>Gene</th><th>Dir.</th><th>Best chain</th><th class="num">CES</th><th class="num">Margin</th><th>Model</th><th></th></tr></thead><tbody></tbody></table></div>
+<!-- ============================================================ RESULTS -->
+<section id="v-results" class="view">
+  <div class="wide">
+    <div class="row-h"><h1 class="h1">Results</h1><label class="quiet">Dataset <select id="resFilter"><option value="">all</option></select></label></div>
+    <div id="resList" class="reslist"></div>
   </div>
 </section>
 
-<!-- ================================================================ FOLLOW-UP -->
-<section id="tab-ask" class="tabpane">
-  <div class="askwrap">
-    <div class="card">
-      <div class="card-h"><h2>Ask about the evidence</h2><label class="small">Dataset <select id="askDs"></select></label></div>
-      <p class="muted small" id="askInfo">The investigator reads the evidence chains Pearl has stored for this dataset (your runs, plus the demo library), queries them, and answers. Nothing is re-run.</p>
-      <div id="chat" class="chat"></div>
-      <textarea id="askText" rows="3" placeholder="e.g. Which genes have the strongest evidence in plaque-adjacent microglia, and how do their margins compare?"></textarea>
-      <div class="row between"><label class="check"><input type="checkbox" id="askPrior"> Also answer without Pearl evidence (same model)</label><button id="askBtn" class="primary">Ask</button></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================ SKILLS -->
-<section id="tab-skills" class="tabpane">
-  <div class="card wide">
-    <div class="card-h"><h2>Skill memories</h2><div class="row"><input id="newSkill" placeholder="new key, e.g. my_study_v1"><button id="newSkillBtn" class="ghost">Create</button></div></div>
-    <p class="muted small">A skill memory stores which tests were informative for a data shape and up to three lessons per hypothesis. Runs that share a key learn from each other; start a fresh key for an independent study. Controls never write to it.</p>
-    <div class="tablewrap"><table id="skillTable"><thead><tr><th>Key</th><th>Created</th><th class="num">Tests run</th><th class="num">Lessons</th><th></th></tr></thead><tbody></tbody></table></div>
+<!-- ============================================================ MEMORY -->
+<section id="v-memory" class="view">
+  <div class="wide">
+    <div class="row-h"><h1 class="h1">Memory</h1>
+      <div class="inline"><input id="newSkill" placeholder="new key, for example lung_study_v1"><button id="newSkillBtn" class="go small">Create key</button></div></div>
+    <p class="quiet measure">A memory key collects which tests were informative for a kind of data, and short lessons the agent writes after each hypothesis. Runs that share a key learn from each other. Start a new key for an independent study. Negative controls never write to memory.</p>
+    <div id="memList" class="memlist"></div>
     <pre id="skillDetail" class="detail" hidden></pre>
   </div>
 </section>
 </main>
 
-<!-- ================================================================ MODALS -->
+<!-- ============================================================ DIALOGS -->
 <dialog id="settingsDlg">
   <form method="dialog" class="dlg">
     <h2>Language model</h2>
-    <label>Provider<select id="sProvider"><option value="openai">OpenAI (or compatible)</option><option value="anthropic">Anthropic</option></select></label>
+    <label>Provider<select id="sProvider"><option value="openai">OpenAI or compatible</option><option value="anthropic">Anthropic</option></select></label>
     <label>Model<input id="sModel" placeholder="default"></label>
     <label>API key<input id="sKey" type="password" placeholder="kept in this server's memory only" autocomplete="off"></label>
     <label>Base URL (optional)<input id="sBase" placeholder="for OpenAI-compatible servers"></label>
-    <p class="muted small" id="sStatus"></p>
-    <div class="row end"><button value="cancel" class="ghost">Cancel</button><button id="sSave" value="ok" class="primary">Save</button></div>
+    <p class="quiet small" id="sStatus"></p>
+    <div class="dlg-foot"><button value="cancel" class="textbtn">Cancel</button><button id="sSave" value="ok" class="go small">Save</button></div>
   </form>
 </dialog>
 
 <dialog id="dsDlg">
   <form method="dialog" class="dlg wide">
     <h2>Add a dataset</h2>
-    <div class="row"><input id="dsPath" class="grow" placeholder="/path/to/data.h5ad on this machine"><button id="dsInspect" class="ghost" type="button">Inspect</button></div>
-    <div class="row"><span class="muted small">or upload:</span><input id="dsFile" type="file" accept=".h5ad"></div>
+    <div class="inline"><input id="dsPath" class="grow" placeholder="/path/to/data.h5ad on this machine"><button id="dsInspect" class="go small" type="button">Read columns</button></div>
+    <div class="inline"><span class="quiet small">or upload</span><input id="dsFile" type="file" accept=".h5ad"></div>
     <div id="dsMap" hidden>
-      <p class="muted small" id="dsShape"></p>
+      <p class="quiet small" id="dsShape"></p>
       <div class="grid3" id="dsFields"></div>
-      <p class="muted small">The task follows from what you map: a phenotype column gives a phenotype endpoint, a time column a time endpoint, a species column the cross-species task; otherwise the niche is the endpoint. Spatial coordinates come from obsm; without them the single-cell test library is used.</p>
+      <p class="quiet small">What you map sets the endpoint: a phenotype column gives a phenotype endpoint, a time column a time endpoint, a species column the cross-species task; otherwise the niche is the endpoint. Coordinates in obsm select the spatial tests; without them Pearl uses the single-cell tests.</p>
     </div>
     <p id="dsMsg" class="msg"></p>
-    <div class="row end"><button value="cancel" class="ghost">Cancel</button><button id="dsSave" class="primary" type="button" disabled>Load and register</button></div>
+    <div class="dlg-foot"><button value="cancel" class="textbtn">Cancel</button><button id="dsSave" class="go small" type="button" disabled>Load dataset</button></div>
   </form>
 </dialog>
 
