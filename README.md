@@ -41,10 +41,29 @@ rises next to amyloid plaques in the Alzheimer's brain."
 
 The video then asks a drug-target follow-up question, compared with the same model answering without Pearl's evidence.
 
-<p align="center"><img src="docs/pearl_demo.gif" alt="Pearl web app demo on the AD dataset" width="760"></p>
+**1. Pick a dataset and type the hypothesis.** Pearl reads the gene, direction and endpoint from the sentence.
 
-Full-resolution video: [docs/pearl_demo.mp4](docs/pearl_demo.mp4) (1 min 56 s). The analysis is shown at 16x and the
-follow-up wait at 5x. This live run used gpt-6.1-sol with T = 4 and cost $0.23.
+<p align="center"><img src="docs/demo_1_hypothesis.gif" alt="Typing a free-text hypothesis" width="900"></p>
+
+**2. Watch the optimisation (16x).** Each iteration is a strand of beads, gene → cell type → niche. A link darkens as its node's
+*P* gets smaller. The astrocyte chain fails at the first link, the oligodendrocyte chain becomes the best chain, and the agent
+notebook shows the reasoning and every test. The NC_gene control then runs the same search on permuted data.
+
+<p align="center"><img src="docs/demo_2_optimisation.gif" alt="Live chain optimisation" width="900"></p>
+
+**3. Inspect the evidence.** Switch between the real data and the control, and open the best chain to see each test, its *P*
+and why the agent chose it.
+
+<p align="center"><img src="docs/demo_3_evidence.gif" alt="Inspecting the best chain" width="900"></p>
+
+**4. Ask a follow-up question.** A drug-target question answered from Pearl's stored evidence, next to the same model's
+answer without it. Then the saved results and the memory key.
+
+<p align="center"><img src="docs/demo_4_followup.gif" alt="Follow-up question" width="900"></p>
+
+Full-resolution video of the whole session: [docs/pearl_demo.mp4](docs/pearl_demo.mp4) (1 min 56 s; the analysis is shown at
+16x and the follow-up wait at 5x). A single-loop GIF of the whole session is at [docs/pearl_demo.gif](docs/pearl_demo.gif).
+This live run used gpt-6.1-sol with T = 4 and cost $0.23.
 
 ## Install
 
