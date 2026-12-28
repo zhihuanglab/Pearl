@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/pearl_logo@2x.png" alt="Pearl" width="300"></p>
+<p align="center"><img src="docs/pearl_logo@2x.png" alt="Pearl" width="360"></p>
 
 # Pearl
 
@@ -8,6 +8,8 @@ A hypothesis is often stated coarsely: *a gene is associated with a niche, a phe
 mechanism behind it is hierarchical: the gene acts in a particular cell type, the cell type changes in a particular niche, and the
 niche tracks the endpoint. Pearl searches the data for these hidden levels, tests every link with published statistics, and
 returns a **chain evidence score (CES)** together with the full evidence chain.
+
+<p align="center"><img src="docs/pearl_overview.png" alt="Pearl overview: iterative hypothesis verification, within-node exploration and the across-node constraint" width="900"></p>
 
 ```
 gene ──N1──> cell type ──N2──> niche ──N3──> phenotype / time / species
@@ -175,3 +177,8 @@ tests/             offline tests with a scripted LLM (no API calls)
 ```
 
 Run the tests with `cd tests && pytest -q`.
+
+## License
+
+Pearl is released under the Penn Academic Software License for internal research and non-commercial use; see [LICENSE](LICENSE).
+For commercial use, contact the Zhi Huang lab at the University of Pennsylvania.
