@@ -80,7 +80,7 @@ pip install -e ".[all]"          # core + Anthropic SDK + web app
 import pearl
 
 ds  = pearl.load_demo("AD")                         # STARmap PLUS, 13-month AD mouse brain; endpoint: plaque-adjacent niche
-llm = pearl.PearlLLM("openai", api_key="sk-...")     # or pearl.PearlLLM("anthropic", api_key="sk-ant-...")
+llm = pearl.PearlLLM("openai")                       # reads OPENAI_API_KEY; or pearl.PearlLLM("anthropic") with ANTHROPIC_API_KEY
 p   = pearl.Pearl(ds, llm=llm, skill="my_ad_study")  # the skill memory key
 
 res = p.verify(pearl.PearlHypothesis("Trem2", direction="up", niche="plaque_adjacent"), controls=True)

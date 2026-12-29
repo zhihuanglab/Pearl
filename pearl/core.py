@@ -3,7 +3,7 @@
     import pearl
     ds = pearl.PearlDataset.from_h5ad("my.h5ad", cell_type="celltype", niche="domain", unit="sample", group="condition",
                                       phenotype_up="disease", phenotype_down="control")
-    p = pearl.Pearl(ds, llm=pearl.PearlLLM("openai", api_key="sk-..."), skill="my_study")
+    p = pearl.Pearl(ds, llm=pearl.PearlLLM("openai"), skill="my_study")
     res = p.verify(pearl.PearlHypothesis("Spp1", direction="up"), controls=True)
     print(res["CES"], res["best_chain"], res["margin"])
 """

@@ -1,4 +1,4 @@
-"""Pearl quick start on the AD demo.  Usage:  OPENAI_API_KEY=sk-... python examples/quickstart.py"""
+"""Pearl quick start on the AD demo.  Usage:  set OPENAI_API_KEY in your environment, then run python examples/quickstart.py"""
 import pearl
 
 ds = pearl.load_demo("AD")
